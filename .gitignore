@@ -45,7 +45,9 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 !.env.example
-/public/uploads/
 
 # prisma generated client
 /lib/generated/
+
+# local uploads (dev; production uses Vercel Blob)
+/storage/
