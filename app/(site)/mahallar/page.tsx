@@ -14,7 +14,7 @@ export default async function Page() {
   ]);
   return (
     <>
-      <PageHero title="Mahallar və kəndlər" image="/media/landscapes/hero-1.jpg" tone="gol"
+      <PageHero title="Mahallar və kəndlər" image="/media/landscapes/hero-1.jpg"
         lead="Qərbi Azərbaycanın tarixi mahallarını, kəndlərini, yaşayış məntəqələrini və onların yaddaşını araşdırın." />
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-10">
         <RegionSearch items={items} />
@@ -23,10 +23,10 @@ export default async function Page() {
         <h2 className="font-display text-4xl md:text-5xl">İrəvan xanlığının mahalları</h2>
         <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {regions.map((r) => (
-            <li key={r.slug} className="border-t border-ink/25">
+            <li key={r.slug} className="border-t border-cream/25">
               <Link href={`/mahallar/${r.slug}/`} className="group flex items-baseline justify-between gap-4 py-5">
                 <span className="font-display text-2xl group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{r.name}</span>
-                <span className="shrink-0 text-sm text-ink/60">{r.settlements.length ? `${r.settlements.length} kənd` : "kəndlər əlavə edilməyib"}</span>
+                <span className="shrink-0 text-sm text-cream/60">{r.settlements.length ? `${r.settlements.length} kənd` : "kəndlər əlavə edilməyib"}</span>
               </Link>
             </li>
           ))}

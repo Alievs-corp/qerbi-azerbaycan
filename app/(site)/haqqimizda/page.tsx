@@ -14,14 +14,14 @@ export default function Page() {
   const team = teamAt < 0 ? [] : page.blocks.slice(teamAt + 1);
   return (
     <>
-      <PageHero title="Haqqımızda" image="/media/landscapes/hero-2.jpg" tone="firuze" />
+      <PageHero title="Haqqımızda" image="/media/landscapes/hero-2.jpg" />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10 md:py-24">
         <div>
           <h2 className="font-display text-3xl leading-tight md:text-4xl">{page.title}</h2>
           <Prose blocks={intro} className="mt-8 text-[1.1rem] leading-[1.8]" />
         </div>
         {team.length > 0 && (
-          <aside className="self-start border-t-2 border-ink pt-6">
+          <aside className="self-start border-t-2 border-cream pt-6">
             <h2 className="font-display text-2xl">{page.blocks[teamAt].text}</h2>
             <dl className="mt-6 grid gap-5">
               {team.map((b) => {
@@ -30,9 +30,9 @@ export default function Page() {
                 const vacant = !name || /^_+$/.test(name);
                 return (
                   <div key={b.text}>
-                    <dt className="text-sm text-ink/60">{m?.[1] ?? b.text}</dt>
+                    <dt className="text-sm text-cream/60">{m?.[1] ?? b.text}</dt>
                     <dd className="mt-1 font-display text-xl">
-                      {vacant ? <span className="inline-block w-48 border-b border-dashed border-ink/50 align-middle" aria-label="hələ göstərilməyib" /> : name}
+                      {vacant ? <span className="inline-block w-48 border-b border-dashed border-cream/50 align-middle" aria-label="hələ göstərilməyib" /> : name}
                     </dd>
                   </div>
                 );

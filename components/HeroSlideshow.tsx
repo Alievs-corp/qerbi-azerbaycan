@@ -17,11 +17,11 @@ export function HeroSlideshow({ images, interval = 7000, className = "" }: Props
   }, [images.length, interval]);
 
   return (
-    <div aria-hidden="true" className={`absolute inset-0 -z-10 overflow-hidden ${className}`}>
+    <div aria-hidden="true" className={`absolute inset-0 overflow-hidden ${className || "-z-10"}`}>
       {images.map((src, i) => (
         <img key={src} src={withBase(src)} alt="" data-active={i === active}
           loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"}
-          className={`kenburns absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ease-in-out ${i === active ? "opacity-75" : "opacity-0"}`}
+          className={`kenburns warm absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ease-in-out ${i === active ? "opacity-100" : "opacity-0"}`}
           style={{ animationDelay: `${-i * 5}s` }} />
       ))}
     </div>

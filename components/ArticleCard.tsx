@@ -8,27 +8,25 @@ export function formatDate(iso: string): string {
   return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
 }
 
-type Props = { article: Article; tone?: "dark" | "paper"; large?: boolean };
+type Props = { article: Article; onCream?: boolean; large?: boolean };
 
-export function ArticleCard({ article, tone = "paper", large = false }: Props) {
-  const text = tone === "dark" ? "text-paper" : "text-ink";
-  const meta = tone === "dark" ? "text-paper/60" : "text-ink/60";
+export function ArticleCard({ article, onCream = false, large = false }: Props) {
   return (
-    <Link href={`/meqaleler/${article.slug}/`} className={`group block ${text}`}>
+    <Link href={`/meqaleler/${article.slug}/`} className={`group block ${onCream ? "text-ink" : "text-cream"}`}>
       <div className={`overflow-hidden rounded-2xl ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
         {article.image ? (
           <img src={withBase(article.image)} alt="" loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
         ) : (
-          <div aria-hidden="true" className="flex h-full w-full items-end bg-teal p-5">
-            <span className="font-display text-6xl leading-none text-chamomile/40">{article.title.charAt(0)}</span>
+          <div aria-hidden="true" className="flex h-full w-full items-end bg-wine-soft p-5">
+            <span className="font-display text-7xl leading-none text-gold/50">{article.title.charAt(0)}</span>
           </div>
         )}
       </div>
-      <p className={`mt-4 text-sm ${meta}`}>
+      <p className={`caps mt-4 text-[0.7rem] ${onCream ? "text-wine-soft" : "text-gold"}`}>
         <time dateTime={article.date}>{formatDate(article.date)}</time>
       </p>
-      <h3 className={`mt-1 font-display leading-snug ${large ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"}`}>
+      <h3 className={`mt-1.5 font-display leading-[1.1] ${large ? "text-4xl md:text-5xl" : "text-[1.75rem] md:text-3xl"}`}>
         <span className="draw-underline">{article.title}</span>
       </h3>
     </Link>

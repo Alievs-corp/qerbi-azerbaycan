@@ -21,11 +21,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!person) notFound();
   return (
     <article>
-      <header data-page-tone="zeferan" data-tone="zeferan" className="tone-header rounded-b-[2rem] px-5 pb-14 pt-36 text-paper md:rounded-b-[2.5rem] md:px-10 md:pt-44">
+      <header className="bg-gradient-to-b from-wine-deep to-wine px-5 pb-16 pt-44 text-center md:px-10 md:pt-52">
         <div className="mx-auto max-w-6xl">
-          <Link href="/sexsiyyetler/" className="text-sm text-paper/70 hover:text-zeferan">Bütün şəxsiyyətlər</Link>
-          <h1 className="mt-6 font-display text-4xl leading-[1.05] text-white md:text-6xl" style={{ textWrap: "balance" }}>{person.name}</h1>
-          {person.years && <p className="mt-4 text-xl font-semibold text-zeferan">{person.years}</p>}
+          <Link href="/sexsiyyetler/" className="caps text-gold hover:text-cream">Bütün şəxsiyyətlər</Link>
+          <span className="rule" /><h1 className="font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.02]" style={{ textWrap: "balance" }}>{person.name}</h1>
+          {person.years && <p className="caps mt-5 text-cream/70">{person.years}</p>}
         </div>
       </header>
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[18rem_1fr] md:px-10 md:py-20">
@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {person.image ? (
             <img src={withBase(person.image)} alt={person.name} className="w-full max-w-xs rounded-2xl object-cover" />
           ) : (
-            <div aria-hidden="true" className="flex aspect-[4/5] max-w-xs items-center justify-center rounded-2xl bg-teal font-display text-8xl text-chamomile/70">
+            <div aria-hidden="true" className="flex aspect-[4/5] max-w-xs items-center justify-center rounded-2xl bg-wine-deep font-display text-8xl text-gold/70">
               {initials(person.name)}
             </div>
           )}

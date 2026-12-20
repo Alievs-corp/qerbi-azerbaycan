@@ -14,20 +14,20 @@ export function RegionSearch({ items }: { items: SearchItem[] }) {
   const hits = needle ? items.filter((i) => azSlug(i.name).includes(needle)).slice(0, 30) : [];
   return (
     <div>
-      <label htmlFor={id} className="font-display text-2xl">Mahal və ya kənd axtarın</label>
+      <label htmlFor={id} className="font-display text-3xl">Mahal və ya kənd axtarın</label>
       <input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Məsələn: Göyçə, Cil, Ağkilsə"
-        className="mt-3 block w-full max-w-xl border-b-2 border-ink/40 bg-transparent py-3 text-xl outline-none placeholder:text-ink/40 focus:border-teal" />
+        className="mt-3 block w-full max-w-xl border-b border-cream/40 bg-transparent py-3 text-xl outline-none placeholder:text-cream/40 focus:border-gold" />
       {needle && (
         <div aria-live="polite" className="mt-6">
           {hits.length === 0 ? (
-            <p className="text-ink/70">Heç nə tapılmadı</p>
+            <p className="text-cream/70">Heç nə tapılmadı</p>
           ) : (
             <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
               {hits.map((h) => (
                 <li key={h.href}>
                   <Link href={h.href} className="group block">
-                    <span className="font-display text-xl group-hover:underline">{h.name}</span>{" "}
-                    <span className="text-sm text-ink/60">{h.kind}</span>
+                    <span className="font-display text-2xl group-hover:text-gold">{h.name}</span>{" "}
+                    <span className="text-sm text-cream/60">{h.kind}</span>
                   </Link>
                 </li>
               ))}

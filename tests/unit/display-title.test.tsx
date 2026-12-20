@@ -6,7 +6,7 @@ import { DisplayTitle } from "@/components/DisplayTitle";
 afterEach(cleanup);
 
 describe("DisplayTitle", () => {
-  it("shows the text as written: no forced capitals, no italic letters", () => {
+  it("shows the text as written", () => {
     const { container } = render(<DisplayTitle text="Qərbi Azərbaycanın tarixi yaddaşı" />);
     const h = container.querySelector("h2")!;
     expect(h.textContent).toBe("Qərbi Azərbaycanın tarixi yaddaşı");

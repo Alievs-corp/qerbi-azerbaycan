@@ -10,7 +10,7 @@ type Props = { action: (prev: State, fd: FormData) => Promise<State>; kind?: Kin
 
 const EMPTY = { name: "", phone: "", email: "", kind: "Foto" as Kind, place: "", description: "", link: "" };
 const input =
-  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-[var(--acc)] focus:ring-4 focus:ring-[color-mix(in_srgb,var(--acc)_20%,transparent)] aria-[invalid=true]:border-nar";
+  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-wine focus:ring-4 focus:ring-wine/15 aria-[invalid=true]:border-red-700";
 
 /**
  * Public "send us material" form. Text and a link only: files go through Google Drive or Dropbox.
@@ -25,8 +25,8 @@ export function SubmitForm({ action, kind }: Props) {
 
   if (state.ok) {
     return (
-      <div role="status" className="rounded-3xl bg-white/80 p-8 ring-1 ring-ink/5">
-        <p className="text-2xl font-bold tracking-tight">Materialınız göndərildi. Redaksiya yoxladıqdan sonra sizinlə əlaqə saxlayacaq.</p>
+      <div role="status" className="rounded-3xl bg-cream p-8 text-ink">
+        <p className="font-display text-3xl leading-tight text-wine">Materialınız göndərildi. Redaksiya yoxladıqdan sonra sizinlə əlaqə saxlayacaq.</p>
       </div>
     );
   }
@@ -42,13 +42,13 @@ export function SubmitForm({ action, kind }: Props) {
         <label htmlFor={id} className="text-sm font-semibold text-ink/80">{label}</label>
         {control(aria)}
         {hint && <p id={`${id}-hint`} className="text-sm text-ink/60">{hint}</p>}
-        {err[name] && <p id={`${id}-error`} role="alert" className="text-sm font-medium text-nar">{err[name]}</p>}
+        {err[name] && <p id={`${id}-error`} role="alert" className="text-sm font-medium text-red-800">{err[name]}</p>}
       </div>
     );
   };
 
   return (
-    <form action={formAction} noValidate className="relative grid gap-5 rounded-3xl bg-white/80 p-6 ring-1 ring-ink/5 backdrop-blur md:p-8">
+    <form action={formAction} noValidate className="relative grid gap-5 rounded-3xl bg-cream p-6 text-ink md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "Adınız", (a) => <input {...a} value={v.name} onChange={set("name")} autoComplete="name" required className={input} />)}
         {field("phone", "Telefon", (a) => <input {...a} value={v.phone} onChange={set("phone")} type="tel" autoComplete="tel" required className={input} />)}
@@ -74,9 +74,9 @@ export function SubmitForm({ action, kind }: Props) {
         <input id="sf-website" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
-      {err.form && <p role="alert" className="rounded-xl bg-nar/10 px-4 py-3 font-medium text-nar">{err.form}</p>}
+      {err.form && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 font-medium text-red-800">{err.form}</p>}
       <div className="flex flex-wrap items-center gap-4">
-        <button disabled={pending} className="rounded-full bg-pine px-7 py-3.5 font-bold text-paper transition-colors hover:bg-[var(--acc)] hover:text-[var(--on-acc)] disabled:opacity-60">
+        <button disabled={pending} className="caps rounded-full bg-wine px-8 py-4 text-cream transition-colors hover:bg-wine-deep disabled:opacity-60">
           {pending ? "Göndərilir…" : "Materialı göndər"}
         </button>
         <a href={buildWhatsAppUrl(v)} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink/80 underline-offset-4 hover:underline">

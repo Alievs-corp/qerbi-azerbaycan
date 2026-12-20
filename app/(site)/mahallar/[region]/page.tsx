@@ -22,29 +22,29 @@ export default async function Page({ params }: Params) {
   if (!region) notFound();
   return (
     <>
-      <PageHero title={region.name} image="/media/landscapes/hero-1.jpg" tone="gol" lead={region.summary}>
-        <p className="mt-6 text-sm text-paper/70"><Link href="/mahallar/" className="hover:text-chamomile">Mahallar</Link> / {region.name}</p>
+      <PageHero title={region.name} image="/media/landscapes/hero-1.jpg" lead={region.summary}>
+        <p className="mt-6 text-sm text-cream/70"><Link href="/mahallar/" className="hover:text-gold">Mahallar</Link> / {region.name}</p>
       </PageHero>
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
-        {region.source && <p className="max-w-2xl border-l-2 border-teal pl-4 text-ink/75">{region.source}</p>}
+        {region.source && <p className="max-w-2xl border-l-2 border-teal pl-4 text-cream/75">{region.source}</p>}
         {region.settlements.length ? (
           <>
             <h2 className="mt-12 font-display text-4xl">Kəndlər və yaşayış məntəqələri</h2>
             <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {region.settlements.map((s) => (
-                <li key={s.slug} className="border-t border-ink/20">
+                <li key={s.slug} className="border-t border-cream/20">
                   <Link href={`/mahallar/${region.slug}/${s.slug}/`} className="group block py-4">
                     <span className="font-display text-2xl group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{s.name}</span>
-                    <span className="mt-1 block text-sm text-ink/65">{s.summary}</span>
+                    <span className="mt-1 block text-sm text-cream/65">{s.summary}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </>
         ) : (
-          <div className="mt-12 max-w-2xl rounded-3xl bg-pine p-8 text-paper">
+          <div className="mt-12 max-w-2xl rounded-3xl bg-wine-deep p-8 text-cream">
             <p className="font-display text-2xl">Bu mahalın kəndləri hələ əlavə edilməyib.</p>
-            <p className="mt-3 text-paper/80">Kəndlərin adları, tarixi və xatirələri haqqında məlumatınız varsa, bizə göndərin.</p>
+            <p className="mt-3 text-cream/80">Kəndlərin adları, tarixi və xatirələri haqqında məlumatınız varsa, bizə göndərin.</p>
             <PillButton href="/material-gonder/" className="mt-6">Material göndər</PillButton>
           </div>
         )}

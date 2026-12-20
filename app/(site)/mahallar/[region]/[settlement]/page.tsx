@@ -25,21 +25,21 @@ export default async function Page({ params }: Params) {
   const onlySummary = s.body.length === 0 || (s.body.length === 1 && s.body[0].text === s.summary);
   return (
     <article>
-      <header data-page-tone="gol" data-tone="gol" className="tone-header rounded-b-[2rem] px-5 pb-14 pt-36 text-paper md:rounded-b-[2.5rem] md:px-10 md:pt-44">
+      <header className="bg-gradient-to-b from-wine-deep to-wine px-5 pb-16 pt-44 text-center md:px-10 md:pt-52">
         <div className="mx-auto max-w-4xl">
-          <p className="text-sm text-paper/70">
-            <Link href="/mahallar/" className="hover:text-chamomile">Mahallar</Link> /{" "}
-            <Link href={`/mahallar/${region.slug}/`} className="hover:text-chamomile">{region.name}</Link> / {s.name}
+          <p className="text-sm text-cream/70">
+            <Link href="/mahallar/" className="hover:text-gold">Mahallar</Link> /{" "}
+            <Link href={`/mahallar/${region.slug}/`} className="hover:text-gold">{region.name}</Link> / {s.name}
           </p>
-          <h1 className="mt-6 font-display text-5xl text-white md:text-7xl">{s.name}</h1>
-          {s.status && <p className="tone-chip mt-6 inline-block px-3 py-1 text-sm font-semibold">Məlumatın statusu: {s.status}</p>}
+          <span className="rule" /><h1 className="hero-title text-[clamp(2.6rem,8vw,6.5rem)]">{s.name}</h1>
+          {s.status && <p className="caps mt-6 inline-block rounded-full border border-gold/60 px-4 py-1.5 text-gold">Məlumatın statusu: {s.status}</p>}
         </div>
       </header>
       <div className="mx-auto max-w-4xl px-5 py-16 md:px-10">
         {onlySummary ? <p className="text-xl">{s.summary}</p> : <Prose blocks={s.body} className="text-[1.1rem] leading-[1.8]" />}
-        <div className="mt-14 rounded-3xl bg-pine p-8 text-paper">
+        <div className="mt-14 rounded-3xl bg-wine-deep p-8 text-cream">
           <p className="font-display text-2xl">{s.name} haqqında məlumatınız var?</p>
-          <p className="mt-3 text-paper/80">Kəndin tarixi, köhnə fotoşəkillər, ailə xatirələri və sənədlər bu səhifəni tamamlayacaq.</p>
+          <p className="mt-3 text-cream/80">Kəndin tarixi, köhnə fotoşəkillər, ailə xatirələri və sənədlər bu səhifəni tamamlayacaq.</p>
           <PillButton href="/material-gonder/" className="mt-6">Material göndər</PillButton>
         </div>
       </div>

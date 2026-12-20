@@ -12,15 +12,15 @@ export default function Page() {
   const intro = page.blocks.find((b) => b.type === "p")?.text;
   return (
     <>
-      <PageHero title={page.title} image="/media/landscapes/hero-4.jpg" tone="firuze" lead={intro} />
+      <PageHero title={page.title} image="/media/landscapes/hero-4.jpg" lead={intro} />
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[22rem_1fr]">
         <div className="grid content-start gap-4">
-          <a href={`tel:${PHONE.tel}`} className="rounded-3xl bg-pine p-7 text-paper transition-colors hover:bg-teal">
-            <span className="text-sm text-paper/70">Telefon</span>
+          <a href={`tel:${PHONE.tel}`} className="rounded-3xl bg-wine-deep p-7 text-cream transition-colors hover:bg-wine-deep">
+            <span className="text-sm text-cream/70">Telefon</span>
             <span className="mt-1 block text-3xl font-extrabold tracking-tight">{PHONE.display}</span>
           </a>
-          <a href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-3xl bg-firuze p-7 text-white transition-opacity hover:opacity-90">
-            <span className="text-sm text-white/80">WhatsApp</span>
+          <a href={PHONE.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-3xl border border-gold/50 p-7 transition-colors hover:bg-wine-deep">
+            <span className="caps text-gold">WhatsApp</span>
             <span className="mt-1 block text-2xl font-extrabold tracking-tight">Yazışmağa başla</span>
           </a>
         </div>

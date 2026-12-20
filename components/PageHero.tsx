@@ -1,19 +1,20 @@
 import type { ReactNode } from "react";
 import { withBase } from "@/lib/base";
-import type { Tone } from "@/lib/tones";
-import { DisplayTitle } from "./DisplayTitle";
+import { CloudEdge } from "./CloudEdge";
 
-type Props = { title: string; lead?: string; image?: string; tone?: Tone; children?: ReactNode };
+type Props = { title: string; eyebrow?: string; lead?: string; image?: string; children?: ReactNode };
 
-/** Full-bleed photo header washed in the page's section colour. */
-export function PageHero({ title, lead, image = "/media/landscapes/hero-2.jpg", tone = "nar", children }: Props) {
+/** Full-bleed warm photo with a centred serif title; its lower edge clouds over into the page. */
+export function PageHero({ title, eyebrow, lead, image = "/media/landscapes/hero-2.jpg", children }: Props) {
   return (
-    <header data-page-tone={tone} data-tone={tone} className="relative isolate overflow-hidden rounded-b-[2rem] bg-pine text-paper md:rounded-b-[2.5rem]">
-      <img src={withBase(image)} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-      <div className="hero-wash absolute inset-0 -z-10" />
-      <div className="mx-auto max-w-7xl px-5 pb-14 pt-36 md:px-10 md:pb-20 md:pt-44">
-        <DisplayTitle as="h1" text={title} className="text-white" />
-        {lead && <p className="mt-6 max-w-xl text-lg text-paper/90">{lead}</p>}
+    <header className="relative isolate overflow-hidden px-5 pb-44 pt-44 text-center md:pb-52 md:pt-52">
+      <img src={withBase(image)} alt="" className="warm absolute inset-0 -z-30 h-full w-full object-cover" />
+      <div className="photo-shade absolute inset-0 -z-20" />
+      <CloudEdge />
+      <div className="mx-auto max-w-5xl">
+        {eyebrow && <><p className="eyebrow">{eyebrow}</p><span className="rule" /></>}
+        <h1 className="hero-title text-[clamp(2.4rem,8vw,6.5rem)]">{title}</h1>
+        {lead && <p className="mx-auto mt-6 max-w-2xl font-display text-[clamp(1.3rem,2.2vw,1.75rem)] leading-snug">{lead}</p>}
         {children}
       </div>
     </header>
