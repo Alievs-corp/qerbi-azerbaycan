@@ -53,6 +53,11 @@ describe("parseArticleDetail", () => {
     expect(a.author).toBe("Nazim Mustafa, tarix üzrə fəlsəfə doktoru");
     expect(allText(a.body)).not.toContain("Nazim Mustafa");
   });
+  it("keeps a closing sentence that ends with punctuation in the body", () => {
+    const e = parseArticleDetail(fx("article-el-yeridi.html"));
+    expect(e.author).toBeUndefined();
+    expect(e.body.at(-1)!.text).toBe("…Beləcə boşaldı kənd.");
+  });
   it("drops the view counter", () => {
     expect(allText(a.body)).not.toContain("Baxış sayı");
   });
@@ -74,6 +79,12 @@ describe("people", () => {
     expect(abbas!.excerpt).toBeUndefined();
     expect(abbas!.url).toBe("/pages/sexsiyyetler.php?id=19");
     expect(abbas!.image).toBe("/uploads/people/2ce28bf3ec863675be9205dcb0e711dc.jpg");
+  });
+  it("uses the source box as the biography when the body is empty", () => {
+    const p = parsePersonDetail(fx("person-19.html"));
+    expect(p.years).toBe("1864 — 1919");
+    expect(p.body[0].text.startsWith("Abbas Məhəmmədzadə təxminən 1864-ci ildə")).toBe(true);
+    expect(p.body.length).toBeGreaterThanOrEqual(3);
   });
   it("reads a person detail", () => {
     const p = parsePersonDetail(fx("person-41.html"));
@@ -113,6 +124,13 @@ describe("parseStaticPage", () => {
     expect(p.blocks).toContainEqual({ type: "h2", text: "Layihə heyəti" });
     expect(p.blocks).toContainEqual({ type: "p", text: "Baş redaktor: _______" });
     expect(allText(p.blocks)).not.toContain("Ana səhifəyə qayıt");
+  });
+  it("falls back to the page container when there is no <main>", () => {
+    const p = parseStaticPage(fx("material-gonder.html"));
+    expect(p.eyebrow).toBe("ORTAQ TARİXİMİZİ QORUYAQ");
+    expect(p.title).toBe("Öz kəndinin tarixini yaşat");
+    expect(p.blocks[0].text.startsWith("Hər kəndin bir tarixi")).toBe(true);
+    expect(allText(p.blocks)).not.toContain("QƏRBİ AZƏRBAYCAN");
   });
   it("collapses wrapped whitespace and keeps list items", () => {
     const p = parseStaticPage(fx("layihe-haqqinda.html"));

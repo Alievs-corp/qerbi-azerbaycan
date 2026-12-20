@@ -1,0 +1,51 @@
+{
+  "slug": "xatireler",
+  "eyebrow": "QƏRBİ AZƏRBAYCANIN ORTAQ YADDAŞI",
+  "title": "Ailə xatirələri",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Nəsildən-nəslə ötürülən tarix"
+    },
+    {
+      "type": "p",
+      "text": "Hər bir ailənin öz tarixi, öz xatirələri və qorunmağa layiq yaddaşı var. Bu bölmədə Qərbi Azərbaycandan olan ailələrin həyat hekayələri, ata-babaların xatirələri və nəsildən-nəslə ötürülən məlumatlar toplanacaq."
+    },
+    {
+      "type": "h2",
+      "text": "Yaddaşınızı bizimlə paylaşın"
+    },
+    {
+      "type": "p",
+      "text": "Ailənizin tarixini, köhnə fotoşəkilləri, məktubları, sənədləri və doğmalarınızdan eşitdiyiniz xatirələri rəqəmsal arxivimizə təqdim edin."
+    },
+    {
+      "type": "h2",
+      "text": "Bu bölmədə nələr toplanacaq?"
+    },
+    {
+      "type": "li",
+      "text": "Ailə tarixləri və şəcərələr"
+    },
+    {
+      "type": "li",
+      "text": "Babaların və nənələrin xatirələri"
+    },
+    {
+      "type": "li",
+      "text": "Kənd və mahal həyatına dair yaddaş nümunələri"
+    },
+    {
+      "type": "li",
+      "text": "Tarixi ailə fotoşəkilləri"
+    },
+    {
+      "type": "li",
+      "text": "Məktublar, sənədlər və şəxsi arxivlər"
+    },
+    {
+      "type": "p",
+      "text": "Təqdim olunan materiallar redaktor yoxlamasından və mənbə araşdırmasından sonra dərc ediləcək."
+    }
+  ]
+}

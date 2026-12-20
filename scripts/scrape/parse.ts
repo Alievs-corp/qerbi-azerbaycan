@@ -35,7 +35,8 @@ function paragraphs(el: HTMLElement | null): Block[] {
 /** Trailing short lines after the last long paragraph are the author signature. */
 function splitAuthor(body: Block[]): { body: Block[]; author?: string } {
   let i = body.length;
-  while (i > 0 && body.length - i < 2 && body[i - 1].text.length < 80) i--;
+  // A signature line is short and never ends a sentence ("Nazim Mustafa," / "Cəlal Allahverdiyev").
+  while (i > 0 && body.length - i < 2 && body[i - 1].text.length < 80 && !/[.!?…]$/.test(body[i - 1].text)) i--;
   if (i === body.length || i === 0 || body[i - 1].text.length < 120) return { body };
   return { body: body.slice(0, i), author: body.slice(i).map((b) => b.text).join(" ").replace(/,\s*,/g, ",") };
 }
@@ -79,11 +80,16 @@ export function parsePeopleList(html: string): { name: string; url: string; exce
 export function parsePersonDetail(html: string): { name: string; years?: string; image?: string; body: Block[] } {
   const art = root(html).querySelector("article.person-article")!;
   const years = text(art.querySelector(".article-years")) || undefined;
+  let body = paragraphs(art.querySelector(".article-body"));
+  // Some biographies were entered in the "Mənbə və istinad" box instead of the body.
+  const source = paragraphs(art.querySelector(".article-source p"));
+  if (!body.length) body = source;
+  else if (source.length) body = [...body, { type: "h3", text: "Mənbə və istinad" }, ...source];
   return {
     name: text(art.querySelector("h1")),
     years,
     image: art.querySelector("img")?.getAttribute("src") || undefined,
-    body: paragraphs(art.querySelector(".article-body")),
+    body,
   };
 }
 
@@ -115,7 +121,9 @@ export function parseSettlementDetail(html: string): { body: Block[]; status?: s
 const BLOCK_TAGS: Record<string, Block["type"]> = { p: "p", h2: "h2", h3: "h3", li: "li" };
 
 export function parseStaticPage(html: string): Omit<StaticPage, "slug"> {
-  const main = root(html).querySelector("main")!;
+  const doc = root(html);
+  // Some old pages (material-gonder.php) have no <main>: use the content container instead of header/footer.
+  const main = doc.querySelector("main") ?? doc.querySelector("body > .container") ?? doc.querySelector("body")!;
   const h1 = main.querySelector("h1");
   const eyebrowEl = main.querySelector("small, .eyebrow");
   const eyebrow = eyebrowEl && h1 && main.innerHTML.indexOf(eyebrowEl.outerHTML) < main.innerHTML.indexOf(h1.outerHTML)

@@ -1,0 +1,31 @@
+{
+  "slug": "haqqimizda",
+  "eyebrow": "HAQQIMIZDA",
+  "title": "Qərbi Azərbaycan — Tariximiz, yaddaşımız, irsimiz",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Qerbiazerbaycan.az Qərbi Azərbaycanın tarixi və milli-mədəni irsinin qorunması, araşdırılması və gələcək nəsillərə çatdırılması məqsədilə yaradılmış elektron informasiya və arxiv platformasıdır."
+    },
+    {
+      "type": "p",
+      "text": "Platforma tarixi yaşayış məntəqələri, görkəmli şəxsiyyətlər, arxiv sənədləri, xəritələr, foto və video materiallar, elmi araşdırmalar və xatirələrin vahid elektron məkanda toplanmasına və ictimaiyyətə təqdim edilməsinə xidmət edir."
+    },
+    {
+      "type": "h2",
+      "text": "Layihə heyəti"
+    },
+    {
+      "type": "p",
+      "text": "Baş redaktor: _______"
+    },
+    {
+      "type": "p",
+      "text": "İdeya müəllifi: _______"
+    },
+    {
+      "type": "p",
+      "text": "Sayt dizayneri: Vüqar İsmayılov"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "elaqe",
+  "eyebrow": "BİZİMLƏ ƏLAQƏ",
+  "title": "Əlaqə",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Qərbi Azərbaycan"
+    },
+    {
+      "type": "p",
+      "text": "Tarixi məlumat, fotoşəkil, sənəd, xəritə və xatirələrinizi bizimlə bölüşmək, eləcə də layihə ilə bağlı müraciət etmək üçün əlaqə saxlaya bilərsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Telefon:"
+    }
+  ]
+}
