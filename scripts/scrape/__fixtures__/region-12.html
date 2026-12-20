@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Göyçə mahalı | Qərbi Azərbaycan</title>
+
+<meta name="description"
+content="Göyçə haqqında tarixi məlumatlar, xəritə və rəqəmsal arxiv.">
+
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<style>
+.archive-page {
+    padding: 55px 0 80px;
+    min-height: 65vh;
+}
+
+.archive-head {
+    margin-bottom: 30px;
+}
+
+.archive-head small,
+.detail-label {
+    color: #b9975b;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.archive-head h1 {
+    font: clamp(32px, 5vw, 48px) Georgia, serif;
+    color: #18342d;
+    margin: 12px 0;
+}
+
+.archive-head p {
+    color: #68756f;
+    max-width: 720px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    max-width: 650px;
+    margin: 25px 0 35px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-size: 15px;
+}
+
+.search-form button {
+    border: 0;
+    background: #bd9c60;
+    color: #142b27;
+    padding: 0 23px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.region-grid,
+.settlement-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.region-card,
+.settlement-card {
+    display: block;
+    background: #f2f1ec;
+    padding: 24px;
+    border-bottom: 3px solid #c3a267;
+    transition: .2s;
+}
+
+.region-card:hover,
+.settlement-card:hover {
+    transform: translateY(-3px);
+    background: #ebe8df;
+}
+
+.region-card h2,
+.settlement-card h3 {
+    font: 23px Georgia, serif;
+    color: #18342d;
+    margin: 10px 0;
+}
+
+.region-card p,
+.settlement-card p {
+    font-size: 14px;
+    color: #68756f;
+}
+
+.region-card small,
+.settlement-card small {
+    color: #a48750;
+}
+
+.back-link {
+    display: inline-block;
+    margin: 0 0 25px;
+    color: #987b45;
+    font-weight: bold;
+}
+
+.detail-box {
+    background: #f4f2ec;
+    padding: 30px;
+    margin: 25px 0;
+    border-left: 4px solid #bd9c60;
+}
+
+.detail-box h2 {
+    font: 30px Georgia, serif;
+    color: #18342d;
+    margin: 12px 0 18px;
+}
+
+.detail-box p {
+    color: #58665f;
+    line-height: 1.8;
+}
+
+.history-names {
+    color: #987b45 !important;
+    font-style: italic;
+}
+
+.source-note {
+    font-size: 13px;
+    color: #777;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+.status-label {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #e9e4d8;
+    color: #79633d;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.village-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.village-section {
+    background: #f4f2ec;
+    padding: 25px;
+    border-bottom: 3px solid #c3a267;
+}
+
+.village-section h3 {
+    font: 23px Georgia, serif;
+    color: #18342d;
+    margin: 0 0 12px;
+}
+
+.village-section p {
+    color: #68756f;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.section-number {
+    color: #b9975b;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.map-section {
+    margin-top: 35px;
+}
+
+.map-section h2,
+.village-extra h2 {
+    font: 30px Georgia, serif;
+    color: #18342d;
+    margin-bottom: 18px;
+}
+
+.map-frame {
+    width: 100%;
+    height: 380px;
+    border: 0;
+    display: block;
+    background: #f2f1ec;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #987b45;
+    font-weight: bold;
+}
+
+.gallery-placeholder {
+    border: 1px dashed #c3a267;
+    padding: 35px 20px;
+    text-align: center;
+    background: #faf9f5;
+}
+
+.gallery-placeholder p {
+    color: #68756f;
+    margin: 8px 0;
+}
+
+.gallery-placeholder small {
+    color: #a48750;
+}
+
+.village-extra {
+    margin-top: 35px;
+}
+
+.empty-state {
+    padding: 30px;
+    background: #f3f1eb;
+    color: #68756f;
+}
+
+@media(max-width:800px) {
+    .region-grid,
+    .settlement-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .village-sections {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:520px) {
+    .region-grid,
+    .settlement-grid,
+    .village-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form button {
+        padding: 14px;
+    }
+
+    .detail-box {
+        padding: 20px;
+    }
+
+    .map-frame {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="wrap head">
+        <a class="logo" href="/">
+            <b>QA</b>
+            <span>QƏRBİ AZƏRBAYCAN
+                <small>Tariximiz · Yaddaşımız · İrsimiz</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="/">Ana səhifə</a>
+            <a href="/pages/tarix.php">Tariximiz</a>
+            <a href="/pages/mahallar.php">Mahallar və kəndlər</a>
+            <a href="/pages/sexsiyyetler.php">Şəxsiyyətlər</a>
+            <a href="/pages/arxiv.php">Arxiv</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap archive-page">
+
+    <div class="archive-head">
+        <small>RƏQƏMSAL TARİX VƏ MƏDƏNİ İRS</small>
+        <h1>Mahallar və kəndlər</h1>
+        <p>
+            Qərbi Azərbaycanın tarixi mahallarını, kəndlərini,
+            yaşayış məntəqələrini və onların yaddaşını araşdırın.
+        </p>
+    </div>
+
+    
+        <a class="back-link" href="/pages/mahallar.php">
+            ← Bütün mahallara qayıt
+        </a>
+
+        
+            <!-- SEÇİLMİŞ MAHAL -->
+
+            <div class="archive-head">
+                <small>SEÇİLMİŞ MAHAL</small>
+                <h1>Göyçə</h1>
+
+                                    <p>İrəvan xanlığının tarixi mahallarından biri.</p>
+                
+                                    <p class="source-note">
+                        Mənbə və istinad:
+                        Mənbə: Prezident Kitabxanası — İrəvan xanlığı.                    </p>
+                            </div>
+
+            <h2>Kəndlər və yaşayış məntəqələri</h2>
+
+            
+                <div class="settlement-grid">
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=46">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Adıyaman</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=30">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Ağbulaq</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=57">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Ağcakəlkidi</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=76">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Ağcaqala</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=14">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Ağkilsə</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=87">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Ağkilsə</h3>
+
+                            <p>
+                                Göyçə mahalının qədim yaşayış məntəqələrindən olan Ağkilsə kəndi zəngin tarixi, özünəməxsus adət-ənənələri və                             </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=29">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Altuntaxt</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=23">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Azadkaha</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=70">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Basarkeçər</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=28">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Bədəli</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=21">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Bədkal</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=36">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Böyük Dayə</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=4">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Böyük Ördək</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=42">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Böyük Yengicə</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=9">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Buğdayitəpə</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=25">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Buzxana</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=2">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Camalgöl</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=45">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Canqur</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=38">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Canqurtaran</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=82">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Çətən</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=88">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Cil</h3>
+
+                            <p>
+                                Cil kəndi Krasnoselo (indiki Çəmbərək) rayonunu Vardenis rayonundan ayıran ilk yaşayış məntəqəsidir. Tarixi mə                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=74">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Dəli Ağacan</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=39">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Dəlikdaş</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=22">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Dəliqardaş</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=34">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Digər Ağkilsa</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=71">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Digər Keşişkənd</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=41">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Dilənçi</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=10">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Dilican</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=60">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Döyürək</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=19">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Əlkovas</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=26">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Əmirkənd</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=33">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Əmiryar</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=83">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Ərdanuc</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=85">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Əyriçə</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=81">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Göldək</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=35">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Gölkənd</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=11">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Gör</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=31">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Görüçüören</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=50">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Göyrənis</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=1">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Horaduz</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=64">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>İlanlı</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=63">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>İrəkənd</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=40">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>İynədir</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=55">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Karçan</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=66">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Kediqarabulaq</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=24">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Keşişkənd</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=65">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Keşişkənd</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=8">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Kəməndbulaq</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=17">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Kənizək</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=37">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Kiçik Dayə</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=5">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Kiçik Ördək</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=48">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Kiçik Yenicə</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=20">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Kolanı</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=77">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Mərəq</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=78">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Məzrə</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=61">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Nahdam</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=12">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qalaçıq</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=79">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qaraçubuq</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=3">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qaradəli</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=27">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qarakilsə</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=54">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qaraköynək</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=13">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qaraören</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=59">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qazançı</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=44">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qazanlıqdərə</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=69">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qırxbulaq</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=56">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qızılca</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=32">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qızıldaş</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=67">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qızılkilsə</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=15">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qızılören (Övüdoyrat)</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=53">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Qızıltəpə</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=73">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Quşçu</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=6">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Şahaççı</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=84">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Şahnəzər</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=49">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Salaməleyk</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=51">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Siyaqud</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=72">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Solaq</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=68">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Söyüdlü</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=47">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Uzunxaç</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=52">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Vanevan</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=7">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Vardenis</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=58">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Vəlikənd</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=43">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Virs (Dərbənd)</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=16">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Xaç</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=75">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Xatun</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=62">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Yalaqlı</h3>
+
+                            <p>
+                                Tarixi Məzrə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=18">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Zar</h3>
+
+                            <p>
+                                Tarixi Göyçə nahiyəsi kəndi.                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                        <a class="settlement-card"
+                           href="?region=12&settlement=80">
+
+                            <small>YAŞAYIŞ MƏNTƏQƏSİ</small>
+
+                            <h3>Zod</h3>
+
+                            <p>
+                                Zod — Göyçə mahalının Basarkeçər rayonunda yerləşən qədim yaşayış məntəqəsidir. Kənd rayon mərkəzindən 9 km şə                            </p>
+
+                            <small>Tarixi səhifəni aç →</small>
+
+                        </a>
+
+                    
+                </div>
+
+            
+        
+    
+</main>
+
+<footer>
+    <div class="wrap">
+        © 2026 Qərbi Azərbaycan ·
+        Tariximiz, yaddaşımız, irsimiz
+    </div>
+</footer>
+
+</body>
+</html>
