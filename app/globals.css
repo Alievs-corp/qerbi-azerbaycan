@@ -34,7 +34,7 @@
     line-height: 0.92;
     letter-spacing: -0.02em;
     font-size: clamp(2.6rem, 8.2vw, 7.5rem);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     padding-inline-start: 0.06em; /* room for the italic swash overhang */
     hyphens: manual;
     text-wrap: balance;
