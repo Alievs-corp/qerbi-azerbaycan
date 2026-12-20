@@ -1,0 +1,102 @@
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+const store = new Map<string, string>();
+vi.mock("next/headers", () => ({
+  cookies: async () => ({
+    get: (n: string) => (store.has(n) ? { name: n, value: store.get(n)! } : undefined),
+    set: (n: string, v: string) => void store.set(n, v),
+    delete: (n: string) => void store.delete(n),
+  }),
+  headers: async () => new Headers(),
+}));
+const revalidatePath = vi.fn();
+vi.mock("next/cache", () => ({ revalidatePath: (...a: unknown[]) => revalidatePath(...a) }));
+
+vi.stubEnv("SESSION_SECRET", "test-secret-test-secret-test-secret-123");
+vi.stubEnv("ADMIN_USERNAME", "admin");
+
+const { prisma } = await import("@/lib/db");
+const { createSession } = await import("@/lib/auth/session");
+const { createArticle, updateArticle, deleteArticle } = await import("@/app/actions/articles");
+const { resetDb } = await import("./helpers");
+
+const form = (fields: Record<string, string | string[]>) => {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(fields)) for (const x of [v].flat()) fd.append(k, x);
+  return fd;
+};
+const valid = (over: Record<string, string | string[]> = {}) =>
+  form({ title: "Göyçə mahalı", slug: "", date: "2026-12-20", categories: ["tarix"], image: "", author: "", body: "Birinci paraqraf.\n\nİkinci.", published: "on", ...over });
+
+const redirectTo = (path: string) => expect.objectContaining({ digest: expect.stringContaining(path) });
+
+beforeAll(resetDb);
+beforeEach(async () => {
+  store.clear();
+  revalidatePath.mockClear();
+  await prisma.article.deleteMany();
+  await createSession("admin");
+});
+
+describe("createArticle", () => {
+  it("stores the article, refreshes the site and returns to the list", async () => {
+    await expect(createArticle({}, valid())).rejects.toEqual(redirectTo("/admin/meqaleler/"));
+    const a = await prisma.article.findUniqueOrThrow({ where: { slug: "goyce-mahali" } });
+    expect(a.body).toEqual([{ type: "p", text: "Birinci paraqraf." }, { type: "p", text: "İkinci." }]);
+    expect(a.published).toBe(true);
+    expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+  });
+  it("gives a repeated title the next free slug", async () => {
+    await createArticle({}, valid()).catch(() => {});
+    await createArticle({}, valid()).catch(() => {});
+    expect((await prisma.article.findMany({ orderBy: { id: "asc" } })).map((a) => a.slug)).toEqual(["goyce-mahali", "goyce-mahali-2"]);
+  });
+  it("returns field errors and stores nothing for invalid input", async () => {
+    const res = await createArticle({}, valid({ title: "  ", categories: [], date: "20.12.2026", body: "", image: "javascript:alert(1)" }));
+    expect(res.errors).toEqual({
+      title: "Başlıq tələb olunur",
+      categories: "Ən azı bir kateqoriya seçin",
+      date: "Tarix düzgün deyil",
+      body: "Mətn tələb olunur",
+      image: "Şəkil ünvanı düzgün deyil",
+    });
+    expect(await prisma.article.count()).toBe(0);
+  });
+  it("refuses a hand-typed slug that is already taken", async () => {
+    await createArticle({}, valid()).catch(() => {});
+    expect((await createArticle({}, valid({ title: "Başqa", slug: "goyce-mahali" }))).errors).toEqual({ slug: "Bu slug artıq var" });
+  });
+  it("redirects to login and stores nothing without a session", async () => {
+    store.clear();
+    await expect(createArticle({}, valid())).rejects.toEqual(redirectTo("/admin/giris/"));
+    expect(await prisma.article.count()).toBe(0);
+  });
+});
+
+describe("updateArticle and deleteArticle", () => {
+  async function seedTwo() {
+    await createArticle({}, valid()).catch(() => {});
+    await createArticle({}, valid({ title: "İrəvan qalası" })).catch(() => {});
+    return prisma.article.findMany({ orderBy: { id: "asc" } });
+  }
+  it("updates fields, can hide the article and keeps the slug unless changed", async () => {
+    const [a] = await seedTwo();
+    await expect(updateArticle(a.id, {}, valid({ title: "Göyçə mahalı (yenilənib)", slug: "goyce-mahali", published: "" })))
+      .rejects.toEqual(redirectTo("/admin/meqaleler/"));
+    const b = await prisma.article.findUniqueOrThrow({ where: { id: a.id } });
+    expect([b.title, b.slug, b.published]).toEqual(["Göyçə mahalı (yenilənib)", "goyce-mahali", false]);
+  });
+  it("refuses a slug that belongs to another article", async () => {
+    const [a] = await seedTwo();
+    expect((await updateArticle(a.id, {}, valid({ slug: "irevan-qalasi" }))).errors).toEqual({ slug: "Bu slug artıq var" });
+  });
+  it("deletes, and refuses without a session", async () => {
+    const [a, b] = await seedTwo();
+    await expect(deleteArticle(a.id)).rejects.toEqual(redirectTo("/admin/meqaleler/"));
+    expect(await prisma.article.count()).toBe(1);
+    store.clear();
+    await expect(deleteArticle(b.id)).rejects.toEqual(redirectTo("/admin/giris/"));
+    await expect(updateArticle(b.id, {}, valid())).rejects.toEqual(redirectTo("/admin/giris/"));
+    expect(await prisma.article.count()).toBe(1);
+  });
+});
