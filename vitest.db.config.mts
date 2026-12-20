@@ -6,7 +6,7 @@ import "dotenv/config";
 // DB-backed tests: run against DATABASE_URL_TEST only, one file at a time (shared database).
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { "@": path.resolve(import.meta.dirname, ".") } },
+  resolve: { alias: { "@": path.resolve(import.meta.dirname, "."), "server-only": path.resolve(import.meta.dirname, "tests/server-only-stub.ts") } },
   test: {
     include: ["tests/db/**/*.test.{ts,tsx}"],
     environment: "node",
