@@ -12,11 +12,15 @@ const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
   ".ico": "image/x-icon", ".woff2": "font/woff2" };
 
 http.createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  if (base && !p.startsWith(base + "/") && p !== base) { res.writeHead(404); return res.end(); }
+  let p;
+  try { p = decodeURIComponent(new URL(req.url, "http://x").pathname); }
+  catch { res.writeHead(400); return res.end(); }
+  // GitHub Pages redirects the bare base path to its trailing-slash form.
+  if (base && p === base) { res.writeHead(301, { location: base + "/" }); return res.end(); }
+  if (base && !p.startsWith(base + "/")) { res.writeHead(404); return res.end(); }
   p = p.slice(base.length) || "/";
   let file = path.join(root, p);
-  if (!file.startsWith(root)) { res.writeHead(403); return res.end(); }
+  if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403); return res.end(); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
   if (!fs.existsSync(file)) {
     res.writeHead(404, { "content-type": types[".html"] });

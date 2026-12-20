@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "/qerbi-azerbaycan";
 const port = 4173;
 
-// Run after `NEXT_PUBLIC_BASE_PATH=/qerbi-azerbaycan npm run build`.
+// Run after `npm run build:pages` (builds with the GitHub Pages base path).
 export default defineConfig({
   testDir: "tests/e2e",
   use: { baseURL: `http://localhost:${port}${base}/` },

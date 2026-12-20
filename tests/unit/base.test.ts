@@ -19,3 +19,11 @@ describe("withBase", () => {
     expect(withBase("/a")).toBe("/a");
   });
 });
+
+describe("withBase edge cases", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("leaves protocol-relative URLs untouched", () => {
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/qerbi-azerbaycan");
+    expect(withBase("//cdn.example/x.jpg")).toBe("//cdn.example/x.jpg");
+  });
+});
