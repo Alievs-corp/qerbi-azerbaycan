@@ -6,4 +6,7 @@ if (!pw || pw.length < 10) {
   console.error("Şifrə ən azı 10 simvol olmalıdır.");
   process.exit(1);
 }
-console.log(bcrypt.hashSync(pw, 12));
+const hash = bcrypt.hashSync(pw, 12);
+console.log(`Vercel üçün (olduğu kimi):\n${hash}\n`);
+// Next expands "$name" inside .env values, so the dollars must be escaped there.
+console.log(`.env üçün:\nADMIN_PASSWORD_HASH="${hash.replaceAll("$", "\\$")}"`);
