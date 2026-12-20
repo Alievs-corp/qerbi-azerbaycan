@@ -3,9 +3,8 @@
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth/guard";
 import { prisma } from "@/lib/db";
-import { Prisma } from "@/lib/generated/prisma/client";
+import { freeSlug, isUniqueViolation } from "@/lib/admin-actions";
 import { revalidateSite } from "@/lib/revalidate";
-import { azSlug, uniqueSlug } from "@/lib/slug";
 import { type ArticleInput, type FormState, fieldErrors, MESSAGES, parseArticleForm } from "@/lib/validation";
 
 const LIST = "/admin/meqaleler/";
@@ -15,13 +14,8 @@ const toData = (d: ArticleInput) => ({
   author: d.author || null, body: d.body, published: d.published,
 });
 
-async function freeSlug(title: string) {
-  const base = azSlug(title) || "meqale";
-  const taken = await prisma.article.findMany({ where: { slug: { startsWith: base } }, select: { slug: true } });
-  return uniqueSlug(base, new Set(taken.map((t) => t.slug)));
-}
-
-const isUniqueViolation = (e: unknown) => e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002";
+const articleSlugs = async (base: string) =>
+  (await prisma.article.findMany({ where: { slug: { startsWith: base } }, select: { slug: true } })).map((a) => a.slug);
 
 export async function createArticle(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
@@ -30,7 +24,7 @@ export async function createArticle(_prev: FormState, fd: FormData): Promise<For
   const d = parsed.data;
   if (d.slug && (await prisma.article.findUnique({ where: { slug: d.slug } }))) return { errors: { slug: MESSAGES.slugTaken } };
   try {
-    await prisma.article.create({ data: { ...toData(d), slug: d.slug || (await freeSlug(d.title)) } });
+    await prisma.article.create({ data: { ...toData(d), slug: d.slug || (await freeSlug(d.title, "meqale", articleSlugs)) } });
   } catch (e) {
     if (isUniqueViolation(e)) return { errors: { slug: MESSAGES.slugTaken } };
     throw e;

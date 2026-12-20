@@ -1,0 +1,41 @@
+import type { ReactNode } from "react";
+
+export type FieldDef = {
+  name: string;
+  label: string;
+  kind?: "text" | "textarea" | "image" | "slug";
+  hint?: ReactNode;
+  rows?: number;
+  /** for kind "slug": the field it is derived from, and the public path shown in the hint */
+  from?: string;
+  path?: string;
+  large?: boolean;
+};
+
+export const BODY_HINT = (
+  <>Paraqraflar arasında boş sətir qoyun. <code>## </code> ilə başlayan sətir başlıq, <code>### </code> kiçik başlıq, <code>- </code> ilə başlayan sətirlər siyahı olur.</>
+);
+
+export const PERSON_FIELDS: FieldDef[] = [
+  { name: "name", label: "Ad, soyad", large: true },
+  { name: "slug", label: "Ünvan (slug)", kind: "slug", from: "name", path: "/sexsiyyetler/" },
+  { name: "years", label: "Həyat illəri (istəyə görə)", hint: "Məsələn: 1912 — 1979" },
+  { name: "image", label: "Portret", kind: "image" },
+  { name: "excerpt", label: "Qısa təsvir (istəyə görə)", kind: "textarea", rows: 3, hint: "Siyahıda adın altında görünür." },
+  { name: "body", label: "Bioqrafiya", kind: "textarea", rows: 18, hint: BODY_HINT },
+];
+
+export const REGION_FIELDS: FieldDef[] = [
+  { name: "name", label: "Mahalın adı", large: true },
+  { name: "slug", label: "Ünvan (slug)", kind: "slug", from: "name", path: "/mahallar/" },
+  { name: "summary", label: "Qısa məlumat", kind: "textarea", rows: 3 },
+  { name: "source", label: "Mənbə (istəyə görə)" },
+];
+
+export const villageFields = (regionSlug: string): FieldDef[] => [
+  { name: "name", label: "Kəndin adı", large: true },
+  { name: "slug", label: "Ünvan (slug)", kind: "slug", from: "name", path: `/mahallar/${regionSlug}/` },
+  { name: "summary", label: "Qısa məlumat", kind: "textarea", rows: 3 },
+  { name: "body", label: "Ətraflı mətn (istəyə görə)", kind: "textarea", rows: 14, hint: <>Boş qalsa səhifədə qısa məlumat göstərilir. {BODY_HINT}</> },
+  { name: "status", label: "Məlumatın statusu (istəyə görə)", hint: "Məsələn: Yoxlanılıb" },
+];

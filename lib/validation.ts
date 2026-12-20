@@ -52,3 +52,28 @@ export function parseArticleForm(fd: FormData) {
     body: str(fd, "body"), published: fd.get("published") === "on",
   });
 }
+
+const optional = (max: number, message: string) => z.string().trim().max(max, message);
+const nameField = z.string().trim().min(1, "Ad tələb olunur").max(200, "Ad çox uzundur");
+const summaryField = z.string().trim().min(1, "Qısa məlumat tələb olunur").max(1000, "Qısa məlumat çox uzundur");
+
+const personSchema = z.object({
+  name: nameField, slug: slugField, years: optional(60, "İllər çox uzundur"), image: imageField,
+  excerpt: optional(600, "Qısa təsvir çox uzundur"), body: bodyField,
+});
+export type PersonInput = z.infer<typeof personSchema>;
+
+const regionSchema = z.object({ name: nameField, slug: slugField, summary: summaryField, source: optional(300, "Mənbə çox uzundur") });
+export type RegionInput = z.infer<typeof regionSchema>;
+
+/** A village body may be left empty: the page then shows the summary. */
+const settlementSchema = z
+  .object({ name: nameField, slug: slugField, summary: summaryField, body: z.string().transform(textToBlocks), status: optional(50, "Status çox uzundur") })
+  .transform((d) => ({ ...d, body: d.body.length ? d.body : [{ type: "p" as const, text: d.summary }] }));
+export type SettlementInput = z.infer<typeof settlementSchema>;
+
+const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, str(fd, k)]));
+
+export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body"]));
+export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source"]));
+export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status"]));
