@@ -5,22 +5,22 @@ import { Prose } from "@/components/Prose";
 import { TicketButton } from "@/components/TicketButton";
 import { getRegion, getRegions, getSettlement } from "@/lib/content";
 
-export const dynamicParams = false;
-export const generateStaticParams = () =>
-  getRegions().flatMap((r) => r.settlements.map((s) => ({ region: r.slug, settlement: s.slug })));
+export const dynamicParams = true;
+export const generateStaticParams = async () =>
+  (await getRegions()).flatMap((r) => r.settlements.map((s) => ({ region: r.slug, settlement: s.slug })));
 
 type Params = { params: Promise<{ region: string; settlement: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { region, settlement } = await params;
-  const s = getSettlement(region, settlement);
+  const s = await getSettlement(region, settlement);
   return s ? { title: `${s.name} kəndi`, description: s.summary } : {};
 }
 
 export default async function Page({ params }: Params) {
   const { region: rs, settlement: ss } = await params;
-  const region = getRegion(rs);
-  const s = getSettlement(rs, ss);
+  const region = await getRegion(rs);
+  const s = await getSettlement(rs, ss);
   if (!region || !s) notFound();
   const onlySummary = s.body.length === 0 || (s.body.length === 1 && s.body[0].text === s.summary);
   return (

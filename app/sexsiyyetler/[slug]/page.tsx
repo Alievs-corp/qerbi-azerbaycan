@@ -6,16 +6,18 @@ import { Prose } from "@/components/Prose";
 import { withBase } from "@/lib/base";
 import { getPeople, getPerson } from "@/lib/content";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => getPeople().map((p) => ({ slug: p.slug }));
+export const dynamicParams = true;
+export async function generateStaticParams() {
+  return (await getPeople()).map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const p = getPerson((await params).slug);
+  const p = await getPerson((await params).slug);
   return p ? { title: p.name, description: p.body[0]?.text.slice(0, 160) } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const person = getPerson((await params).slug);
+  const person = await getPerson((await params).slug);
   if (!person) notFound();
   return (
     <article>

@@ -19,8 +19,8 @@ const SECTIONS = [
   { title: "Xatirələr", text: "Ailə tarixləri və nəsildən-nəslə ötürülən xatirələr", href: "/xatireler/" },
 ];
 
-export default function Home() {
-  const latest = getLatestArticles(6);
+export default async function Home() {
+  const latest = await getLatestArticles(6);
   return (
     <>
       {/* Hero: the road through history */}

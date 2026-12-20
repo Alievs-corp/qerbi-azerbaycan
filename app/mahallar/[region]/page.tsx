@@ -5,18 +5,20 @@ import { PageHero } from "@/components/PageHero";
 import { TicketButton } from "@/components/TicketButton";
 import { getRegion, getRegions } from "@/lib/content";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => getRegions().map((r) => ({ region: r.slug }));
+export const dynamicParams = true;
+export async function generateStaticParams() {
+  return (await getRegions()).map((r) => ({ region: r.slug }));
+}
 
 type Params = { params: Promise<{ region: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const r = getRegion((await params).region);
+  const r = await getRegion((await params).region);
   return r ? { title: `${r.name} mahalı`, description: r.summary } : {};
 }
 
 export default async function Page({ params }: Params) {
-  const region = getRegion((await params).region);
+  const region = await getRegion((await params).region);
   if (!region) notFound();
   return (
     <>

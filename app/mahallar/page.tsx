@@ -6,8 +6,8 @@ import { getRegions } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Mahallar və kəndlər" };
 
-export default function Page() {
-  const regions = getRegions();
+export default async function Page() {
+  const regions = await getRegions();
   const items: SearchItem[] = regions.flatMap((r) => [
     { name: r.name, href: `/mahallar/${r.slug}/`, summary: r.summary, kind: "mahal" as const },
     ...r.settlements.map((s) => ({ name: s.name, href: `/mahallar/${r.slug}/${s.slug}/`, summary: s.summary, kind: "kənd" as const })),

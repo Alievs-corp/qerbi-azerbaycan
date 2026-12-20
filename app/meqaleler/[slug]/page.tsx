@@ -6,21 +6,23 @@ import { Prose } from "@/components/Prose";
 import { withBase } from "@/lib/base";
 import { getArticle, getArticles } from "@/lib/content";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => getArticles().map((a) => ({ slug: a.slug }));
+export const dynamicParams = true;
+export async function generateStaticParams() {
+  return (await getArticles()).map((a) => ({ slug: a.slug }));
+}
 
 const CATEGORY = { tarix: { label: "Tariximiz", href: "/tariximiz/" }, "medeni-irs": { label: "Mədəni irsimiz", href: "/medeni-irs/" } };
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const a = getArticle((await params).slug);
+  const a = await getArticle((await params).slug);
   return a ? { title: a.title, description: a.body[0]?.text.slice(0, 160) } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const article = getArticle((await params).slug);
+  const article = await getArticle((await params).slug);
   if (!article) notFound();
   const cat = article.categories[0];
-  const more = getArticles(cat).filter((a) => a.slug !== article.slug).slice(0, 3);
+  const more = (await getArticles(cat)).filter((a) => a.slug !== article.slug).slice(0, 3);
   return (
     <article>
       <header className="bg-pine px-5 pb-14 pt-36 text-paper md:px-10 md:pt-44">

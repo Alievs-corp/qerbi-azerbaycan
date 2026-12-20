@@ -1,6 +1,3 @@
-import articlesJson from "@/content/articles.json";
-import peopleJson from "@/content/people.json";
-import regionsJson from "@/content/regions.json";
 import creditsJson from "@/content/credits.json";
 import timelineJson from "@/content/timeline.json";
 import arasdirmalar from "@/content/pages/arasdirmalar.json";
@@ -13,35 +10,78 @@ import menbeler from "@/content/pages/menbeler.json";
 import senedler from "@/content/pages/senedler.json";
 import xatireler from "@/content/pages/xatireler.json";
 import xeriteler from "@/content/pages/xeriteler.json";
-import type { Article, Category, Credit, Person, Region, Settlement, StaticPage } from "./types";
+import { prisma } from "./db";
+import type { Article as ArticleRow, Person as PersonRow, Region as RegionRow, Settlement as SettlementRow } from "./generated/prisma/client";
+import type { Article, Block, Category, Credit, Person, Region, Settlement, StaticPage } from "./types";
 
 export type TimelinePoint = { year: string; label: string; articleSlug: string };
 
-const articles = articlesJson as Article[];
-const people = peopleJson as Person[];
-const regions = [...(regionsJson as Region[])].sort((a, b) => a.name.localeCompare(b.name, "az"));
+// ---- row → public type mappers ----
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const opt = <T,>(v: T | null) => v ?? undefined;
 
+const toArticle = (r: ArticleRow): Article => ({
+  slug: r.slug, title: r.title, date: iso(r.date), categories: r.categories as Category[],
+  image: opt(r.image), body: r.body as Block[], author: opt(r.author), sourceUrl: r.sourceUrl ?? "",
+});
+const toPerson = (r: PersonRow): Person => ({
+  slug: r.slug, name: r.name, years: opt(r.years), image: opt(r.image), excerpt: opt(r.excerpt),
+  body: r.body as Block[], sourceUrl: r.sourceUrl ?? "",
+});
+const toSettlement = (r: SettlementRow): Settlement => ({
+  slug: r.slug, name: r.name, summary: r.summary, body: r.body as Block[], status: opt(r.status), sourceUrl: r.sourceUrl ?? "",
+});
+const toRegion = (r: RegionRow & { settlements: SettlementRow[] }): Region => ({
+  slug: r.slug, name: r.name, summary: r.summary, source: opt(r.source),
+  settlements: r.settlements.map(toSettlement), sourceUrl: "",
+});
+
+// ---- articles ----
+export async function getArticles(category?: Category): Promise<Article[]> {
+  const rows = await prisma.article.findMany({
+    where: { published: true, ...(category ? { categories: { has: category } } : {}) },
+    orderBy: [{ date: "desc" }, { title: "asc" }],
+  });
+  return rows.map(toArticle);
+}
+export async function getArticle(slug: string): Promise<Article | undefined> {
+  const r = await prisma.article.findFirst({ where: { slug, published: true } });
+  return r ? toArticle(r) : undefined;
+}
+export async function getLatestArticles(n: number): Promise<Article[]> {
+  return (await getArticles()).slice(0, n);
+}
+
+// ---- people ----
+export async function getPeople(): Promise<Person[]> {
+  return (await prisma.person.findMany({ orderBy: [{ sortOrder: "asc" }, { id: "asc" }] })).map(toPerson);
+}
+export async function getPerson(slug: string): Promise<Person | undefined> {
+  const r = await prisma.person.findUnique({ where: { slug } });
+  return r ? toPerson(r) : undefined;
+}
+
+// ---- regions ----
+const withSettlements = { settlements: { orderBy: [{ sortOrder: "asc" as const }, { id: "asc" as const }] } };
+
+export async function getRegions(): Promise<Region[]> {
+  const rows = await prisma.region.findMany({ include: withSettlements });
+  return rows.map(toRegion).sort((a, b) => a.name.localeCompare(b.name, "az"));
+}
+export async function getRegion(slug: string): Promise<Region | undefined> {
+  const r = await prisma.region.findUnique({ where: { slug }, include: withSettlements });
+  return r ? toRegion(r) : undefined;
+}
+export async function getSettlement(regionSlug: string, slug: string): Promise<Settlement | undefined> {
+  const r = await prisma.settlement.findFirst({ where: { slug, region: { slug: regionSlug } } });
+  return r ? toSettlement(r) : undefined;
+}
+
+// ---- static pages, credits, timeline (still JSON) ----
 const PAGES = {
   arasdirmalar, elaqe, "foto-video": fotoVideo, haqqimizda, "layihe-haqqinda": layiheHaqqinda,
   "material-gonder": materialGonder, menbeler, senedler, xatireler, xeriteler,
 } as Record<string, StaticPage>;
-export type PageSlug = keyof typeof PAGES;
-
-const byDateDesc = (a: Article, b: Article) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "az");
-
-export function getArticles(category?: Category): Article[] {
-  return articles.filter((a) => !category || a.categories.includes(category)).sort(byDateDesc);
-}
-export const getArticle = (slug: string) => articles.find((a) => a.slug === slug);
-export const getLatestArticles = (n: number) => getArticles().slice(0, n);
-
-export const getPeople = (): Person[] => people;
-export const getPerson = (slug: string) => people.find((p) => p.slug === slug);
-
-export const getRegions = (): Region[] => regions;
-export const getRegion = (slug: string) => regions.find((r) => r.slug === slug);
-export const getSettlement = (regionSlug: string, slug: string): Settlement | undefined =>
-  getRegion(regionSlug)?.settlements.find((s) => s.slug === slug);
 
 // Old-site chrome that the static-page scraper picked up as text.
 const NOISE = new Set(["Ana səhifəyə qayıt", "Tariximiz · Yaddaşımız · İrsimiz"]);

@@ -44,3 +44,8 @@ next-env.d.ts
 /.superpowers/
 /test-results/
 /playwright-report/
+!.env.example
+/public/uploads/
+
+# prisma generated client
+/lib/generated/
