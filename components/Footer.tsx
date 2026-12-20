@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CarpetBand } from "@/components/CarpetBand";
 import { CTA, NAV, PHONE, isGroup } from "@/lib/nav";
 
 export function Footer() {
@@ -6,6 +7,7 @@ export function Footer() {
   const groups = NAV.filter(isGroup);
   return (
     <footer className="grain bg-pine text-paper">
+      <CarpetBand />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div>
           <p className="font-display text-3xl leading-tight">Qərbi <em>Azərbaycan</em></p>

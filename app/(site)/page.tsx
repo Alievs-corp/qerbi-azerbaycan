@@ -1,31 +1,38 @@
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
+import { CarpetBand } from "@/components/CarpetBand";
 import { DisplayTitle } from "@/components/DisplayTitle";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { NumberedCard } from "@/components/NumberedCard";
+import { PeopleStrip } from "@/components/PeopleStrip";
+import { RegionShowcase } from "@/components/RegionShowcase";
 import { RoadTimeline } from "@/components/RoadTimeline";
 import { TicketButton } from "@/components/TicketButton";
 import { withBase } from "@/lib/base";
-import { getLatestArticles, getTimeline } from "@/lib/content";
+import { showcaseRegions } from "@/lib/showcase";
+import { getLatestArticles, getPeople, getRegions, getTimeline } from "@/lib/content";
+
+const LANDSCAPES = ["/media/landscapes/hero-1.jpg", "/media/landscapes/hero-2.jpg", "/media/landscapes/hero-3.jpg", "/media/landscapes/hero-4.jpg"];
 
 const SECTIONS = [
-  { title: "Tariximiz", text: "Tarixi dövrlər, hadisələr və araşdırmalar", href: "/tariximiz/" },
-  { title: "Mahallar və kəndlər", text: "Qərbi Azərbaycanın kəndləri, mahalları və toponimləri", href: "/mahallar/" },
-  { title: "Şəxsiyyətlər", text: "Tarixi şəxsiyyətlər, alimlər və görkəmli insanlar", href: "/sexsiyyetler/" },
-  { title: "Mədəni irsimiz", text: "Adət-ənənələr, memarlıq və milli dəyərlər", href: "/medeni-irs/" },
-  { title: "Tarixi xəritələr", text: "Tarixi coğrafiya və yaşayış məntəqələrinin xəritələri", href: "/xeriteler/" },
-  { title: "Sənədlər və arxiv", text: "Tarixi sənədlər, fotoşəkillər və arxiv materialları", href: "/senedler/" },
-  { title: "Araşdırmalar", text: "Elmi məqalələr və tarixi tədqiqatlar", href: "/arasdirmalar/" },
-  { title: "Foto və video", text: "Tarixi görüntülər, müsahibələr və videolar", href: "/foto-video/" },
-  { title: "Xatirələr", text: "Ailə tarixləri və nəsildən-nəslə ötürülən xatirələr", href: "/xatireler/" },
+  { title: "Tariximiz", text: "Tarixi dövrlər, hadisələr və araşdırmalar", href: "/tariximiz/", image: "/media/7941aec7112270fb5f3ad279661e1ee0.jpg" },
+  { title: "Mahallar və kəndlər", text: "Qərbi Azərbaycanın kəndləri, mahalları və toponimləri", href: "/mahallar/", image: "/media/landscapes/hero-4.jpg" },
+  { title: "Şəxsiyyətlər", text: "Tarixi şəxsiyyətlər, alimlər və görkəmli insanlar", href: "/sexsiyyetler/", image: "/media/840a055f7004cb4d205167333ff3b651.jpg" },
+  { title: "Mədəni irsimiz", text: "Adət-ənənələr, memarlıq və milli dəyərlər", href: "/medeni-irs/", image: "/media/83183b848afa37e0cc55744ec9131b1d.jpg" },
+  { title: "Tarixi xəritələr", text: "Tarixi coğrafiya və yaşayış məntəqələrinin xəritələri", href: "/xeriteler/", image: "/media/7ef09875a99d42827c173ebbf889b7fb.jpg" },
+  { title: "Sənədlər və arxiv", text: "Tarixi sənədlər, fotoşəkillər və arxiv materialları", href: "/senedler/", image: "/media/eb41779215b6e7e8b1a4f6fb90918635.jpg" },
+  { title: "Araşdırmalar", text: "Elmi məqalələr və tarixi tədqiqatlar", href: "/arasdirmalar/", image: "/media/fb0f8ff4cd3ec62ff0b495582913095c.jpg" },
+  { title: "Foto və video", text: "Tarixi görüntülər, müsahibələr və videolar", href: "/foto-video/", image: "/media/f2693a4c5357c7caf57fd87967595b53.jpg" },
+  { title: "Xatirələr", text: "Ailə tarixləri və nəsildən-nəslə ötürülən xatirələr", href: "/xatireler/", image: "/media/d19e9969786ba552bc23d1a595ee2795.jpg" },
 ];
 
 export default async function Home() {
-  const latest = await getLatestArticles(6);
+  const [latest, people, regions] = await Promise.all([getLatestArticles(6), getPeople(), getRegions()]);
   return (
     <>
       {/* Hero: the road through history */}
       <section className="relative isolate overflow-hidden bg-pine text-paper">
-        <img src={withBase("/media/landscapes/hero-1.jpg")} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-75" />
+        <HeroSlideshow images={LANDSCAPES} />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pine/90 via-pine/45 to-pine/10" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-pine to-transparent" />
         <div className="mx-auto grid min-h-[100svh] max-w-7xl gap-14 px-5 pb-16 pt-36 md:px-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:pt-28">
@@ -39,6 +46,8 @@ export default async function Home() {
           <RoadTimeline points={getTimeline()} />
         </div>
       </section>
+
+      <CarpetBand />
 
       {/* About */}
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-[1fr_1fr] md:px-10 md:py-28">
@@ -55,8 +64,22 @@ export default async function Home() {
       {/* Sections */}
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-10">
         <h2 className="font-display text-4xl md:text-5xl">Portalın bölmələri</h2>
-        <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-3">
           {SECTIONS.map((s, i) => <NumberedCard key={s.href} n={i + 1} {...s} />)}
+        </div>
+      </section>
+
+      {/* Regions */}
+      <RegionShowcase regions={showcaseRegions(regions)} images={LANDSCAPES} />
+
+      {/* People */}
+      <section className="py-24">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-5 md:px-10">
+          <h2 className="font-display text-4xl md:text-5xl">Görkəmli şəxsiyyətlər</h2>
+          <Link href="/sexsiyyetler/" className="text-teal underline-offset-4 hover:underline">Bütün şəxsiyyətlər</Link>
+        </div>
+        <div className="mt-12">
+          <PeopleStrip people={people} />
         </div>
       </section>
 
@@ -72,6 +95,8 @@ export default async function Home() {
           <TicketButton href="/material-gonder/" className="mt-8">Öz tarixini paylaş</TicketButton>
         </div>
       </section>
+
+      <CarpetBand />
 
       {/* Latest */}
       <section className="grain bg-pine text-paper">

@@ -13,7 +13,7 @@ export function RoadTimeline({ points }: { points: TimelinePoint[] }) {
   const stops = points.slice(0, SPOTS.length);
   return (
     <div className="relative lg:h-full lg:min-h-[34rem]">
-      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 hidden h-full w-full lg:block">
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="road-draw absolute inset-0 hidden h-full w-full lg:block">
         <path d={ROAD} fill="none" stroke="#0f2a26" strokeOpacity="0.55" strokeWidth="14" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
         <path d={ROAD} fill="none" stroke="#f3eea0" strokeOpacity="0.8" strokeWidth="1.5" strokeDasharray="6 7" vectorEffect="non-scaling-stroke" />
       </svg>
@@ -23,8 +23,8 @@ export function RoadTimeline({ points }: { points: TimelinePoint[] }) {
           const labelLeft = x > 50;
           return (
             <li key={p.year + p.label}
-              style={{ "--x": `${x}%`, "--y": `${y}%` } as React.CSSProperties}
-              className="flex items-center gap-4 lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:gap-0">
+              style={{ "--x": `${x}%`, "--y": `${y}%`, animationDelay: `${0.6 + i * 0.35}s` } as React.CSSProperties}
+              className="stop-in flex items-center gap-4 lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:gap-0">
               <span className="ticket shrink-0 bg-chamomile px-3 py-1.5 font-display text-lg leading-none text-pine">{p.year}</span>
               <Link href={`/meqaleler/${p.articleSlug}/`}
                 className={`max-w-[15rem] text-[0.95rem] leading-snug text-paper hover:text-chamomile lg:absolute lg:w-56 lg:max-w-none ${labelLeft ? "lg:right-full lg:mr-4 lg:text-right" : "lg:left-full lg:ml-4"}`}>

@@ -1,0 +1,100 @@
+// @vitest-environment jsdom
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { CarpetBand } from "@/components/CarpetBand";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { PeopleStrip, stripPeople } from "@/components/PeopleStrip";
+import { RegionShowcase } from "@/components/RegionShowcase";
+import { showcaseRegions } from "@/lib/showcase";
+import type { Person, Region } from "@/lib/types";
+
+afterEach(cleanup);
+
+function mockReducedMotion(reduce: boolean) {
+  window.matchMedia = vi.fn().mockImplementation((q: string) => ({
+    matches: reduce && q.includes("reduce"), media: q, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+  })) as unknown as typeof window.matchMedia;
+}
+
+describe("HeroSlideshow", () => {
+  const images = ["/a.jpg", "/b.jpg", "/c.jpg"];
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  const visible = (c: HTMLElement) => c.querySelector("img[data-active='true']")?.getAttribute("src");
+
+  it("starts on the first photo and moves to the next one every interval, looping", () => {
+    mockReducedMotion(false);
+    const { container } = render(<HeroSlideshow images={images} interval={7000} />);
+    expect(visible(container)).toBe("/a.jpg");
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(visible(container)).toBe("/b.jpg");
+    act(() => void vi.advanceTimersByTime(14000));
+    expect(visible(container)).toBe("/a.jpg");
+  });
+
+  it("stays on the first photo when the visitor prefers reduced motion", () => {
+    mockReducedMotion(true);
+    const { container } = render(<HeroSlideshow images={images} interval={7000} />);
+    act(() => void vi.advanceTimersByTime(30000));
+    expect(visible(container)).toBe("/a.jpg");
+  });
+
+  it("is decorative: every image has empty alt text", () => {
+    mockReducedMotion(false);
+    const { container } = render(<HeroSlideshow images={images} />);
+    for (const img of container.querySelectorAll("img")) expect(img.getAttribute("alt")).toBe("");
+  });
+});
+
+const person = (slug: string, image?: string): Person => ({ slug, name: slug.toUpperCase(), years: "1900 — 1980", image, body: [], sourceUrl: "" });
+
+describe("PeopleStrip", () => {
+  it("keeps only people with a portrait", () => {
+    expect(stripPeople([person("a", "/a.jpg"), person("b"), person("c", "/c.jpg")]).map((p) => p.slug)).toEqual(["a", "c"]);
+  });
+
+  it("links each portrait once for keyboard and screen readers; the loop copy is hidden", () => {
+    mockReducedMotion(false);
+    render(<PeopleStrip people={[person("a", "/a.jpg"), person("c", "/c.jpg")]} />);
+    const links = screen.getAllByRole("link", { name: /^(A|C)/ });
+    // next/link drops the trailing slash in tests (no trailingSlash config here)
+    expect(links.map((l) => l.getAttribute("href")!.replace(/\/$/, ""))).toEqual(["/sexsiyyetler/a", "/sexsiyyetler/c"]);
+    const copy = document.querySelector("[data-copy='true']")!;
+    expect(copy.getAttribute("aria-hidden")).toBe("true");
+    for (const a of copy.querySelectorAll("a")) expect(a.getAttribute("tabindex")).toBe("-1");
+  });
+});
+
+const region = (slug: string, name: string, n: number, summary = "İrəvan xanlığının tarixi mahallarından biri."): Region =>
+  ({ slug, name, summary, settlements: Array.from({ length: n }, (_, i) => ({ slug: `k${i}`, name: `K${i}`, summary: "", body: [], sourceUrl: "" })), sourceUrl: "" });
+
+describe("RegionShowcase", () => {
+  const regions = [region("abaran", "Abaran", 0), region("derecicek", "Dərəçiçək", 0), region("derecicek-2", "Dərəçiçək", 0, "Kənd haqqında"), region("goyce", "Göyçə", 87)];
+
+  it("shows each region name once, with its village count when there are villages", () => {
+    const items = showcaseRegions(regions);
+    expect(items.map((r) => r.name)).toEqual(["Abaran", "Dərəçiçək", "Göyçə"]);
+    expect(items.find((r) => r.name === "Göyçə")!.note).toBe("87 kənd");
+    expect(items.find((r) => r.name === "Abaran")!.note).toBe("İrəvan xanlığının tarixi mahallarından biri.");
+  });
+
+  it("changes the background photo and the note when a region is hovered or focused", () => {
+    const { container } = render(<RegionShowcase regions={showcaseRegions(regions)} images={["/1.jpg", "/2.jpg"]} />);
+    const active = () => container.querySelector("img[data-active='true']")?.getAttribute("src");
+    expect(active()).toBe("/1.jpg");
+    fireEvent.mouseEnter(screen.getByRole("link", { name: "Dərəçiçək" }));
+    expect(active()).toBe("/2.jpg");
+    fireEvent.focus(screen.getByRole("link", { name: "Göyçə" }));
+    expect(active()).toBe("/1.jpg");
+    expect(screen.getByText("87 kənd")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Göyçə" }).getAttribute("href")).toMatch(/^\/mahallar\/goyce\/?$/);
+  });
+});
+
+describe("CarpetBand", () => {
+  it("is hidden from assistive technology", () => {
+    const { container } = render(<CarpetBand />);
+    expect(container.firstElementChild!.getAttribute("aria-hidden")).toBe("true");
+  });
+});

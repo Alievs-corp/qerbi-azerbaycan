@@ -18,7 +18,7 @@ export function ArticleCard({ article, tone = "paper", large = false }: Props) {
       <div className={`overflow-hidden ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
         {article.image ? (
           <img src={withBase(article.image)} alt="" loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
         ) : (
           <div aria-hidden="true" className="flex h-full w-full items-end bg-teal p-5">
             <span className="font-display text-6xl italic leading-none text-chamomile/40">{article.title.charAt(0)}</span>
@@ -28,8 +28,8 @@ export function ArticleCard({ article, tone = "paper", large = false }: Props) {
       <p className={`mt-4 text-sm ${meta}`}>
         <time dateTime={article.date}>{formatDate(article.date)}</time>
       </p>
-      <h3 className={`mt-1 font-display leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${large ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"}`}>
-        {article.title}
+      <h3 className={`mt-1 font-display leading-snug ${large ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"}`}>
+        <span className="draw-underline">{article.title}</span>
       </h3>
     </Link>
   );

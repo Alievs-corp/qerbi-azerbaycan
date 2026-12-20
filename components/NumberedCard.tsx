@@ -8,8 +8,13 @@ export function NumberedCard({ n, title, text, href, image }: Props) {
   const body = (
     <>
       <span className="font-display text-3xl italic text-teal">{String(n).padStart(2, "0")}.</span>
-      {image && <img src={withBase(image)} alt="" loading="lazy" className="mt-4 aspect-[4/5] w-full object-cover" />}
-      <h3 className="mt-4 font-display text-2xl leading-tight text-ink">{title}</h3>
+      {image && (
+        <div className="mt-4 aspect-[16/10] overflow-hidden bg-teal">
+          <img src={withBase(image)} alt="" loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+        </div>
+      )}
+      <h3 className="mt-4 font-display text-2xl leading-tight text-ink"><span className="draw-underline">{title}</span></h3>
       {text && <p className="mt-2 text-[0.95rem] leading-relaxed text-ink/75">{text}</p>}
     </>
   );
