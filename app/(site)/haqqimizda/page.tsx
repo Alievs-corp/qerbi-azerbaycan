@@ -14,7 +14,7 @@ export default function Page() {
   const team = teamAt < 0 ? [] : page.blocks.slice(teamAt + 1);
   return (
     <>
-      <PageHero title="Haqqımızda" image="/media/landscapes/hero-2.jpg" />
+      <PageHero title="Haqqımızda" image="/media/landscapes/hero-2.jpg" tone="firuze" />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10 md:py-24">
         <div>
           <h2 className="font-display text-3xl leading-tight md:text-4xl">{page.title}</h2>

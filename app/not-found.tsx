@@ -1,7 +1,7 @@
 import { DisplayTitle } from "@/components/DisplayTitle";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { TicketButton } from "@/components/TicketButton";
+import { PillButton } from "@/components/PillButton";
 
 // Lives outside the (site) group, so it brings the site chrome itself.
 export default function NotFound() {
@@ -13,7 +13,7 @@ export default function NotFound() {
           <div className="mx-auto max-w-7xl">
             <DisplayTitle as="h1" text="Səhifə tapılmadı" />
             <p className="mt-6 max-w-lg text-paper/80">Bu ünvanda səhifə yoxdur. Ola bilər ki, link köhnə saytdandır və ya səhv yazılıb.</p>
-            <TicketButton href="/" className="mt-8">Ana səhifəyə qayıt</TicketButton>
+            <PillButton href="/" className="mt-8">Ana səhifəyə qayıt</PillButton>
           </div>
         </section>
       </main>

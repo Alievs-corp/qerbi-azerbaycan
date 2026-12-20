@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CarpetBand } from "@/components/CarpetBand";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PeopleStrip, stripPeople } from "@/components/PeopleStrip";
 import { RegionShowcase } from "@/components/RegionShowcase";
@@ -89,12 +88,5 @@ describe("RegionShowcase", () => {
     expect(active()).toBe("/1.jpg");
     expect(screen.getByText("87 kənd")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Göyçə" }).getAttribute("href")).toMatch(/^\/mahallar\/goyce\/?$/);
-  });
-});
-
-describe("CarpetBand", () => {
-  it("is hidden from assistive technology", () => {
-    const { container } = render(<CarpetBand />);
-    expect(container.firstElementChild!.getAttribute("aria-hidden")).toBe("true");
   });
 });

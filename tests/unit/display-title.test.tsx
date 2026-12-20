@@ -6,28 +6,15 @@ import { DisplayTitle } from "@/components/DisplayTitle";
 afterEach(cleanup);
 
 describe("DisplayTitle", () => {
-  it("uppercases with Azerbaijani rules and italicises the requested letters", () => {
-    const { container } = render(<DisplayTitle text="Gələcəyə daşıyırıq" accents={[0]} />);
-    const h = container.querySelector("h2")!;
-    expect(h.textContent).toBe("GƏLƏCƏYƏ DAŞIYIRIQ");
-    const ems = h.querySelectorAll("em");
-    expect(ems).toHaveLength(1);
-    expect(ems[0].textContent).toBe("G");
-  });
-
-  it("turns dotted i into İ", () => {
-    const { container } = render(<DisplayTitle text="tarix" accents={[]} />);
-    expect(container.textContent).toBe("TARİX");
-  });
-
-  it("by default accents the first letter of each word of 5+ letters", () => {
+  it("shows the text as written: no forced capitals, no italic letters", () => {
     const { container } = render(<DisplayTitle text="Qərbi Azərbaycanın tarixi yaddaşı" />);
-    expect([...container.querySelectorAll("em")].map((e) => e.textContent)).toEqual(["Q", "A", "T", "Y"]);
+    const h = container.querySelector("h2")!;
+    expect(h.textContent).toBe("Qərbi Azərbaycanın tarixi yaddaşı");
+    expect(h.querySelectorAll("em")).toHaveLength(0);
   });
 
-  it("renders as h1 when asked and keeps the plain text for screen readers", () => {
+  it("renders as h1 when asked", () => {
     const { container } = render(<DisplayTitle as="h1" text="Mahallar" />);
-    const h = container.querySelector("h1")!;
-    expect(h.getAttribute("aria-label")).toBe("Mahallar");
+    expect(container.querySelector("h1")!.textContent).toBe("Mahallar");
   });
 });

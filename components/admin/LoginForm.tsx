@@ -16,7 +16,7 @@ export function LoginForm() {
         <input name="password" type="password" autoComplete="current-password" required className="border-b border-paper/40 bg-transparent py-2 text-lg outline-none focus:border-chamomile" />
       </label>
       {state.error && <p role="alert" className="text-chamomile">{state.error}</p>}
-      <button disabled={pending} className="ticket mt-2 bg-chamomile px-6 py-3 font-semibold text-pine disabled:opacity-60">
+      <button disabled={pending} className="mt-2 rounded-full bg-zeferan px-6 py-3 font-bold text-ink disabled:opacity-60">
         {pending ? "Yoxlanılır…" : "Daxil ol"}
       </button>
     </form>

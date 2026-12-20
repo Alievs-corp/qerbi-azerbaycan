@@ -25,9 +25,9 @@ export function RoadTimeline({ points }: { points: TimelinePoint[] }) {
             <li key={p.year + p.label}
               style={{ "--x": `${x}%`, "--y": `${y}%`, animationDelay: `${0.6 + i * 0.35}s` } as React.CSSProperties}
               className="stop-in flex items-center gap-4 lg:absolute lg:left-[var(--x)] lg:top-[var(--y)] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:gap-0">
-              <span className="ticket shrink-0 bg-chamomile px-3 py-1.5 font-display text-lg leading-none text-pine">{p.year}</span>
+              <span className="shrink-0 rounded-full bg-nar px-3 py-1.5 font-display text-base leading-none text-white shadow-[0_0_0_4px_rgb(200_50_74/0.25)]">{p.year}</span>
               <Link href={`/meqaleler/${p.articleSlug}/`}
-                className={`max-w-[15rem] text-[0.95rem] leading-snug text-paper hover:text-chamomile lg:absolute lg:w-56 lg:max-w-none ${labelLeft ? "lg:right-full lg:mr-4 lg:text-right" : "lg:left-full lg:ml-4"}`}>
+                className={`max-w-[15rem] text-[0.95rem] leading-snug text-paper hover:text-zeferan lg:absolute lg:w-56 lg:max-w-none ${labelLeft ? "lg:right-full lg:mr-4 lg:text-right" : "lg:left-full lg:ml-4"}`}>
                 {p.label}
               </Link>
             </li>

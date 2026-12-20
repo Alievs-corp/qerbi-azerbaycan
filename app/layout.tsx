@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  weight: ["400", "500"],
-  variable: "--font-playfair",
-  display: "swap",
-});
 const manrope = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
@@ -18,9 +11,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="az" className={`${playfair.variable} ${manrope.variable}`}>
+    <html lang="az" className={`${manrope.variable}`}>
       <body className="antialiased">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-chamomile focus:px-4 focus:py-2 focus:text-pine">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-zeferan focus:px-4 focus:py-2 focus:text-ink">
           Məzmuna keç
         </a>
         {children}

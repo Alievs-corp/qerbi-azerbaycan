@@ -15,13 +15,13 @@ export function ArticleCard({ article, tone = "paper", large = false }: Props) {
   const meta = tone === "dark" ? "text-paper/60" : "text-ink/60";
   return (
     <Link href={`/meqaleler/${article.slug}/`} className={`group block ${text}`}>
-      <div className={`overflow-hidden ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+      <div className={`overflow-hidden rounded-2xl ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
         {article.image ? (
           <img src={withBase(article.image)} alt="" loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
         ) : (
           <div aria-hidden="true" className="flex h-full w-full items-end bg-teal p-5">
-            <span className="font-display text-6xl italic leading-none text-chamomile/40">{article.title.charAt(0)}</span>
+            <span className="font-display text-6xl leading-none text-chamomile/40">{article.title.charAt(0)}</span>
           </div>
         )}
       </div>

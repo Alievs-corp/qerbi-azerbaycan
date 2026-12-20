@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
-import { CarpetBand } from "@/components/CarpetBand";
 import { DisplayTitle } from "@/components/DisplayTitle";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
-import { NumberedCard } from "@/components/NumberedCard";
 import { PeopleStrip } from "@/components/PeopleStrip";
 import { RegionShowcase } from "@/components/RegionShowcase";
 import { RoadTimeline } from "@/components/RoadTimeline";
-import { TicketButton } from "@/components/TicketButton";
+import { SectionCard } from "@/components/SectionCard";
+import { PillButton } from "@/components/PillButton";
 import { withBase } from "@/lib/base";
 import { showcaseRegions } from "@/lib/showcase";
 import { getLatestArticles, getPeople, getRegions, getTimeline } from "@/lib/content";
+import { SECTION_TONE } from "@/lib/tones";
 
 const LANDSCAPES = ["/media/landscapes/hero-1.jpg", "/media/landscapes/hero-2.jpg", "/media/landscapes/hero-3.jpg", "/media/landscapes/hero-4.jpg"];
 
@@ -33,7 +33,7 @@ export default async function Home() {
       {/* Hero: the road through history */}
       <section className="relative isolate overflow-hidden bg-pine text-paper">
         <HeroSlideshow images={LANDSCAPES} />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pine/90 via-pine/45 to-pine/10" />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(15_42_38/0.9)_8%,rgb(15_42_38/0.35)_50%,rgb(200_50_74/0.2))]" />
         <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-pine to-transparent" />
         <div className="mx-auto grid min-h-[100svh] max-w-7xl gap-14 px-5 pb-16 pt-36 md:px-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:pt-28">
           <div>
@@ -41,23 +41,21 @@ export default async function Home() {
             <p className="mt-8 max-w-md text-lg leading-relaxed text-paper/90">
               Tarixi mənbələri, mahalları, kəndləri, görkəmli şəxsiyyətləri və ailə xatirələrini vahid rəqəmsal məkanda toplayırıq.
             </p>
-            <TicketButton href="/mahallar/" className="mt-8">Mahalları kəşf et</TicketButton>
+            <PillButton href="/mahallar/" className="mt-8">Mahalları kəşf et</PillButton>
           </div>
           <RoadTimeline points={getTimeline()} />
         </div>
       </section>
 
-      <CarpetBand />
-
       {/* About */}
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-[1fr_1fr] md:px-10 md:py-28">
-        <DisplayTitle text="Keçmişi qorumaq, gələcəyə çatdırmaq" tone="dark" accents={[0, 17]} />
+        <DisplayTitle text="Keçmişi qorumaq, gələcəyə çatdırmaq" tone="dark" />
         <div className="self-end">
           <p className="text-lg leading-relaxed text-ink/85">
             Qərbi Azərbaycanın tarixi və mədəni irsini qorumaq, araşdırmaq və gələcək nəsillərə çatdırmaq məqsədilə tarixi məlumatlar,
             arxiv sənədləri, fotoşəkillər, xəritələr və ailə xatirələri burada toplanır.
           </p>
-          <TicketButton href="/layihe-haqqinda/" variant="dark" className="mt-8">Layihə haqqında</TicketButton>
+          <PillButton href="/layihe-haqqinda/" variant="dark" className="mt-8">Layihə haqqında</PillButton>
         </div>
       </section>
 
@@ -65,7 +63,7 @@ export default async function Home() {
       <section className="mx-auto max-w-7xl px-5 pb-24 md:px-10">
         <h2 className="font-display text-4xl md:text-5xl">Portalın bölmələri</h2>
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-3">
-          {SECTIONS.map((s, i) => <NumberedCard key={s.href} n={i + 1} {...s} />)}
+          {SECTIONS.map((s) => <SectionCard key={s.href} {...s} tone={SECTION_TONE[s.href]} />)}
         </div>
       </section>
 
@@ -84,26 +82,25 @@ export default async function Home() {
       </section>
 
       {/* Share your village */}
-      <section className="relative isolate overflow-hidden bg-pine text-paper">
-        <img src={withBase("/media/landscapes/hero-3.jpg")} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-pine via-pine/60 to-transparent" />
+      <section data-tone="zeferan" className="relative isolate overflow-hidden bg-pine text-paper">
+        <img src={withBase("/media/landscapes/hero-3.jpg")} alt="" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="hero-wash absolute inset-0 -z-10" />
         <div className="mx-auto max-w-7xl px-5 py-28 md:px-10 md:py-40">
-          <DisplayTitle text="Öz kəndinin tarixini yaşat" accents={[3, 12]} className="max-w-3xl" />
+          <DisplayTitle text="Öz kəndinin tarixini yaşat" className="max-w-3xl text-white" />
           <p className="mt-8 max-w-lg text-lg text-paper/90">
             Doğulduğunuz kəndin tarixini, ailə fotolarınızı, nənə və babalarınızın xatirələrini və tarixi sənədlərinizi bizimlə paylaşın.
           </p>
-          <TicketButton href="/material-gonder/" className="mt-8">Öz tarixini paylaş</TicketButton>
+          <PillButton href="/material-gonder/" className="mt-8">Öz tarixini paylaş</PillButton>
         </div>
       </section>
 
-      <CarpetBand />
-
       {/* Latest */}
-      <section className="grain bg-pine text-paper">
+      <section className="relative isolate bg-[linear-gradient(135deg,#0f2a26_0%,#123b52_55%,#4a1f45_100%)] text-paper">
+        <div aria-hidden="true" className="topo-light absolute inset-0 -z-10" />
         <div className="mx-auto max-w-7xl px-5 py-24 md:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="font-display text-4xl md:text-5xl">Son yeniliklər</h2>
-            <Link href="/tariximiz/" className="text-chamomile underline-offset-4 hover:underline">Bütün məqalələr</Link>
+            <Link href="/tariximiz/" className="rounded-full bg-white/10 px-4 py-2 font-semibold hover:bg-white hover:text-pine">Bütün məqalələr</Link>
           </div>
           <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {latest.map((a) => <ArticleCard key={a.slug} article={a} tone="dark" />)}
@@ -114,10 +111,10 @@ export default async function Home() {
       {/* Final call */}
       <section className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:items-end">
-          <DisplayTitle text="Sizin də paylaşacağınız bir tarix var?" tone="dark" accents={[0, 9]} />
+          <DisplayTitle text="Sizin də paylaşacağınız bir tarix var?" tone="dark" />
           <div>
             <p className="text-lg text-ink/85">Tarixi fotoşəkillərinizi, sənədlərinizi, araşdırmalarınızı və ailə xatirələrinizi rəqəmsal arxivimizə təqdim edin.</p>
-            <TicketButton href="/material-gonder/" variant="dark" className="mt-8">Material göndər</TicketButton>
+            <PillButton href="/material-gonder/" variant="dark" className="mt-8">Material göndər</PillButton>
           </div>
         </div>
       </section>

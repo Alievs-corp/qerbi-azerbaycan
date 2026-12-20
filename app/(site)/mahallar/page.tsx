@@ -14,7 +14,7 @@ export default async function Page() {
   ]);
   return (
     <>
-      <PageHero title="Mahallar və kəndlər" image="/media/landscapes/hero-1.jpg" accents={[0, 12]}
+      <PageHero title="Mahallar və kəndlər" image="/media/landscapes/hero-1.jpg" tone="gol"
         lead="Qərbi Azərbaycanın tarixi mahallarını, kəndlərini, yaşayış məntəqələrini və onların yaddaşını araşdırın." />
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-10">
         <RegionSearch items={items} />

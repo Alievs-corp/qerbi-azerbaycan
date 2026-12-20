@@ -5,7 +5,7 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
   return (
     <>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" className="site-main">{children}</main>
       <Footer />
     </>
   );

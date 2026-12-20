@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
-import { TicketButton } from "@/components/TicketButton";
+import { PillButton } from "@/components/PillButton";
 import { getRegion, getRegions } from "@/lib/content";
 
 export const dynamicParams = true;
@@ -22,7 +22,7 @@ export default async function Page({ params }: Params) {
   if (!region) notFound();
   return (
     <>
-      <PageHero title={region.name} image="/media/landscapes/hero-1.jpg" lead={region.summary}>
+      <PageHero title={region.name} image="/media/landscapes/hero-1.jpg" tone="gol" lead={region.summary}>
         <p className="mt-6 text-sm text-paper/70"><Link href="/mahallar/" className="hover:text-chamomile">Mahallar</Link> / {region.name}</p>
       </PageHero>
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
@@ -42,10 +42,10 @@ export default async function Page({ params }: Params) {
             </ul>
           </>
         ) : (
-          <div className="mt-12 max-w-2xl bg-teal p-8 text-paper">
+          <div className="topo-light mt-12 max-w-2xl rounded-3xl bg-pine p-8 text-paper">
             <p className="font-display text-2xl">Bu mahalın kəndləri hələ əlavə edilməyib.</p>
             <p className="mt-3 text-paper/80">Kəndlərin adları, tarixi və xatirələri haqqında məlumatınız varsa, bizə göndərin.</p>
-            <TicketButton href="/material-gonder/" className="mt-6">Material göndər</TicketButton>
+            <PillButton href="/material-gonder/" className="mt-6">Material göndər</PillButton>
           </div>
         )}
       </section>
