@@ -5,7 +5,7 @@ export function Footer() {
   const top = NAV.filter((i) => !isGroup(i));
   const groups = NAV.filter(isGroup);
   return (
-    <footer className="topo-light mt-0 rounded-t-[2rem] bg-pine text-paper md:rounded-t-[2.5rem]">
+    <footer className="mt-0 rounded-t-[2rem] bg-pine text-paper md:rounded-t-[2.5rem]">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div>
           <p className="font-display text-3xl leading-tight">Qərbi <em className="not-italic text-zeferan">Azərbaycan</em></p>

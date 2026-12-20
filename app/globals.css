@@ -54,27 +54,27 @@
   }
   h2.display-title { font-size: clamp(2.1rem, 4.6vw, 4rem); }
 
-  /* Paper pages: a soft glow in the page's colour and faint relief lines, like a map of the mountains. */
+  /* Paper pages: soft patches of the site's colours that blend into each other; the top right takes the page's own colour. */
   .site-main {
     background:
-      radial-gradient(60rem 40rem at 105% 6%, color-mix(in srgb, var(--acc) 15%, transparent), transparent 70%),
-      radial-gradient(50rem 36rem at -10% 45%, color-mix(in srgb, var(--color-zeferan) 13%, transparent), transparent 70%),
-      url("/media/topo-dark.svg") center 24rem / 1600px 1000px repeat,
-      var(--color-paper);
+      radial-gradient(42rem 32rem at 95% 4%, color-mix(in srgb, var(--acc) 30%, transparent), transparent 70%),
+      radial-gradient(40rem 34rem at 0% 30%, rgb(240 161 44 / 0.26), transparent 70%),
+      radial-gradient(44rem 36rem at 100% 60%, rgb(35 112 178 / 0.2), transparent 70%),
+      radial-gradient(40rem 34rem at 10% 90%, rgb(200 50 74 / 0.16), transparent 70%),
+      #fbf7ee;
+    background-attachment: fixed;
   }
-  .topo-light { background-image: url("/media/topo-light.svg"); background-size: 1600px 1000px; }
 
   /* Photo headers take the page's colour: dark at the text, the section colour towards the light. */
   .hero-wash {
     background: linear-gradient(115deg, rgb(15 42 38 / 0.94) 12%, rgb(15 42 38 / 0.55) 42%,
       color-mix(in srgb, var(--acc) 70%, transparent) 78%, color-mix(in srgb, var(--color-zeferan) 40%, transparent));
   }
-  /* Dark headers of single pages: the page colour glows in from the top right over relief lines. */
+  /* Dark headers of single pages: the page colour glows in from the top right. */
   .tone-header {
     background:
       radial-gradient(46rem 30rem at 100% 0%, color-mix(in srgb, var(--acc) 72%, transparent), transparent 70%),
       radial-gradient(30rem 22rem at 0% 100%, color-mix(in srgb, var(--color-zeferan) 22%, transparent), transparent 70%),
-      url("/media/topo-light.svg") center / 1600px 1000px,
       var(--color-pine);
   }
   .tone-chip { background: var(--acc); color: var(--on-acc); border-radius: 999px; }

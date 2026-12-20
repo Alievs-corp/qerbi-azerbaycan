@@ -96,7 +96,6 @@ export default async function Home() {
 
       {/* Latest */}
       <section className="relative isolate bg-[linear-gradient(135deg,#0f2a26_0%,#123b52_55%,#4a1f45_100%)] text-paper">
-        <div aria-hidden="true" className="topo-light absolute inset-0 -z-10" />
         <div className="mx-auto max-w-7xl px-5 py-24 md:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="font-display text-4xl md:text-5xl">Son yeniliklər</h2>

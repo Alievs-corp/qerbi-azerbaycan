@@ -37,7 +37,7 @@ export default async function Page({ params }: Params) {
       </header>
       <div className="mx-auto max-w-4xl px-5 py-16 md:px-10">
         {onlySummary ? <p className="text-xl">{s.summary}</p> : <Prose blocks={s.body} className="text-[1.1rem] leading-[1.8]" />}
-        <div className="topo-light mt-14 rounded-3xl bg-pine p-8 text-paper">
+        <div className="mt-14 rounded-3xl bg-pine p-8 text-paper">
           <p className="font-display text-2xl">{s.name} haqqında məlumatınız var?</p>
           <p className="mt-3 text-paper/80">Kəndin tarixi, köhnə fotoşəkillər, ailə xatirələri və sənədlər bu səhifəni tamamlayacaq.</p>
           <PillButton href="/material-gonder/" className="mt-6">Material göndər</PillButton>

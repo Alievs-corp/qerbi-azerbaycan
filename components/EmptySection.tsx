@@ -11,7 +11,7 @@ export function EmptySection({ page, tone = "gavali", ctaLabel = "Material gönd
       <PageHero title={page.title} tone={tone} />
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1fr_20rem] md:px-10 md:py-24">
         <Prose blocks={page.blocks} />
-        <aside className="topo-light self-start rounded-3xl bg-pine p-7 text-paper">
+        <aside className="self-start rounded-3xl bg-pine p-7 text-paper">
           <p className="font-display text-2xl leading-snug">Bu bölmə sizin materiallarınızla dolacaq.</p>
           <p className="mt-3 text-paper/80">Fotoşəkil, sənəd, xəritə və ya xatirəniz varsa, bizə göndərin. Redaksiya yoxladıqdan sonra burada dərc olunacaq.</p>
           <PillButton href={ctaHref} className="mt-6">{ctaLabel}</PillButton>

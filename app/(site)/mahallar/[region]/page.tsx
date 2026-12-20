@@ -42,7 +42,7 @@ export default async function Page({ params }: Params) {
             </ul>
           </>
         ) : (
-          <div className="topo-light mt-12 max-w-2xl rounded-3xl bg-pine p-8 text-paper">
+          <div className="mt-12 max-w-2xl rounded-3xl bg-pine p-8 text-paper">
             <p className="font-display text-2xl">Bu mahalın kəndləri hələ əlavə edilməyib.</p>
             <p className="mt-3 text-paper/80">Kəndlərin adları, tarixi və xatirələri haqqında məlumatınız varsa, bizə göndərin.</p>
             <PillButton href="/material-gonder/" className="mt-6">Material göndər</PillButton>
