@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { setSubmissionStatus } from "@/app/actions/submissions";
+import { prisma } from "@/lib/db";
+import { STATUSES, type Status } from "@/lib/submission-rules";
+
+export const metadata: Metadata = { title: "Müraciət" };
+export const dynamic = "force-dynamic";
+
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const id = Number((await params).id);
+  const s = Number.isInteger(id) ? await prisma.submission.findUnique({ where: { id } }) : null;
+  if (!s) notFound();
+  const rows: [string, React.ReactNode][] = [
+    ["Növ", s.kind],
+    ["Telefon", <a key="t" href={`tel:${s.phone.replace(/[^\d+]/g, "")}`} className="underline hover:text-teal">{s.phone}</a>],
+    ["E-poçt", s.email && <a key="e" href={`mailto:${s.email}`} className="underline hover:text-teal">{s.email}</a>],
+    ["Kənd / mahal", s.place],
+    ["Link", s.link && <a key="l" href={s.link} target="_blank" rel="noopener noreferrer nofollow" className="break-all underline hover:text-teal">{s.link}</a>],
+    ["Göndərilib", s.createdAt.toLocaleString("az-Latn-AZ", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Baku" })],
+  ];
+  return (
+    <>
+      <p className="text-sm"><Link href="/admin/muracietler/" className="underline hover:text-teal">Müraciətlər</Link> / {s.name}</p>
+      <h1 className="mt-2 font-display text-4xl">{s.name}</h1>
+      <p className="mt-2 text-ink/70">Status: <strong>{STATUSES[s.status as Status] ?? s.status}</strong></p>
+
+      <dl className="mt-8 grid max-w-3xl gap-x-8 gap-y-3 sm:grid-cols-[10rem_1fr]">
+        {rows.filter(([, v]) => v).map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-sm text-ink/60">{k}</dt>
+            <dd>{v}</dd>
+          </div>
+        ))}
+      </dl>
+      <h2 className="mt-10 font-display text-2xl">Təsvir</h2>
+      <p className="mt-3 max-w-3xl whitespace-pre-line rounded-2xl bg-white p-5 ring-1 ring-ink/10">{s.description}</p>
+
+      <h2 className="mt-10 font-display text-2xl">Statusu dəyiş</h2>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {(Object.entries(STATUSES) as [Status, string][]).map(([key, label]) => (
+          <form key={key} action={setSubmissionStatus.bind(null, s.id, key)}>
+            <button disabled={s.status === key} className="rounded-full border border-ink/25 px-4 py-2 text-sm font-semibold hover:border-pine hover:bg-pine hover:text-paper disabled:border-pine disabled:bg-pine disabled:text-paper disabled:opacity-100">
+              {label}
+            </button>
+          </form>
+        ))}
+      </div>
+    </>
+  );
+}

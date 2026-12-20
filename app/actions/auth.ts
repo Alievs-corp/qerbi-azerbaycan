@@ -1,17 +1,12 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifyPassword } from "@/lib/auth/password";
 import { createSession, deleteSession } from "@/lib/auth/session";
 import { rateLimit } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/request";
 
 export type LoginState = { error?: string };
-
-export async function clientIp(): Promise<string> {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "local";
-}
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   if (!rateLimit(`login:${await clientIp()}`, 5, 15 * 60_000)) {

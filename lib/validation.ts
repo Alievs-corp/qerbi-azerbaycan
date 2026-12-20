@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { textToBlocks } from "./blocks";
+import { KINDS } from "./submission-rules";
 
 export type FieldErrors = Record<string, string>;
 export type FormState = { errors?: FieldErrors };
@@ -77,3 +78,17 @@ const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) =
 export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body"]));
 export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source"]));
 export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status"]));
+
+const PHONE_CHARS = /^[+\d\s()-]+$/;
+const submissionSchema = z.object({
+  name: z.string().trim().min(1, "Adınızı yazın").max(200, "Ad çox uzundur"),
+  phone: z.string().trim().refine((s) => PHONE_CHARS.test(s) && s.replace(/\D/g, "").length >= 7 && s.replace(/\D/g, "").length <= 15, "Telefon nömrəsi düzgün deyil"),
+  email: z.string().trim().refine((s) => s === "" || z.email().safeParse(s).success, "E-poçt ünvanı düzgün deyil"),
+  kind: z.enum(KINDS, { message: "Material növünü seçin" }),
+  place: optional(200, "Yer adı çox uzundur"),
+  description: z.string().trim().min(1, "Materialı qısaca təsvir edin").max(5000, "Təsvir çox uzundur (ən çox 5000 simvol)"),
+  link: z.string().trim().refine((s) => s === "" || /^https:\/\/[^\s<>"]+$/.test(s), "Link https:// ilə başlamalıdır"),
+});
+export type SubmissionInput = z.infer<typeof submissionSchema>;
+export const parseSubmissionForm = (fd: FormData) =>
+  submissionSchema.safeParse(pick(fd, ["name", "phone", "email", "kind", "place", "description", "link"]));

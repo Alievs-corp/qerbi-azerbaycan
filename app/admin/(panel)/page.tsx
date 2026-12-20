@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { STATUSES } from "@/lib/submission-rules";
 
 export const dynamic = "force-dynamic";
 
-const STATUS: Record<string, string> = { yeni: "Yeni", oxundu: "Oxundu", derc_edildi: "Dərc edildi", redd_edildi: "Rədd edildi" };
 
 export default async function Dashboard() {
   const [articles, people, regions, settlements, newSubs, latest] = await Promise.all([
@@ -37,7 +37,7 @@ export default async function Dashboard() {
           {latest.map((s) => (
             <li key={s.id} className="flex justify-between gap-4 py-3">
               <Link href={`/admin/muracietler/${s.id}/`} className="hover:underline">{s.name} — {s.kind}</Link>
-              <span className="text-sm text-ink/60">{STATUS[s.status] ?? s.status}</span>
+              <span className="text-sm text-ink/60">{STATUSES[s.status as keyof typeof STATUSES] ?? s.status}</span>
             </li>
           ))}
         </ul>
