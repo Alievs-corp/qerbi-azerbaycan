@@ -54,6 +54,11 @@ describe("pages and timeline", () => {
   it("loads a static page", () => {
     expect(getPage("haqqimizda").title).toContain("Qərbi Azərbaycan");
   });
+  it("drops old-site navigation leftovers from static pages", () => {
+    const texts = getPage("menbeler").blocks.concat(getPage("layihe-haqqinda").blocks).map((b) => b.text);
+    expect(texts).not.toContain("Ana səhifəyə qayıt");
+    expect(texts).not.toContain("Tariximiz · Yaddaşımız · İrsimiz");
+  });
   it("every timeline point links to an existing article", () => {
     const t = getTimeline();
     expect(t.length).toBeGreaterThanOrEqual(5);

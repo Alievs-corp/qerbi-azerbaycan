@@ -43,10 +43,13 @@ export const getRegion = (slug: string) => regions.find((r) => r.slug === slug);
 export const getSettlement = (regionSlug: string, slug: string): Settlement | undefined =>
   getRegion(regionSlug)?.settlements.find((s) => s.slug === slug);
 
+// Old-site chrome that the static-page scraper picked up as text.
+const NOISE = new Set(["Ana səhifəyə qayıt", "Tariximiz · Yaddaşımız · İrsimiz"]);
+
 export function getPage(slug: string): StaticPage {
   const page = PAGES[slug];
   if (!page) throw new Error(`Unknown page: ${slug}`);
-  return page;
+  return { ...page, blocks: page.blocks.filter((b) => !NOISE.has(b.text)) };
 }
 
 export const getCredits = (): Credit[] => creditsJson as Credit[];
