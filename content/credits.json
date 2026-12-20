@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "file": "/media/landscapes/hero-1.jpg",
+    "author": "Matthew Hadley (nickname diff_sky)",
+    "source": "https://commons.wikimedia.org/wiki/File:Azerbajian_landscape.jpg",
+    "license": "CC BY 1.0"
+  },
+  {
+    "file": "/media/landscapes/hero-2.jpg",
+    "author": "Svln4821",
+    "source": "https://commons.wikimedia.org/wiki/File:Daglar_mountains_of_ordubad_svln4821_06.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "/media/landscapes/hero-3.jpg",
+    "author": "Uzeyir Mikayilov",
+    "source": "https://commons.wikimedia.org/wiki/File:A_view_from_Goygol_National_Park._Photo_by_Uzeyir_Mikayilov_1.jpg",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "/media/landscapes/hero-4.jpg",
+    "author": "AlexFirstov",
+    "source": "https://commons.wikimedia.org/wiki/File:Big_Caucasian_Range.jpg",
+    "license": "CC BY-SA 4.0"
+  }
+]

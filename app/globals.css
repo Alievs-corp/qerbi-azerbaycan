@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-pine: #0f2a26;
+  --color-teal: #1d4a47;
+  --color-paper: #f5f0e1;
+  --color-chamomile: #f3eea0;
+  --color-ink: #1b1b17;
+  --color-moss: #6f7d63;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible { outline: 2px solid var(--color-chamomile); outline-offset: 3px; }
+  .on-paper :focus-visible, body :where(.bg-paper) :focus-visible { outline-color: var(--color-teal); }
+  ::selection { background: var(--color-chamomile); color: var(--color-pine); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  /* Poster title: tall Didone capitals, tight leading, a few italic swash letters. */
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    font-size: clamp(2.6rem, 8.2vw, 7.5rem);
+    overflow-wrap: anywhere;
+    padding-inline-start: 0.06em; /* room for the italic swash overhang */
+    hyphens: manual;
+    text-wrap: balance;
+  }
+  h2.display-title { font-size: clamp(2.1rem, 5.6vw, 4.75rem); }
+  .display-accent {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.18em;
+    line-height: 0;
+    margin-inline: -0.02em 0.01em;
+  }
+
+  /* Ticket: notched short sides, like a printed admission stub. */
+  .ticket {
+    --notch: 7px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at left center, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at right center, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at left center, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at right center, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+
+  .prose-az { max-width: 68ch; }
+  .prose-az p { margin-block: 0 1.1em; }
+  .prose-az h2 { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.15; margin: 2.2em 0 0.6em; }
+  .prose-az h3 { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.2; margin: 2em 0 0.5em; }
+  .prose-az ul { list-style: none; padding: 0; margin: 0 0 1.2em; }
+  .prose-az li { padding-left: 1.4em; position: relative; margin-bottom: 0.45em; }
+  .prose-az li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.7em; height: 1px; background: currentColor; }
+
+  .grain {
+    background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

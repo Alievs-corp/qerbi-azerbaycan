@@ -1,8 +1,5 @@
+import { PageHero } from "@/components/PageHero";
+
 export default function Home() {
-  return (
-    <main>
-      <h1>Qərbi Azərbaycan</h1>
-      <p>Sayt hazırlanır.</p>
-    </main>
-  );
+  return <PageHero title="Qərbi Azərbaycanın tarixi yaddaşı" lead="Sayt hazırlanır." />;
 }
