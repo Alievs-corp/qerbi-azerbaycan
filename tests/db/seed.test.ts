@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import articlesJson from "@/content/articles.json";
 import { prisma } from "@/lib/db";
@@ -8,17 +9,17 @@ describe("seed", () => {
   beforeAll(resetDb);
 
   it("imports all scraped content", async () => {
-    expect(await seed(prisma)).toEqual({ articles: 27, people: 41, regions: 16, settlements: 88 });
+    expect(await seed(prisma)).toEqual({ articles: 27, people: 41, regions: 15, settlements: 89 });
     expect(await prisma.article.count()).toBe(27);
-    expect(await prisma.settlement.count()).toBe(88);
+    expect(await prisma.settlement.count()).toBe(89);
   });
 
   it("is idempotent", async () => {
     await seed(prisma);
     expect(await prisma.article.count()).toBe(27);
     expect(await prisma.person.count()).toBe(41);
-    expect(await prisma.region.count()).toBe(16);
-    expect(await prisma.settlement.count()).toBe(88);
+    expect(await prisma.region.count()).toBe(15);
+    expect(await prisma.settlement.count()).toBe(89);
   });
 
   it("keeps article text identical to the JSON", async () => {
@@ -27,5 +28,18 @@ describe("seed", () => {
     expect(row.body).toEqual(json.body);
     expect(row.author).toBe(json.author);
     expect(row.date.toISOString().slice(0, 10)).toBe(json.date);
+  });
+
+  it("moves the village Dərəçiçək out of the list of mahals in a database seeded before the fix", async () => {
+    const sql = readFileSync("prisma/migrations/20261223120000_derecicek_village/migration.sql", "utf8").replace(/^--.*$/gm, "");
+    const migrate = async () => { for (const q of sql.split(";")) if (q.trim()) await prisma.$executeRawUnsafe(q); };
+    await prisma.settlement.deleteMany({ where: { region: { slug: "derecicek" } } });
+    await prisma.region.create({ data: { slug: "derecicek-2", name: "Dərəçiçək", summary: "Redaktə olunmuş mətn" } });
+    await migrate();
+    await migrate();
+    expect(await prisma.region.findUnique({ where: { slug: "derecicek-2" } })).toBeNull();
+    const villages = await prisma.settlement.findMany({ where: { region: { slug: "derecicek" } } });
+    expect(villages).toHaveLength(1);
+    expect(villages[0]).toMatchObject({ slug: "derecicek", summary: "Redaktə olunmuş mətn", body: [{ type: "p", text: "Redaktə olunmuş mətn" }] });
   });
 });

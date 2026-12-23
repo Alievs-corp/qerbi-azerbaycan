@@ -30,7 +30,7 @@ export async function seed(prisma: PrismaClient) {
     const data = { name: r.name, summary: r.summary, source: r.source ?? null };
     const region = await prisma.region.upsert({ where: { slug: r.slug }, create: { slug: r.slug, ...data }, update: data });
     for (const [i, s] of r.settlements.entries()) {
-      const sData = { name: s.name, summary: s.summary, body: s.body, status: s.status ?? null, sourceUrl: s.sourceUrl, sortOrder: i };
+      const sData = { name: s.name, summary: s.summary, body: s.body, status: (s as { status?: string }).status ?? null, sourceUrl: s.sourceUrl, sortOrder: i };
       await prisma.settlement.upsert({
         where: { regionId_slug: { regionId: region.id, slug: s.slug } },
         create: { regionId: region.id, slug: s.slug, ...sData },

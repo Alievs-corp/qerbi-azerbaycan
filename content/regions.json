@@ -12,15 +12,21 @@
     "name": "Dərəçiçək",
     "summary": "İrəvan xanlığının tarixi mahallarından biri.",
     "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
-    "settlements": [],
+    "settlements": [
+      {
+        "slug": "derecicek",
+        "name": "Dərəçiçək",
+        "summary": "Dərəçiçək Əlibəy dağının ətəyində yerləşən qədim yaşayış məntəqələrindən biridir. Kəndin adı tarixi mənbələrdə 1728-ci ildən məlum",
+        "body": [
+          {
+            "type": "p",
+            "text": "Dərəçiçək Əlibəy dağının ətəyində yerləşən qədim yaşayış məntəqələrindən biridir. Kəndin adı tarixi mənbələrdə 1728-ci ildən məlum"
+          }
+        ],
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=16"
+      }
+    ],
     "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=11"
-  },
-  {
-    "slug": "derecicek-2",
-    "name": "Dərəçiçək",
-    "summary": "Dərəçiçək Əlibəy dağının ətəyində yerləşən qədim yaşayış məntəqələrindən biridir. Kəndin adı tarixi mənbələrdə 1728-ci ildən məlum",
-    "settlements": [],
-    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=16"
   },
   {
     "slug": "derekend-parcenis",

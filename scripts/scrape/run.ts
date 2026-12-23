@@ -112,6 +112,13 @@ async function regions(): Promise<Region[]> {
     const url = new URL(r.url, listUrl).href;
     console.log(`region: ${r.name}`);
     const d = parseRegionDetail(await get(url));
+    // The old site lists the village Dərəçiçək as a second mahal; it belongs inside the first one.
+    const mahal = out.find((o) => o.name === r.name);
+    if (mahal && !d.settlements.length) {
+      const slug = uniqueSlug(azSlug(r.name), new Set(mahal.settlements.map((s) => s.slug)));
+      mahal.settlements.push({ slug, name: r.name, summary: r.summary, body: [{ type: "p", text: r.summary }], sourceUrl: url });
+      continue;
+    }
     const sTaken = new Set<string>();
     const settlements: Settlement[] = [];
     for (const s of d.settlements) {
