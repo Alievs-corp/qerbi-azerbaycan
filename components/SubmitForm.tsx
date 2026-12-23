@@ -48,7 +48,7 @@ export function SubmitForm({ action, kind }: Props) {
   };
 
   return (
-    <form action={formAction} noValidate className="relative grid gap-5 rounded-xl bg-bone p-6 text-ink md:p-8">
+    <form data-reveal="rise" action={formAction} noValidate className="relative grid gap-5 rounded-xl bg-bone p-6 text-ink md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "Adınız", (a) => <input {...a} value={v.name} onChange={set("name")} autoComplete="name" required className={input} />)}
         {field("phone", "Telefon", (a) => <input {...a} value={v.phone} onChange={set("phone")} type="tel" autoComplete="tel" required className={input} />)}

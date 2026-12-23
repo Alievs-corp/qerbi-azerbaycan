@@ -1,6 +1,6 @@
 import type { Block } from "@/lib/types";
 
-/** Renders scraped content blocks; consecutive list items are grouped into one list. */
+/** Renders scraped content blocks; consecutive list items are grouped into one list. Each paragraph comes in as it is reached. */
 export function Prose({ blocks, className = "" }: { blocks: Block[]; className?: string }) {
   const out: React.ReactNode[] = [];
   for (let i = 0; i < blocks.length; i++) {
@@ -9,10 +9,10 @@ export function Prose({ blocks, className = "" }: { blocks: Block[]; className?:
       const items: Block[] = [];
       while (i < blocks.length && blocks[i].type === "li") items.push(blocks[i++]);
       i--;
-      out.push(<ul key={i}>{items.map((it, j) => <li key={j}>{it.text}</li>)}</ul>);
-    } else if (b.type === "h2") out.push(<h2 key={i}>{b.text}</h2>);
-    else if (b.type === "h3") out.push(<h3 key={i}>{b.text}</h3>);
-    else out.push(<p key={i}>{b.text}</p>);
+      out.push(<ul key={i}>{items.map((it, j) => <li key={j} data-reveal="rise">{it.text}</li>)}</ul>);
+    } else if (b.type === "h2") out.push(<h2 key={i} data-reveal="wipe">{b.text}</h2>);
+    else if (b.type === "h3") out.push(<h3 key={i} data-reveal="wipe">{b.text}</h3>);
+    else out.push(<p key={i} data-reveal="rise">{b.text}</p>);
   }
-  return <div data-reveal="fade" className={`prose-az ${className}`}>{out}</div>;
+  return <div className={`prose-az ${className}`}>{out}</div>;
 }

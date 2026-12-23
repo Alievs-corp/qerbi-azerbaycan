@@ -14,7 +14,7 @@ export function SectionCard({ title, href, image, index }: Props) {
         )}
       </div>
       <div className="caps mt-3 flex items-start justify-between gap-4 border-t border-current/20 pt-3">
-        <span>{index !== undefined && <span aria-hidden="true" className="mr-3 opacity-50">{String(index).padStart(2, "0")}</span>}{title}</span>
+        <span className="card-title">{index !== undefined && <span aria-hidden="true" className="mr-3 opacity-50">{String(index).padStart(2, "0")}</span>}{title}</span>
         <span aria-hidden="true" className="tracking-normal transition-transform duration-300 group-hover:translate-x-1">→</span>
       </div>
     </Link>

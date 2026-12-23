@@ -11,12 +11,12 @@ export function PageHero({ title, eyebrow, lead, image = "/media/landscapes/hero
       <img src={withBase(image)} alt="" className="graded absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="photo-shade absolute inset-0 -z-10" />
       <div className="mx-auto w-full max-w-[90rem]">
-        {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
+        {eyebrow && <p data-reveal="rise" data-shown="" className="eyebrow mb-5">{eyebrow}</p>}
         <h1 data-reveal="wipe" data-shown="" className="hero-title max-w-5xl">{title}</h1>
       </div>
       <div className="mx-auto mt-16 w-full max-w-[90rem]">
         {lead && <p className="lead-caps max-w-xl text-bone/90"><Scramble text={lead} /></p>}
-        {children}
+        {children && <div data-reveal="rise" data-shown="" className="[--delay:300ms]">{children}</div>}
       </div>
     </header>
   );

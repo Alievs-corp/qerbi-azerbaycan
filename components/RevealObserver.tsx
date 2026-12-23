@@ -24,9 +24,14 @@ export function RevealObserver() {
       return;
     }
     const io = new IntersectionObserver((entries) => {
+      let n = 0;
       for (const e of entries) {
         // Blocks above the viewport (restored scroll, anchor links) are simply there.
         if (!e.isIntersecting && e.boundingClientRect.bottom > 0) continue;
+        // Pieces that arrive together follow one another; the wait is capped so nothing lags behind the scroll.
+        if (e.isIntersecting && e.target.getAttribute("data-reveal") === "rise") {
+          (e.target as HTMLElement).style.setProperty("--stagger", `${Math.min(n++, 7) * 70}ms`);
+        }
         show(e.target);
         io.unobserve(e.target);
       }

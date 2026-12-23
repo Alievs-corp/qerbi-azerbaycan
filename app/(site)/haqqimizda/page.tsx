@@ -22,14 +22,14 @@ export default function Page() {
         </div>
         {team.length > 0 && (
           <aside className="self-start border-t border-bone/40 pt-6">
-            <h2 className="font-display text-2xl">{page.blocks[teamAt].text}</h2>
+            <h2 data-reveal="wipe" className="font-display text-2xl">{page.blocks[teamAt].text}</h2>
             <dl className="mt-6 grid gap-5">
               {team.map((b) => {
                 const m = b.text.match(ROLE);
                 const name = m?.[2] ?? "";
                 const vacant = !name || /^_+$/.test(name);
                 return (
-                  <div key={b.text}>
+                  <div key={b.text} data-reveal="rise">
                     <dt className="text-sm text-bone/60">{m?.[1] ?? b.text}</dt>
                     <dd className="mt-1 font-display text-xl">
                       {vacant ? <span className="inline-block w-48 border-b border-dashed border-bone/50 align-middle" aria-label="hələ göstərilməyib" /> : name}

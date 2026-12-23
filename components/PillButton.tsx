@@ -7,8 +7,8 @@ type Props = { href: string; children: ReactNode; onLight?: boolean; className?:
 export function PillButton({ href, children, onLight = false, className = "" }: Props) {
   const cls = `btn-line ${onLight ? "on-light" : ""} ${className}`;
   return /^https?:/.test(href) ? (
-    <a href={href} className={cls} target="_blank" rel="noopener noreferrer">{children}</a>
+    <a data-reveal="rise" href={href} className={cls} target="_blank" rel="noopener noreferrer">{children}</a>
   ) : (
-    <Link href={href} className={cls}>{children}</Link>
+    <Link data-reveal="rise" href={href} className={cls}>{children}</Link>
   );
 }

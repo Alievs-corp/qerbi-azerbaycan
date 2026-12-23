@@ -38,6 +38,15 @@ describe("RevealObserver", () => {
     expect(shown()).toBe(true);
   });
 
+  it("staggers pieces that arrive together, with a capped wait", () => {
+    const { container } = render(<>{Array.from({ length: 10 }, (_, i) => <p key={i} data-reveal="rise">{i}</p>)}<RevealObserver /></>);
+    const all = [...container.querySelectorAll("p")];
+    act(() => fire(all.map((target) => ({ target, isIntersecting: true, boundingClientRect: { bottom: 500 } }))));
+    const waits = all.map((p) => p.style.getPropertyValue("--stagger"));
+    expect(waits.slice(0, 3)).toEqual(["0ms", "70ms", "140ms"]);
+    expect(waits[9]).toBe("490ms");
+  });
+
   it("shows everything at once when the browser cannot observe", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
     render(page);

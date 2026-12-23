@@ -23,9 +23,9 @@ export default async function Page() {
         <h2 data-reveal="wipe" className="display-title text-[clamp(1.8rem,3.5vw,3rem)]">İrəvan xanlığının mahalları</h2>
         <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {regions.map((r) => (
-            <li key={r.slug} className="border-t border-bone/25">
+            <li key={r.slug} data-reveal="rise" className="border-t border-bone/25">
               <Link href={`/mahallar/${r.slug}/`} className="group flex items-baseline justify-between gap-4 py-5">
-                <span className="font-display text-2xl group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{r.name}</span>
+                <span className="card-title font-display text-2xl">{r.name}</span>
                 <span className="shrink-0 text-sm text-bone/60">{r.settlements.length ? `${r.settlements.length} kənd` : "kəndlər əlavə edilməyib"}</span>
               </Link>
             </li>

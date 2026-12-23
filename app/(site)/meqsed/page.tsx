@@ -15,14 +15,14 @@ export default function Page() {
       <PageHero title="Məqsəd və missiya" image="/media/landscapes/hero-4.jpg" />
       {mission.length > 0 && (
         <section className="mx-auto max-w-[95rem] px-5 pt-16 md:px-10 md:pt-24">
-          <p className="max-w-5xl text-[clamp(1.25rem,2.2vw,1.9rem)] font-medium uppercase leading-[1.18]">{mission.map((m) => m.text).join(" ")}</p>
+          <p data-reveal="rise" className="max-w-5xl text-[clamp(1.25rem,2.2vw,1.9rem)] font-medium uppercase leading-[1.18]">{mission.map((m) => m.text).join(" ")}</p>
         </section>
       )}
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-24">
         <h2 data-reveal="wipe" className="display-title text-[clamp(1.5rem,2.8vw,2.5rem)]">Layihənin əsas istiqamətləri</h2>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {goals.map((g, i) => (
-            <li key={g} className="border-t border-bone/20 pt-6">
+            <li key={g} data-reveal="rise" className="border-t border-bone/20 pt-6">
               <span className="text-[2.4rem] font-medium leading-none tracking-tight text-bone/40">{i + 1}</span>
               <p className="lead-caps mt-4 text-[0.9rem]">{g}</p>
             </li>

@@ -11,9 +11,9 @@ export default function NotFound() {
       <main id="main">
         <section className="px-5 pb-28 pt-44 md:px-10">
           <div className="mx-auto max-w-[90rem]">
-            <p className="eyebrow">404</p>
+            <p data-reveal="rise" className="eyebrow">404</p>
             <DisplayTitle as="h1" text="Səhifə tapılmadı" className="mt-5" />
-            <p className="lead-caps mt-6 max-w-lg text-bone/75">Bu ünvanda səhifə yoxdur. Ola bilər ki, link köhnə saytdandır və ya səhv yazılıb.</p>
+            <p data-reveal="rise" className="lead-caps mt-6 max-w-lg text-bone/75">Bu ünvanda səhifə yoxdur. Ola bilər ki, link köhnə saytdandır və ya səhv yazılıb.</p>
             <PillButton href="/" className="mt-8">Ana səhifəyə qayıt →</PillButton>
           </div>
         </section>

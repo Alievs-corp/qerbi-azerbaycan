@@ -15,12 +15,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
+    // suppressHydrationWarning: browser extensions alter these tags before React loads.
     <html lang="az" suppressHydrationWarning className={`${grotesk.variable} ${logo.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
       </head>
-      <body className="antialiased">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-sage focus:px-4 focus:py-2 focus:text-coal">
+      <body suppressHydrationWarning className="antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-coal">
           Məzmuna keç
         </a>
         {children}

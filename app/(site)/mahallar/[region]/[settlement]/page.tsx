@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Prose } from "@/components/Prose";
+import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { PillButton } from "@/components/PillButton";
 import { getRegion, getRegions, getSettlement } from "@/lib/content";
 
@@ -25,22 +26,23 @@ export default async function Page({ params }: Params) {
   const onlySummary = s.body.length === 0 || (s.body.length === 1 && s.body[0].text === s.summary);
   return (
     <article>
-      <header className="border-b border-bone/10 bg-coal px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
+      <header className="relative isolate overflow-hidden px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
+        <PhotoBackdrop name="dereleyez" />
         <div className="mx-auto max-w-[90rem]">
-          <p className="caps text-bone/60">
-            <Link href="/mahallar/" className="hover:text-sage">Mahallar</Link> /{" "}
-            <Link href={`/mahallar/${region.slug}/`} className="hover:text-sage">{region.name}</Link> / {s.name}
+          <p data-reveal="rise" data-shown="" className="caps text-bone/90">
+            <Link href="/mahallar/" className="transition-colors duration-300 hover:text-amber">Mahallar</Link> /{" "}
+            <Link href={`/mahallar/${region.slug}/`} className="transition-colors duration-300 hover:text-amber">{region.name}</Link> / {s.name}
           </p>
-          <h1 className="hero-title mt-8">{s.name}</h1>
-          {s.status && <p className="chip mt-6 border-sage/60 text-sage">Məlumatın statusu: {s.status}</p>}
+          <h1 data-reveal="wipe" data-shown="" className="hero-title mt-8">{s.name}</h1>
+          {s.status && <p data-reveal="rise" data-shown="" className="chip mt-6 [--delay:300ms] border-amber/60 text-amber">Məlumatın statusu: {s.status}</p>}
         </div>
       </header>
       <div className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20">
         <div className="max-w-[68ch]">
-          {onlySummary ? <p className="text-xl">{s.summary}</p> : <Prose blocks={s.body} className="text-[1.1rem] leading-[1.8]" />}
+          {onlySummary ? <p data-reveal="rise" className="text-xl">{s.summary}</p> : <Prose blocks={s.body} className="text-[1.1rem] leading-[1.8]" />}
           <div className="mt-14 border-t border-bone/25 pt-8">
-            <p className="text-2xl font-medium uppercase">{s.name} haqqında məlumatınız var?</p>
-            <p className="mt-3 text-bone/80">Kəndin tarixi, köhnə fotoşəkillər, ailə xatirələri və sənədlər bu səhifəni tamamlayacaq.</p>
+            <p data-reveal="rise" className="text-2xl font-medium uppercase">{s.name} haqqında məlumatınız var?</p>
+            <p data-reveal="rise" className="mt-3 text-bone/80">Kəndin tarixi, köhnə fotoşəkillər, ailə xatirələri və sənədlər bu səhifəni tamamlayacaq.</p>
             <PillButton href="/material-gonder/" className="mt-6">Material göndər →</PillButton>
           </div>
         </div>

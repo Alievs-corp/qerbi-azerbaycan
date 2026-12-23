@@ -8,13 +8,13 @@ export function formatDate(iso: string): string {
   return m ? `${m[3]}.${m[2]}.${m[1]}` : "";
 }
 
-type Props = { article: Article; onLight?: boolean; large?: boolean };
+type Props = { article: Article; onLight?: boolean };
 
 /** Photo, then a caption row (date left, "Oxu" right), then the title in capitals. */
-export function ArticleCard({ article, onLight = false, large = false }: Props) {
+export function ArticleCard({ article, onLight = false }: Props) {
   return (
     <Link href={`/meqaleler/${article.slug}/`} className={`group block ${onLight ? "text-ink" : "text-bone"}`}>
-      <div className={`overflow-hidden rounded-md ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}>
+      <div className="aspect-[4/3] overflow-hidden rounded-md">
         {article.image ? (
           <img src={withBase(article.image)} alt="" loading="lazy"
             className="graded h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
@@ -28,7 +28,7 @@ export function ArticleCard({ article, onLight = false, large = false }: Props) 
         <time dateTime={article.date}>{formatDate(article.date)}</time>
         <span aria-hidden="true">Oxu →</span>
       </p>
-      <h3 className={`mt-2 font-display leading-[1.18] ${large ? "text-3xl md:text-4xl" : "text-xl md:text-[1.4rem]"}`}>
+      <h3 className="card-title mt-2 font-display text-xl leading-[1.18] md:text-[1.4rem]">
         <span className="draw-underline">{article.title}</span>
       </h3>
     </Link>

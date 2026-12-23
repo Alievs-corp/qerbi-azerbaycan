@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { DisplayTitle } from "@/components/DisplayTitle";
-import { Mark } from "@/components/Header";
+import { HeroFigures } from "@/components/HeroFigures";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PeopleStrip } from "@/components/PeopleStrip";
+import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { PillButton } from "@/components/PillButton";
 import { RegionShowcase } from "@/components/RegionShowcase";
 import { Scramble } from "@/components/Scramble";
@@ -29,15 +29,15 @@ const SECTIONS = [
 
 const GATHER = ["Tarixi mənbələr", "Arxiv sənədləri", "Köhnə fotoşəkillər", "Ailə xatirələri"];
 
-const Check = () => (
-  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="m3.5 8.5 3 3 6-7" /></svg>
-);
-
 export default async function Home() {
   const [latest, people, regions] = await Promise.all([getLatestArticles(6), getPeople(), getRegions()]);
+  // One entry per name: the figure on the cover and the list further down always agree.
+  const mahals = showcaseRegions(regions);
+  const timeline = getTimeline();
+  const years = { from: Number(timeline[0].year), to: Number(timeline[timeline.length - 1].year) };
   return (
     <>
-      {/* Cover: full-bleed landscape, capitals top left, a caps paragraph and outline figures bottom left, photo numbers on the right */}
+      {/* Cover: full-bleed landscape, capitals top left, a caps paragraph and three linked figures bottom left, photo numbers on the right */}
       <section className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-32 md:px-10 md:pb-10 md:pt-40">
         <HeroSlideshow images={LANDSCAPES} className="-z-20" numbered />
         <div className="photo-shade absolute inset-0 -z-10" />
@@ -48,29 +48,21 @@ export default async function Home() {
           <p className="lead-caps max-w-[34rem] text-bone/90">
             <Scramble text="Mahalların, kəndlərin və insanların tarixi yaddaşı. Tarixi mənbələri, arxiv sənədlərini, köhnə fotoları və ailə xatirələrini bir yerdə toplayırıq." />
           </p>
-          <ul className="mt-5 flex flex-wrap items-center gap-1.5" aria-label="Arxiv rəqəmlərlə">
-            <li className="chip chip-round" aria-hidden="true"><Check /></li>
-            <li className="chip chip-round" aria-hidden="true"><Mark className="size-3.5" /></li>
-            <li className="chip">Mahallar</li>
-            <li className="chip">{regions.length}</li>
-            <li className="chip">Şəxsiyyətlər</li>
-            <li className="chip">{people.length}</li>
-            <li className="chip">1578 — 1928</li>
-            <li><Link href="/mahallar/" aria-label="Mahalları kəşf et" className="chip chip-round bg-bone text-coal transition-colors hover:bg-sage">→</Link></li>
-          </ul>
+          <HeroFigures regions={mahals.length} people={people.length} {...years} timelineId="tarixin-yolu" />
         </div>
       </section>
 
-      {/* Mission, on black: big capitals left, then a row of what we gather */}
-      <section className="bg-coal px-5 pb-14 pt-24 md:px-10 md:pt-32">
+      {/* Mission, over the Zangezur mountains: big capitals left, then a row of what we gather */}
+      <section className="relative isolate overflow-hidden px-5 pb-14 pt-24 md:px-10 md:pt-32">
+        <PhotoBackdrop name="zengezur" />
         <div className="mx-auto max-w-[90rem]">
           <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
-          <p data-reveal="fade" className="lead-caps mt-8 max-w-xl text-bone/75">
+          <p data-reveal="fade" className="lead-caps mt-8 max-w-xl text-bone/90">
             Qərbi Azərbaycanın tarixini, mahallarını, kəndlərini və insanlarını sənədlər və xatirələr əsasında rəqəmsal arxivdə qoruyuruq ki, gələcək nəsillər öz köklərini tanısın.
           </p>
           <PillButton href="/layihe-haqqinda/" className="mt-8">Layihə haqqında →</PillButton>
-          <ul data-reveal="up" className="caps mt-24 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-bone/15 pt-5 text-bone/80 md:grid-cols-4">
-            {GATHER.map((g) => <li key={g}><span aria-hidden="true" className="mr-2 text-sage">+</span>{g}</li>)}
+          <ul data-reveal="up" className="caps mt-24 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-bone/30 pt-5 text-bone/90 md:grid-cols-4">
+            {GATHER.map((g) => <li key={g}><span aria-hidden="true" className="mr-2 text-amber">+</span>{g}</li>)}
           </ul>
         </div>
       </section>
@@ -82,7 +74,7 @@ export default async function Home() {
             <h2 id="sections-title" data-reveal="wipe" className="display-title max-w-[30ch] text-[clamp(1.5rem,2.8vw,2.5rem)]">
               Tarixdən xəritələrə, sənədlərdən xatirələrə: portalın bölmələri
             </h2>
-            <p className="caps text-ink/55">{String(SECTIONS.length).padStart(2, "0")} bölmə</p>
+            <p data-reveal="rise" className="caps text-ink/55">{String(SECTIONS.length).padStart(2, "0")} bölmə</p>
           </div>
           </div>
         {/* A row of photos that runs off the right edge and scrolls sideways. */}
@@ -94,38 +86,39 @@ export default async function Home() {
       </section>
 
       {/* Timeline */}
-      <section className="px-5 py-24 md:px-10 md:py-32">
+      <section id="tarixin-yolu" tabIndex={-1} className="outline-none relative isolate overflow-hidden px-5 py-24 md:px-10 md:py-32">
+        <PhotoBackdrop name="dereleyez" />
         <div className="mx-auto max-w-[90rem]">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
             <DisplayTitle text="Tarixin yolu" />
-            <p className="chip">1578 — 1928</p>
+            <p data-reveal="rise" className="chip">{years.from} — {years.to}</p>
           </div>
-          <Timeline points={getTimeline()} />
+          <Timeline points={timeline} />
         </div>
       </section>
 
       {/* Regions */}
-      <RegionShowcase regions={showcaseRegions(regions)} images={LANDSCAPES} />
+      <RegionShowcase regions={mahals} images={LANDSCAPES} />
 
-      {/* People: a centred caps statement on white, the portraits on black */}
+      {/* People: a centred caps statement on white, the portraits below */}
       <section>
-        <div className="light px-5 py-24 text-center md:py-32">
+        <div className="light px-5 pb-12 pt-24 text-center md:pt-32">
           <h2 data-reveal="wipe" className="mx-auto max-w-4xl text-[clamp(1.25rem,2.1vw,1.8rem)] font-medium uppercase leading-[1.18]">
             Görkəmli şəxsiyyətlər: elm, maarif, mətbuat, incəsənət və dövlət idarəçiliyində iz qoymuş insanlar
           </h2>
           <PillButton href="/sexsiyyetler/" onLight className="mt-9">Bütün şəxsiyyətlər →</PillButton>
         </div>
-        <div className="bg-coal py-10">
+        <div className="light pb-24 md:pb-32">
           <PeopleStrip people={people} />
         </div>
       </section>
 
       {/* Share your village */}
       <section className="relative isolate overflow-hidden px-5 py-28 md:px-10 md:py-40">
-        <img src={withBase("/media/landscapes/hero-3.jpg")} alt="" loading="lazy" className="graded absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img src={withBase("/media/landscapes/dilican.jpg")} alt="" loading="lazy" className="graded absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="photo-shade absolute inset-0 -z-10" />
         <div className="mx-auto max-w-[90rem]">
-          <p className="eyebrow">Ortaq tariximizi qoruyaq</p>
+          <p data-reveal="rise" className="eyebrow">Ortaq tariximizi qoruyaq</p>
           <DisplayTitle text="Öz kəndinin tarixini yaşat" className="mt-5 max-w-[14ch]" />
           <p data-reveal="fade" className="lead-caps mt-8 max-w-lg text-bone/90">
             Doğulduğunuz kəndin tarixini, ailə fotolarınızı, nənə və babalarınızın xatirələrini və tarixi sənədlərinizi bizimlə paylaşın.

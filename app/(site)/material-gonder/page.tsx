@@ -23,7 +23,7 @@ export default function Page() {
       <section className="mx-auto grid max-w-[95rem] gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_22rem]">
         <SubmitForm action={submitMaterial} />
         <aside className="grid content-start gap-6">
-          <div className="rounded-md bg-smoke p-7 text-bone">
+          <div data-reveal="rise" className="rounded-md bg-smoke p-7 text-bone">
             <h2 className="text-xl">Nə göndərə bilərsiniz</h2>
             <ul className="mt-4 grid gap-3">
               {WHAT.map(([k, t]) => (
@@ -31,7 +31,7 @@ export default function Page() {
               ))}
             </ul>
           </div>
-          <p className="px-2 text-bone/75">
+          <p data-reveal="rise" className="px-2 text-bone/75">
             Redaksiya hər materialı yoxlayır və dərc etməzdən əvvəl sizinlə əlaqə saxlayır. Sualınız varsa, zəng edin:{" "}
             <a href={`tel:${PHONE.tel}`} className="font-semibold text-bone underline-offset-4 hover:underline">{PHONE.display}</a>
           </p>
