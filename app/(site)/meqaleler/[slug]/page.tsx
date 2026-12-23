@@ -37,15 +37,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </p>
           <h1 data-reveal="wipe" data-shown="" className="hero-title mt-8 max-w-6xl text-[clamp(1.7rem,3.4vw,3.2rem)]">{article.title}</h1>
         </div>
+      </header>
+      {/* The photo stays put on the left while the text scrolls past it; on phones it simply comes first. */}
+      <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${article.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
         {article.image && (
-          <figure data-reveal="rise" data-shown="" className="[--delay:300ms] mx-auto mt-12 max-w-[90rem]">
-            <img src={withBase(article.image)} alt="" className="max-h-[75vh] w-auto max-w-full rounded-md object-contain" />
+          <figure className="md:sticky md:top-28 md:self-start">
+            <img data-reveal="rise" src={withBase(article.image)} alt="" className="h-auto max-h-[55vh] w-auto max-w-full rounded-md md:max-h-[calc(100dvh-9rem)]" />
           </figure>
         )}
-      </header>
-      <div className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20">
-        <Prose blocks={article.body} className="text-[1.1rem] leading-[1.8]" />
-        {article.author && <p data-reveal="rise" className="caps mt-10 border-t border-bone/20 pt-6 text-bone/70">{article.author}</p>}
+        <div>
+          <Prose blocks={article.body} className="text-[1.1rem] leading-[1.8]" />
+          {article.author && <p data-reveal="rise" className="caps mt-10 border-t border-bone/20 pt-6 text-bone/70">{article.author}</p>}
+        </div>
       </div>
       {more.length > 0 && (
         <section className="border-t border-bone/15">

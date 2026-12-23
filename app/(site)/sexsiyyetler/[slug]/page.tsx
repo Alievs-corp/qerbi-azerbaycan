@@ -33,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[18rem_1fr] md:px-10 md:py-20">
         <div className="md:sticky md:top-28 md:self-start">
           {person.image ? (
-            <img data-reveal="rise" src={withBase(person.image)} alt={person.name} className="w-full max-w-xs rounded-md object-cover grayscale" />
+            <img data-reveal="rise" src={withBase(person.image)} alt={person.name} className="h-auto max-h-[calc(100dvh-9rem)] w-auto min-w-[15rem] max-w-full rounded-md object-cover grayscale" />
           ) : (
             <div data-reveal="rise" aria-hidden="true" className="flex aspect-[4/5] max-w-xs items-center justify-center rounded-md bg-smoke text-8xl font-medium text-bone/30">
               {initials(person.name)}
