@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Foto mənbələri" };
 export default function Page() {
   return (
     <>
-      <PageHero title="Foto mənbələri" image="/media/landscapes/hero-2.jpg"
+      <PageHero title="Foto mənbələri" image="/media/landscapes/goyce.jpg"
         lead="Saytdakı mənzərə fotoşəkilləri Wikimedia Commons-dan açıq lisenziya ilə götürülüb. Tarixi şəkillər qerbiazerbaycan.az arxivindəndir." />
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10">
         <ul className="grid gap-10 md:grid-cols-2">

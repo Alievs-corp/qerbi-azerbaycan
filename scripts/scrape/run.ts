@@ -5,6 +5,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { fixLookalikes } from "../../lib/latin";
 import { azSlug, uniqueSlug } from "../../lib/slug";
 import type { Article, Category, Person, Region, Settlement, StaticPage } from "../../lib/types";
 import {
@@ -22,7 +23,7 @@ async function get(url: string): Promise<string> {
   await sleep(300);
   const res = await fetch(url, { headers: { "user-agent": UA } });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
-  return res.text();
+  return fixLookalikes(await res.text());
 }
 
 /** Download /uploads/... to public/media/<file>; returns /media/<file> or undefined on failure. */
@@ -83,6 +84,11 @@ async function articles(): Promise<Article[]> {
   return out;
 }
 
+/** The old site has an article headline where this person's name belongs. */
+const PERSON_NAMES: Record<string, string> = {
+  "Dövlət idarəçiliyindən repressiya qurbanlığına: Maqsud Məmmədovun ömür yolu": "Maqsud Məmmədov",
+};
+
 async function people(): Promise<Person[]> {
   const listUrl = `${BASE}/pages/sexsiyyetler.php`;
   const taken = new Set<string>();
@@ -91,9 +97,10 @@ async function people(): Promise<Person[]> {
     const url = new URL(item.url, listUrl).href;
     console.log(`person: ${item.name}`);
     const d = parsePersonDetail(await get(url));
+    const name = PERSON_NAMES[d.name || item.name] ?? (d.name || item.name);
     out.push({
-      slug: uniqueSlug(azSlug(item.name), taken),
-      name: d.name || item.name,
+      slug: uniqueSlug(azSlug(name), taken),
+      name,
       years: d.years,
       image: await media(d.image ?? item.image),
       excerpt: item.excerpt,

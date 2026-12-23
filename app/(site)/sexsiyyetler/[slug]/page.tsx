@@ -7,6 +7,7 @@ import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
 import { getPeople, getPerson } from "@/lib/content";
+import { shareImage } from "@/lib/site";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -16,7 +17,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getPerson((await params).slug);
-  return p ? { title: p.name, description: p.body[0]?.text.slice(0, 160) } : {};
+  return p ? { title: p.name, description: p.body[0]?.text.slice(0, 160), ...shareImage(p.image) } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

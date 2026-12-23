@@ -1,5 +1,5 @@
-import type { CSSProperties } from "react";
 import { ArticleCard } from "@/components/ArticleCard";
+import { CardSlider } from "@/components/CardSlider";
 import { DisplayTitle } from "@/components/DisplayTitle";
 import { HeroFigures } from "@/components/HeroFigures";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
@@ -15,7 +15,7 @@ import { getLatestArticles, getPeople, getRegions, getTimeline } from "@/lib/con
 import { showcaseRegions } from "@/lib/showcase";
 import { Letters } from "@/components/Letters";
 
-const LANDSCAPES = ["/media/landscapes/hero-1.jpg", "/media/landscapes/hero-2.jpg", "/media/landscapes/hero-3.jpg", "/media/landscapes/hero-4.jpg"];
+const LANDSCAPES = ["/media/landscapes/hero-1.jpg", "/media/landscapes/goyce.jpg", "/media/landscapes/hero-3.jpg", "/media/landscapes/hero-4.jpg"];
 
 const SECTIONS = [
   { title: "Tariximiz", href: "/tariximiz/", image: "/media/7941aec7112270fb5f3ad279661e1ee0.jpg" },
@@ -29,8 +29,6 @@ const SECTIONS = [
   { title: "Xatirələr", href: "/xatireler/", image: "/media/d19e9969786ba552bc23d1a595ee2795.jpg" },
 ];
 
-const GATHER = ["Tarixi mənbələr", "Arxiv sənədləri", "Köhnə fotoşəkillər", "Ailə xatirələri"];
-
 export default async function Home() {
   const [latest, people, regions] = await Promise.all([getLatestArticles(8), getPeople(), getRegions()]);
   // One entry per name: the figure on the cover and the list further down always agree.
@@ -39,33 +37,18 @@ export default async function Home() {
   const years = { from: Number(timeline[0].year), to: Number(timeline[timeline.length - 1].year) };
   return (
     <>
-      {/* Cover: full-bleed landscape, capitals top left, a caps paragraph and three linked figures bottom left, photo numbers on the right */}
+      {/* Cover: full-bleed landscape, capitals top left, three linked figures and a caps paragraph bottom left, photo numbers on the right */}
       <section className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-32 md:px-10 md:pb-10 md:pt-40">
         <HeroSlideshow images={LANDSCAPES} className="-z-20" numbered />
         <div className="photo-shade absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-[90rem]">
-          <h1 data-reveal="letters" aria-label="Qərbi Azərbaycanın tarixi yaddaşı" data-shown="" className="hero-title max-w-[20ch]"><Letters text="Qərbi Azərbaycanın tarixi yaddaşı" /></h1>
+          <h1 data-reveal="letters" aria-label="Hər kəndin öz tarixi var" data-shown="" className="hero-title max-w-[16ch]"><Letters text="Hər kəndin öz tarixi var" /></h1>
         </div>
         <div className="mx-auto mt-16 w-full max-w-[90rem]">
-          <p className="lead-caps max-w-[34rem] text-bone/90">
-            <Scramble text="Mahalların, kəndlərin və insanların tarixi yaddaşı. Tarixi mənbələri, arxiv sənədlərini, köhnə fotoları və ailə xatirələrini bir yerdə toplayırıq." />
-          </p>
           <HeroFigures regions={mahals.length} people={people.length} {...years} timelineId="tarixin-yolu" />
-        </div>
-      </section>
-
-      {/* Mission, over the Zangezur mountains: big capitals left, then a row of what we gather */}
-      <section className="relative isolate overflow-clip px-5 pb-14 pt-24 md:px-10 md:pt-32">
-        <PhotoBackdrop name="zengezur" />
-        <div className="mx-auto max-w-[90rem]">
-          <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
-          <p data-reveal="rise" className="lead-caps mt-8 max-w-xl text-bone/90">
-            Qərbi Azərbaycanın tarixini, mahallarını, kəndlərini və insanlarını sənədlər və xatirələr əsasında rəqəmsal arxivdə qoruyuruq ki, gələcək nəsillər öz köklərini tanısın.
+          <p className="lead-caps mt-8 max-w-[34rem] text-bone/90">
+            <Scramble text="Mahallar, kəndlər və insanlar haqqında arxiv sənədlərini, köhnə fotoları və ailə xatirələrini bir yerdə toplayırıq." />
           </p>
-          <PillButton href="/layihe-haqqinda/" className="mt-8">Layihə haqqında →</PillButton>
-          <ul data-reveal="up" className="caps mt-24 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-bone/30 pt-5 text-bone/90 md:grid-cols-4">
-            {GATHER.map((g) => <li key={g}><span aria-hidden="true" className="mr-2 text-amber">+</span>{g}</li>)}
-          </ul>
         </div>
       </section>
 
@@ -77,12 +60,21 @@ export default async function Home() {
             <p data-reveal="rise" className="caps text-ink/55">{String(SECTIONS.length).padStart(2, "0")} bölmə</p>
           </div>
           </div>
-        {/* A row of photos that runs off the right edge and scrolls sideways. */}
-        <ul data-reveal="fade" className="-mr-5 mt-14 flex max-w-[90rem] snap-x gap-3 overflow-x-auto pb-4 pr-5 [scrollbar-width:thin] md:-mr-10 min-[95rem]:mx-auto md:pr-10">
-          {SECTIONS.map((s, i) => (
-            <li key={s.href} style={{ "--stagger": `${Math.min(i, 5) * 160}ms` } as CSSProperties} className="w-[60vw] shrink-0 snap-start sm:w-[15rem] lg:w-[16rem]"><SectionCard {...s} index={i + 1} /></li>
-          ))}
-        </ul>
+        <CardSlider label="Portalın bölmələri">
+          {SECTIONS.map((s, i) => <SectionCard key={s.href} {...s} index={i + 1} />)}
+        </CardSlider>
+      </section>
+
+      {/* Mission, over the Zangezur mountains: big capitals left */}
+      <section className="relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
+        <PhotoBackdrop name="zengezur" />
+        <div className="mx-auto max-w-[90rem]">
+          <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
+          <p data-reveal="rise" className="lead-caps mt-8 max-w-xl text-bone/90">
+            Qərbi Azərbaycanın tarixini, mahallarını, kəndlərini və insanlarını sənədlər və xatirələr əsasında rəqəmsal arxivdə qoruyuruq ki, gələcək nəsillər öz köklərini tanısın.
+          </p>
+          <PillButton href="/layihe-haqqinda/" className="mt-8">Layihə haqqında →</PillButton>
+        </div>
       </section>
 
       {/* Timeline */}
@@ -98,7 +90,7 @@ export default async function Home() {
       </section>
 
       {/* Regions */}
-      <RegionShowcase regions={mahals} images={LANDSCAPES} />
+      <RegionShowcase regions={mahals} />
 
       {/* People: a centred caps statement on white, the portraits below */}
       <section>

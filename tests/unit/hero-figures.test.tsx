@@ -18,18 +18,18 @@ describe("HeroFigures", () => {
     const { container } = render(figures);
     act(() => void vi.advanceTimersByTime(40));
     const early = shown(container);
-    expect(Number(early[0])).toBeLessThan(16);
-    expect(Number(early[1])).toBeLessThan(41);
-    expect(early[2]).toMatch(/^1578 — 1[5-8]\d\d$/);
+    expect(Number(early[1])).toBeLessThan(16);
+    expect(Number(early[2])).toBeLessThan(41);
+    expect(early[0]).toMatch(/^1578 — 1[5-8]\d\d$/);
     act(() => void vi.advanceTimersByTime(3000));
-    expect(shown(container)).toEqual(["16", "41", "1578 — 1928"]);
+    expect(shown(container)).toEqual(["1578 — 1928", "16", "41"]);
   });
 
   it("shows the real figures at once when the visitor prefers reduced motion", () => {
     mockReducedMotion(true);
     const { container } = render(figures);
     act(() => void vi.advanceTimersByTime(20));
-    expect(shown(container)).toEqual(["16", "41", "1578 — 1928"]);
+    expect(shown(container)).toEqual(["1578 — 1928", "16", "41"]);
   });
 
   it("links every figure, and names it with the real number even while it counts", () => {

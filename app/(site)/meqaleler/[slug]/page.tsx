@@ -7,6 +7,7 @@ import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
 import { getArticle, getArticles } from "@/lib/content";
+import { shareImage } from "@/lib/site";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -18,7 +19,7 @@ const CATEGORY = { tarix: { label: "Tariximiz", href: "/tariximiz/" }, "medeni-i
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = await getArticle((await params).slug);
-  return a ? { title: a.title, description: a.body[0]?.text.slice(0, 160) } : {};
+  return a ? { title: a.title, description: a.body[0]?.text.slice(0, 160), ...shareImage(a.image) } : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

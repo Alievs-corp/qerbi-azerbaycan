@@ -42,4 +42,28 @@ describe("seed", () => {
     expect(villages).toHaveLength(1);
     expect(villages[0]).toMatchObject({ slug: "derecicek", summary: "Redaktə olunmuş mətn", body: [{ type: "p", text: "Redaktə olunmuş mətn" }] });
   });
+
+  it("repairs broken names in a database seeded before the fix, keeping admin edits", async () => {
+    const sql = readFileSync("prisma/migrations/20261223170000_people_names/migration.sql", "utf8").replace(/^--.*$/gm, "");
+    const migrate = async () => { for (const q of sql.split(";")) if (q.trim()) await prisma.$executeRawUnsafe(q); };
+    await prisma.person.update({
+      where: { slug: "haci-suleyman-qacar-irevani" },
+      data: { slug: "haci-sul-yman-qacar-irevani", name: "Hacı Sül\u0435yman Qacar İrəvani", body: [{ type: "p", text: "Redaktə: h\u0435yvan" }] },
+    });
+    await prisma.person.update({
+      where: { slug: "maqsud-memmedov" },
+      data: {
+        slug: "dovlet-idareciliyinden-repressiya-qurbanligina-maqsud-memmedovun-omur-yolu",
+        name: "Dövlət idarəçiliyindən repressiya qurbanlığına: Maqsud Məmmədovun ömür yolu",
+        image: "/media/5ad758c3a08cbb599ce41bffe69aa64f.png",
+      },
+    });
+    await migrate();
+    await migrate();
+    expect(await prisma.person.findUnique({ where: { slug: "haci-suleyman-qacar-irevani" } }))
+      .toMatchObject({ name: "Hacı Süleyman Qacar İrəvani", body: [{ type: "p", text: "Redaktə: heyvan" }] });
+    expect(await prisma.person.findUnique({ where: { slug: "maqsud-memmedov" } }))
+      .toMatchObject({ name: "Maqsud Məmmədov", image: "/media/5ad758c3a08cbb599ce41bffe69aa64f.jpg" });
+    expect(await prisma.person.count()).toBe(41);
+  });
 });

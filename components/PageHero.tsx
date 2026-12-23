@@ -7,7 +7,7 @@ import { Letters } from "./Letters";
 type Props = { title: string; eyebrow?: string; lead?: string; image?: string; children?: ReactNode };
 
 /** Full-bleed photograph with the title in capitals at the top left and a short caps lead at the bottom. */
-export function PageHero({ title, eyebrow, lead, image = "/media/landscapes/hero-2.jpg", children }: Props) {
+export function PageHero({ title, eyebrow, lead, image = "/media/landscapes/dereleyez.jpg", children }: Props) {
   return (
     <header className="relative isolate flex min-h-[78svh] flex-col justify-between overflow-hidden px-5 pb-10 pt-32 md:px-10 md:pb-12 md:pt-40">
       <img src={withBase(image)} alt="" style={focusStyle(image)} className="graded absolute inset-0 -z-20 h-full w-full object-cover" />

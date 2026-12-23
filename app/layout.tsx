@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Albert_Sans, Cormorant_Garamond } from "next/font/google";
+import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import { MOTION_SCRIPT, RevealObserver } from "@/components/RevealObserver";
 import "./globals.css";
 
-// A geometric grotesk with every Azerbaijani letter (capital Ə included; Manrope, Outfit and Figtree lack it).
-const grotesk = Albert_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-grotesk", display: "swap" });
+// A geometric grotesk with every Azerbaijani letter (capital Ə included; Manrope, Outfit and Figtree lack it) and a Q with a long, clear tail.
+const grotesk = Montserrat({ subsets: ["latin", "latin-ext"], variable: "--font-grotesk", display: "swap" });
 // Only the logo is set in this serif.
 const logo = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], weight: "700", variable: "--font-cormorant", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  openGraph: { type: "website", locale: "az_AZ", siteName: "Qərbi Azərbaycan" },
+  twitter: { card: "summary_large_image" },
   title: { default: "Qərbi Azərbaycan — tariximiz, yaddaşımız, irsimiz", template: "%s | Qərbi Azərbaycan" },
   description: "Qərbi Azərbaycanın tarixi, mahalları, kəndləri, görkəmli şəxsiyyətləri və mədəni irsi haqqında rəqəmsal arxiv.",
 };

@@ -7,6 +7,7 @@ import { PillButton } from "@/components/PillButton";
 import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
 import { getRegion, getRegions, getSettlement } from "@/lib/content";
+import { shareImage } from "@/lib/site";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -18,7 +19,7 @@ type Params = { params: Promise<{ region: string; settlement: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { region, settlement } = await params;
   const s = await getSettlement(region, settlement);
-  return s ? { title: `${s.name} kəndi`, description: s.summary } : {};
+  return s ? { title: `${s.name} kəndi`, description: s.summary, ...shareImage(s.image) } : {};
 }
 
 export default async function Page({ params }: Params) {

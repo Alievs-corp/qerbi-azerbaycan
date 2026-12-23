@@ -9,8 +9,13 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // Admin image uploads go through a Server Action: 4 MB image + multipart overhead.
   experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
-  // This village used to be listed as a second mahal of the same name.
-  redirects: async () => [{ source: "/mahallar/derecicek-2", destination: "/mahallar/derecicek/derecicek/", permanent: true }],
+  redirects: async () => [
+    // This village used to be listed as a second mahal of the same name.
+    { source: "/mahallar/derecicek-2", destination: "/mahallar/derecicek/derecicek/", permanent: true },
+    // Names that came broken from the old site.
+    { source: "/sexsiyyetler/haci-sul-yman-qacar-irevani", destination: "/sexsiyyetler/haci-suleyman-qacar-irevani/", permanent: true },
+    { source: "/sexsiyyetler/dovlet-idareciliyinden-repressiya-qurbanligina-maqsud-memmedovun-omur-yolu", destination: "/sexsiyyetler/maqsud-memmedov/", permanent: true },
+  ],
   images: { unoptimized: true },
   turbopack: {
     rules: {

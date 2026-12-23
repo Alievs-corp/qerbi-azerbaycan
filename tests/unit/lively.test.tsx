@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { existsSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PeopleStrip, stripPeople } from "@/components/PeopleStrip";
 import { RegionShowcase } from "@/components/RegionShowcase";
-import { showcaseRegions } from "@/lib/showcase";
+import credits from "@/content/credits.json";
+import regionsJson from "@/content/regions.json";
+import { REGION_PHOTOS, showcaseRegions } from "@/lib/showcase";
 import type { Person, Region } from "@/lib/types";
 
 afterEach(cleanup);
@@ -89,14 +92,33 @@ describe("RegionShowcase", () => {
     expect(items.find((r) => r.name === "Abaran")!.note).toBe("İrəvan xanlığının tarixi mahallarından biri.");
   });
 
+  it("gives each region its own photo: the one set in the admin first, then the built-in one", () => {
+    const [abaran, goyce, unknown] = showcaseRegions([{ ...region("abaran", "Abaran", 0), image: "/uploads/a.jpg" }, region("goyce", "Göyçə", 1), region("yeni", "Yeni", 0)]);
+    expect(abaran.image).toBe("/uploads/a.jpg");
+    expect(goyce.image).toBe("/media/landscapes/goyce.jpg");
+    expect(unknown.image).toMatch(/^\/media\/landscapes\//);
+  });
+
+  it("has a different, credited photo on disk for every region", () => {
+    const all = Object.values(REGION_PHOTOS);
+    expect(Object.keys(REGION_PHOTOS).sort()).toEqual(regionsJson.map((r) => r.slug).filter((s) => !/-\d+$/.test(s)).sort());
+    expect(new Set(all).size).toBe(all.length);
+    for (const src of all) {
+      expect(existsSync(`public${src}`), src).toBe(true);
+      expect(credits.some((c) => c.file === src), src).toBe(true);
+    }
+  });
+
   it("changes the background photo and the note when a region is hovered or focused", () => {
-    const { container } = render(<RegionShowcase regions={showcaseRegions(regions)} images={["/1.jpg", "/2.jpg"]} />);
+    const own = showcaseRegions(regions).map((r) => ({ ...r, image: `/${r.slug}.jpg` }));
+    const { container } = render(<RegionShowcase regions={own} />);
     const active = () => container.querySelector("img[data-active='true']")?.getAttribute("src");
-    expect(active()).toBe("/1.jpg");
+    expect(active()).toBe("/abaran.jpg");
+    expect(container.querySelectorAll("img")).toHaveLength(1);
     fireEvent.mouseEnter(screen.getByRole("link", { name: "Dərəçiçək" }));
-    expect(active()).toBe("/2.jpg");
+    expect(active()).toBe("/derecicek.jpg");
     fireEvent.focus(screen.getByRole("link", { name: "Göyçə" }));
-    expect(active()).toBe("/1.jpg");
+    expect(active()).toBe("/goyce.jpg");
     expect(screen.getByText("87 kənd")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Göyçə" }).getAttribute("href")).toMatch(/^\/mahallar\/goyce\/?$/);
   });

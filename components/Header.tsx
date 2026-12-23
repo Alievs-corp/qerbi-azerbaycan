@@ -27,7 +27,7 @@ export function Logo({ small = false }: { small?: boolean }) {
   );
 }
 
-const link = "nav-link menu-link px-3 py-2 font-bold text-bone/90";
+const link = "nav-link menu-link px-2.5 py-2 font-bold 2xl:px-3 text-bone/90";
 
 export function Header({ contact }: { contact: ContactInfo }) {
   const [solid, setSolid] = useState(false);
@@ -53,7 +53,7 @@ export function Header({ contact }: { contact: ContactInfo }) {
           )}
         </nav>
         <div className="flex items-center gap-2">
-          <Link href={CTA.href} className="nav-link menu-link hidden whitespace-nowrap px-3 py-2 text-[0.9rem] font-bold text-bone/90 xl:inline-block 2xl:text-[1rem]">{CTA.label}</Link>
+          <Link href={CTA.href} className="nav-link menu-link hidden whitespace-nowrap px-2.5 py-2 text-[0.9rem] font-bold text-bone/90 xl:inline-block 2xl:text-[1rem]">{CTA.label}</Link>
           <MobileMenu contact={contact} />
         </div>
       </div>

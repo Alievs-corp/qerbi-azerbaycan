@@ -91,7 +91,8 @@ Bu addım olmadan admin paneldən şəkil yükləmək işləməyəcək, çünki 
 
 1. Vercel-də **Settings → Domains** bölməsinə `qerbiazerbaycan.az` yazın.
 2. Vercel-in göstərdiyi DNS qeydlərini domeni aldığınız yerdə daxil edin.
-3. Köhnə saytın `.php` linklərinin yeni səhifələrə yönləndirilməsini o zaman əlavə edərik.
+3. **Environment Variables** bölməsinə `SITE_URL` = `https://qerbiazerbaycan.az` əlavə edib **Redeploy** edin: paylaşım şəkli və `sitemap.xml` bu ünvanı göstərəcək.
+4. Köhnə saytın `.php` linklərinin yeni səhifələrə yönləndirilməsini o zaman əlavə edərik.
 
 ---
 

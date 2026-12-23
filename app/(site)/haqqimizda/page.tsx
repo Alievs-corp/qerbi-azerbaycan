@@ -15,7 +15,7 @@ export default function Page() {
   const team = teamAt < 0 ? [] : page.blocks.slice(teamAt + 1);
   return (
     <>
-      <PageHero title="Haqqımızda" image="/media/landscapes/hero-2.jpg" />
+      <PageHero title="Haqqımızda" image="/media/landscapes/dilican.jpg" />
       <section className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10 md:py-24">
         <div>
           <h2 data-reveal="letters" aria-label={page.title} className="display-title text-[clamp(1.8rem,3.5vw,3rem)]"><Letters text={page.title} /></h2>

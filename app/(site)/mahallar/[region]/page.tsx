@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { PillButton } from "@/components/PillButton";
 import { getRegion, getRegions } from "@/lib/content";
+import { shareImage } from "@/lib/site";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -15,7 +16,7 @@ type Params = { params: Promise<{ region: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = await getRegion((await params).region);
-  return r ? { title: `${r.name} mahalı`, description: r.summary } : {};
+  return r ? { title: `${r.name} mahalı`, description: r.summary, ...shareImage(r.image) } : {};
 }
 
 export default async function Page({ params }: Params) {

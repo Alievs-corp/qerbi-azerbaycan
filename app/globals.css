@@ -15,9 +15,9 @@
   --color-ink: #141413;
   --color-moss: #6f7d63;
   /* One geometric grotesk for everything; it has every Azerbaijani letter, capital Ə included. */
-  --font-display: var(--font-grotesk), "Albert Sans", system-ui, sans-serif;
+  --font-display: var(--font-grotesk), "Montserrat", system-ui, sans-serif;
   --font-logo: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-grotesk), "Albert Sans", system-ui, sans-serif;
+  --font-sans: var(--font-grotesk), "Montserrat", system-ui, sans-serif;
 }
 
 @layer base {
@@ -213,15 +213,6 @@
   .scramble { position: relative; }
   .scr-fx { position: absolute; inset: 0; pointer-events: none; }
   .js .scramble:not([data-scramble="done"]) .scr-real { opacity: 0; }
-
-  /* Figures on the cover: the line above draws in from the left, and fills with amber on hover. */
-  .figure { position: relative; }
-  .figure::before, .figure::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; transform-origin: left; }
-  .figure::before { background: color-mix(in srgb, var(--color-bone) 45%, transparent); transition: scale 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 120ms); }
-  .js [data-reveal="up"]:not([data-shown]) .figure::before { scale: 0 1; }
-  .figure::after { height: 2px; background: var(--color-amber); scale: 0 1; transition: scale 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .figure:focus-visible::after { scale: 1 1; }
-  @media (hover: hover) { .figure:hover::after { scale: 1 1; } }
 
   /* The cover lifts out of black on first load. */
   .intro-veil { animation: veil 1.6s ease 0.1s forwards; pointer-events: none; }
