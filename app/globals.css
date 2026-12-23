@@ -231,6 +231,11 @@
 .nav-link { transition: color 0.4s ease; }
 .nav-link:focus-visible, .nav-link:active, .group:active > .nav-link, .figure:is(:focus-visible, :active) .nav-link { color: var(--color-amber); }
 @media (hover: hover) { .nav-link:hover, .group:hover > .nav-link, .figure:hover .nav-link { color: var(--color-amber); } }
+/* The drop-down: warm brown, between the black header and the light sections, so it stands out on both. */
+.menu-panel { background: linear-gradient(160deg, #4a3423, #2f2118); border: 1px solid color-mix(in srgb, var(--color-amber) 35%, transparent); }
+.menu-panel .nav-link { transition: color 0.25s ease, background-color 0.25s ease; }
+.menu-panel .nav-link:is(:focus-visible, :active) { background: color-mix(in srgb, var(--color-amber) 16%, transparent); }
+@media (hover: hover) { .menu-panel .nav-link:hover { background: color-mix(in srgb, var(--color-amber) 16%, transparent); } }
 /* The top menu also grows a little. Scale, not font size, so the neighbours stay where they are. */
 .menu-link { transition: color 0.4s ease, scale 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .menu-link:focus-visible, .menu-link:active { scale: 1.1; }

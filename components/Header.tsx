@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { ContactInfo } from "@/lib/contact";
 import { CTA, NAV, isGroup } from "@/lib/nav";
 import { MobileMenu } from "./MobileMenu";
+import { NavGroup } from "./NavGroup";
 
 /** The mark: an eight-pointed star drawn as two squares, one turned 45°. */
 export function Mark({ className = "size-6" }: { className?: string }) {
@@ -45,14 +46,7 @@ export function Header({ contact }: { contact: ContactInfo }) {
           <Link href="/" className={link}>Ana səhifə</Link>
           {NAV.map((item) =>
             isGroup(item) ? (
-              <div key={item.label} className="group relative">
-                <button type="button" className={link} aria-haspopup="true">{item.label}</button>
-                <ul className="invisible absolute left-1/2 top-full w-60 -translate-x-1/2 rounded-xl border border-bone/10 bg-coal/95 p-2 opacity-0 shadow-2xl backdrop-blur transition duration-200 ease-out group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  {item.children.map((c) => (
-                    <li key={c.href}><Link href={c.href} className="nav-link block rounded-lg px-3 py-2 text-[0.88rem] text-bone/80">{c.label}</Link></li>
-                  ))}
-                </ul>
-              </div>
+              <NavGroup key={item.label} label={item.label} links={item.children} className={link} />
             ) : (
               <Link key={item.href} href={item.href} className={link}>{item.label}</Link>
             ),
