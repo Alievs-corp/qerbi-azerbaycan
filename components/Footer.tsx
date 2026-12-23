@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getContact } from "@/lib/content";
 import { CTA, NAV, isGroup } from "@/lib/nav";
+import { CurrentYear } from "./CurrentYear";
 import { Logo } from "./Header";
 import { PhotoBackdrop } from "./PhotoBackdrop";
 
@@ -11,7 +12,7 @@ export async function Footer() {
   const groups = NAV.filter(isGroup);
   return (
     <footer className="relative isolate flow-root overflow-clip bg-coal text-bone">
-      <PhotoBackdrop name="goyce" />
+      <PhotoBackdrop name="goyce" topOnPhone />
       <div className="mx-auto grid max-w-[95rem] gap-12 px-5 pb-16 pt-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div data-reveal="up">
           <Logo />
@@ -30,16 +31,11 @@ export async function Footer() {
         <FooterList title="Portal" links={top.map((i) => i as { label: string; href: string })} delay={120} />
         {groups.map((g, i) => <FooterList key={g.label} title={g.label} links={g.children} delay={240 + i * 120} />)}
       </div>
-      {/* One block for both: on a phone the name alone sits too low on the page to count as scrolled into view. */}
       <div data-reveal="up">
         <div className="mx-auto flex max-w-[95rem] flex-wrap justify-between gap-4 border-t border-bone/25 px-5 py-5 text-[0.8rem] text-bone/80 md:px-10">
-          <p>© 2026 Qərbi Azərbaycan</p>
+          <a href="https://alievsspace.com/" target="_blank" rel="noopener noreferrer" className="group"><span className="nav-link draw-underline">© <CurrentYear built={new Date().getFullYear()} /> Alievs Space MMC. Bütün hüquqlar qorunur.</span></a>
           <Link href="/foto-menbeleri/" className="group"><span className="nav-link draw-underline">Foto mənbələri</span></Link>
         </div>
-        {/* The name set across the full width, its foot cut by the page bottom. */}
-        <p aria-hidden="true" className="-mb-[0.18em] select-none whitespace-nowrap px-3 text-center text-[9.4vw] font-medium uppercase leading-none tracking-[-0.03em] text-bone/[0.14]">
-          Qərbi Azərbaycan
-        </p>
       </div>
     </footer>
   );

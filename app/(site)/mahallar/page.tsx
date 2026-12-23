@@ -4,8 +4,9 @@ import { PageHero } from "@/components/PageHero";
 import { RegionSearch, type SearchItem } from "@/components/RegionSearch";
 import { getRegions } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { staticMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Mahallar və kəndlər" };
+export const metadata: Metadata = staticMeta("/mahallar/", "Mahallar və kəndlər");
 
 export default async function Page() {
   const regions = await getRegions();
@@ -22,10 +23,10 @@ export default async function Page() {
       </section>
       <section className="mx-auto max-w-[95rem] px-5 pb-24 md:px-10">
         <h2 data-reveal="letters" aria-label="İrəvan xanlığının mahalları" className="display-title text-[clamp(1.8rem,3.5vw,3rem)]"><Letters text="İrəvan xanlığının mahalları" /></h2>
-        <ul className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
           {regions.map((r) => (
             <li key={r.slug} data-reveal="rise" className="border-t border-bone/25">
-              <Link href={`/mahallar/${r.slug}/`} className="group flex items-baseline justify-between gap-4 py-5">
+              <Link href={`/mahallar/${r.slug}/`} className="group flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-5">
                 <span className="card-title font-display text-2xl">{r.name}</span>
                 <span className="shrink-0 text-sm text-bone/60">{r.settlements.length ? `${r.settlements.length} kənd` : "kəndlər əlavə edilməyib"}</span>
               </Link>

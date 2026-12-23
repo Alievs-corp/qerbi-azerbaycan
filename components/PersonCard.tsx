@@ -20,7 +20,7 @@ export function PersonCard({ person }: { person: Person }) {
         )}
       </div>
       <div className="mt-3 border-t border-bone/20 pt-3">
-        <h3 className="card-title text-lg font-medium leading-tight">{person.name}</h3>
+        <h3 className="card-title break-words text-base font-medium leading-tight sm:text-lg">{person.name}</h3>
         {person.years && <p className="caps mt-1.5 text-bone/55">{person.years}</p>}
         {person.excerpt && <p className="mt-2 line-clamp-3 text-[0.9rem] text-bone/65">{person.excerpt}</p>}
       </div>

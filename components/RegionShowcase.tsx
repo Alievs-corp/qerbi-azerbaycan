@@ -15,7 +15,7 @@ export function RegionShowcase({ regions }: { regions: ShowcaseRegion[] }) {
   const [active, setActive] = useState(0);
   const [warm, setWarm] = useState(false);
   return (
-    <section onMouseEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip bg-coal py-24 text-bone md:py-32">
+    <section onMouseEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className="grid content-center md:min-h-[95svh] relative isolate overflow-clip bg-coal py-14 text-bone md:py-32">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="parallax absolute inset-0 h-full w-full">
         {regions.map((r, i) => (warm || i === active) && (
@@ -33,7 +33,7 @@ export function RegionShowcase({ regions }: { regions: ShowcaseRegion[] }) {
           </div>
           <Link data-reveal="rise" href="/mahallar/" className="btn-line">Mahallar və kəndlər →</Link>
         </div>
-        <ul data-reveal="up" className="mt-14 flex max-w-6xl flex-wrap gap-x-6 gap-y-1 md:gap-x-9">
+        <ul data-reveal="up" className="mt-8 flex max-w-6xl md:mt-14 flex-wrap gap-x-6 gap-y-1 md:gap-x-9">
           {regions.map((r, i) => (
             <li key={r.slug}>
               <Link href={`/mahallar/${r.slug}/`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
@@ -43,7 +43,7 @@ export function RegionShowcase({ regions }: { regions: ShowcaseRegion[] }) {
             </li>
           ))}
         </ul>
-        <p data-reveal="rise" aria-live="polite" className="lead-caps mt-12 max-w-md border-l border-amber pl-4 text-bone/85">
+        <p data-reveal="rise" aria-live="polite" className="lead-caps mt-8 max-w-md md:mt-12 border-l border-amber pl-4 text-bone/85">
           {regions[active]?.note}
         </p>
       </div>

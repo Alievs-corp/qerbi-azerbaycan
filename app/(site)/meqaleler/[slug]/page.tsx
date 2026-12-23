@@ -8,6 +8,8 @@ import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
 import { getArticle, getArticles } from "@/lib/content";
 import { shareImage } from "@/lib/site";
+import { bodyDescription, pageMeta } from "@/lib/seo";
+import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -19,7 +21,7 @@ const CATEGORY = { tarix: { label: "Tariximiz", href: "/tariximiz/" }, "medeni-i
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const a = await getArticle((await params).slug);
-  return a ? { title: a.title, description: a.body[0]?.text.slice(0, 160), ...shareImage(a.image) } : {};
+  return a ? pageMeta(`/meqaleler/${a.slug}/`, { title: a.title, description: bodyDescription(a.body), ...shareImage(a.image) }) : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,6 +31,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const more = (await getArticles(cat)).filter((a) => a.slug !== article.slug).slice(0, 3);
   return (
     <article>
+      <JsonLd data={articleJsonLd(article)} />
+      <JsonLd data={breadcrumbJsonLd([[CATEGORY[cat].label, CATEGORY[cat].href], [article.title, `/meqaleler/${article.slug}/`]])} />
       <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
         <PhotoBackdrop name="dilican-mese" hero />
         <div className="mx-auto max-w-[90rem]">

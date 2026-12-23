@@ -22,7 +22,7 @@ export function Logo({ small = false }: { small?: boolean }) {
   return (
     <span className="block font-logo font-[700] uppercase leading-[0.95] tracking-[0.02em]">
       <span className={small ? "text-2xl" : "text-[1.6rem] md:text-[1.9rem]"}>Qərbi<br />Azərbaycan</span>
-      {!small && <span className="caps mt-1.5 block text-[0.7rem] font-[700] tracking-[0.3em] opacity-85">Tarixi yaddaş</span>}
+      {!small && <span className="caps mt-1.5 block text-[0.75rem] font-[700] tracking-[0.24em] md:text-[0.7rem] md:tracking-[0.3em] opacity-85">Tarixi yaddaş</span>}
     </span>
   );
 }

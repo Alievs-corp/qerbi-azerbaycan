@@ -109,6 +109,8 @@
     border: 1px solid color-mix(in srgb, currentColor 75%, transparent); border-radius: 999px; padding: 0.3rem 0.8rem;
     font-size: 0.72rem; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
   }
+  /* The smallest capitals are a size up on phones, to stay readable. */
+  @media (max-width: 767px) { .caps, .eyebrow, .btn-line, .chip { font-size: 0.8125rem; } }
   .chip-round { width: 1.9rem; padding: 0; justify-content: center; }
 
   .prose-az { max-width: 68ch; }
@@ -270,11 +272,14 @@
 /* Phones: tighter, so each text fits one screen. */
 @media (max-width: 47.99rem) {
   .scenes .timeline { row-gap: 1.25rem; }
-  .scenes .timeline > li > span { font-size: 1.8rem; }
+  .scenes .timeline > li > span { font-size: 1.5rem; }
   .scenes .timeline > li > :last-child { margin-top: 0.4rem; }
   .scenes .scene-text > :first-child { margin-bottom: 1.25rem; }
   .scenes .scene-text > :not(:first-child) { margin-top: 1.25rem; }
-  .scenes .scene-text li > .nav-link.text-2xl { font-size: 1.25rem; }
+  .scenes .scene-text li > .nav-link.text-2xl { font-size: 1.05rem; }
+  .scenes .display-title { font-size: 1.3rem; }
+  .scenes .lead-caps, .scenes .caps, .scenes .eyebrow, .scenes .btn-line, .scenes .chip { font-size: 0.75rem; }
+  .scenes .btn-line { padding: 0.55rem 1rem; }
 }
 
 @keyframes climb { from { translate: 0 150%; rotate: 8deg; } }

@@ -5,6 +5,8 @@ import { PageHero } from "@/components/PageHero";
 import { PillButton } from "@/components/PillButton";
 import { getRegion, getRegions } from "@/lib/content";
 import { shareImage } from "@/lib/site";
+import { indexing, pageMeta, regionDescription } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -16,7 +18,7 @@ type Params = { params: Promise<{ region: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const r = await getRegion((await params).region);
-  return r ? { title: `${r.name} mahalı`, description: r.summary, ...shareImage(r.image) } : {};
+  return r ? pageMeta(`/mahallar/${r.slug}/`, { title: `${r.name} mahalı`, description: regionDescription(r), ...indexing(r), ...shareImage(r.image) }) : {};
 }
 
 export default async function Page({ params }: Params) {
@@ -24,6 +26,7 @@ export default async function Page({ params }: Params) {
   if (!region) notFound();
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd([["Mahallar və kəndlər", "/mahallar/"], [region.name, `/mahallar/${region.slug}/`]])} />
       <PageHero title={region.name} image={region.image ?? "/media/landscapes/hero-1.jpg"} lead={region.summary}>
         <p className="caps mt-6 text-bone/60"><Link href="/mahallar/" className="transition-colors duration-300 hover:text-amber">Mahallar</Link> / {region.name}</p>
       </PageHero>

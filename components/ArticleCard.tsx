@@ -10,7 +10,7 @@ export function formatDate(iso: string): string {
 
 type Props = { article: Article; onLight?: boolean };
 
-/** The whole photo, uncropped, then a caption row (date left, "Oxu" right), then the title in capitals. */
+/** The whole photo, uncropped, then a caption row (date left, arrow right), then the title in capitals. */
 export function ArticleCard({ article, onLight = false }: Props) {
   return (
     <Link href={`/meqaleler/${article.slug}/`} className={`group block ${onLight ? "text-ink" : "text-bone"}`}>
@@ -25,7 +25,7 @@ export function ArticleCard({ article, onLight = false }: Props) {
       </div>
       <p className="caps mt-3 flex justify-between gap-4 border-t border-current/20 pt-3 opacity-70">
         <time dateTime={article.date}>{formatDate(article.date)}</time>
-        <span aria-hidden="true">Oxu →</span>
+        <span aria-hidden="true">→</span>
       </p>
       <h3 className="card-title mt-2 font-display text-xl leading-[1.18] md:text-[1.4rem]">
         <span className="draw-underline">{article.title}</span>

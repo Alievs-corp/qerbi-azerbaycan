@@ -3,8 +3,9 @@ import { submitMaterial } from "@/app/actions/submissions";
 import { PageHero } from "@/components/PageHero";
 import { SubmitForm } from "@/components/SubmitForm";
 import { getContact, getPage } from "@/lib/content";
+import { staticMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Material göndər" };
+export const metadata: Metadata = staticMeta("/material-gonder/", "Material göndər");
 
 const WHAT = [
   ["Foto", "Kəndin, evlərin, insanların köhnə fotoşəkilləri"],

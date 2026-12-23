@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { ArticleGrid } from "@/components/ArticleGrid";
 import { PageHero } from "@/components/PageHero";
 import { getArticles } from "@/lib/content";
+import { staticMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Mədəni irsimiz" };
+export const metadata: Metadata = staticMeta("/medeni-irs/", "Mədəni irsimiz");
 
 export default async function Page() {
   return (

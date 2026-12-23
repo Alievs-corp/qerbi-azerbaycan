@@ -8,6 +8,8 @@ import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
 import { getPeople, getPerson } from "@/lib/content";
 import { shareImage } from "@/lib/site";
+import { bodyDescription, pageMeta } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, personJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -17,7 +19,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getPerson((await params).slug);
-  return p ? { title: p.name, description: p.body[0]?.text.slice(0, 160), ...shareImage(p.image) } : {};
+  return p ? pageMeta(`/sexsiyyetler/${p.slug}/`, { title: p.name, description: bodyDescription(p.body), ...shareImage(p.image) }) : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,6 +27,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!person) notFound();
   return (
     <article>
+      <JsonLd data={personJsonLd(person)} />
+      <JsonLd data={breadcrumbJsonLd([["Şəxsiyyətlər", "/sexsiyyetler/"], [person.name, `/sexsiyyetler/${person.slug}/`]])} />
       <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
         <PhotoBackdrop name="zengezur" hero />
         <div className="mx-auto max-w-[90rem]">
