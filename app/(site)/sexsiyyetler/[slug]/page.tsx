@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <article>
       <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
-        <PhotoBackdrop name="zengezur" />
+        <PhotoBackdrop name="zengezur" hero />
         <div className="mx-auto max-w-[90rem]">
           <Link data-reveal="rise" data-shown="" href="/sexsiyyetler/" className="btn-line">← Bütün şəxsiyyətlər</Link>
           <h1 data-reveal="letters" aria-label={person.name} data-shown="" className="hero-title mt-8 max-w-6xl"><Letters text={person.name} /></h1>

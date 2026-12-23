@@ -66,9 +66,9 @@ export default async function Home() {
       </section>
 
       {/* Mission, over the Zangezur mountains: big capitals left */}
-      <section className="relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
+      <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
         <PhotoBackdrop name="zengezur" />
-        <div className="mx-auto max-w-[90rem]">
+        <div className="mx-auto w-full max-w-[90rem]">
           <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
           <p data-reveal="rise" className="lead-caps mt-8 max-w-xl text-bone/90">
             Qərbi Azərbaycanın tarixini, mahallarını, kəndlərini və insanlarını sənədlər və xatirələr əsasında rəqəmsal arxivdə qoruyuruq ki, gələcək nəsillər öz köklərini tanısın.
@@ -78,9 +78,9 @@ export default async function Home() {
       </section>
 
       {/* Timeline */}
-      <section id="tarixin-yolu" tabIndex={-1} className="outline-none relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
+      <section id="tarixin-yolu" tabIndex={-1} className="outline-none grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
         <PhotoBackdrop name="dereleyez" />
-        <div className="mx-auto max-w-[90rem]">
+        <div className="mx-auto w-full min-w-0 max-w-[90rem]">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
             <DisplayTitle text="Tarixin yolu" />
             <p data-reveal="rise" className="chip">{years.from} — {years.to}</p>
@@ -104,10 +104,10 @@ export default async function Home() {
       </section>
 
       {/* Share your village */}
-      <section className="relative isolate overflow-clip px-5 py-28 md:px-10 md:py-40">
-        <img src={withBase("/media/landscapes/dilican.jpg")} alt="" loading="lazy" className="graded drift absolute inset-0 -z-20 h-full w-full object-cover" />
+      <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-28 md:px-10 md:py-40">
+        <img src={withBase("/media/landscapes/dilican.jpg")} alt="" loading="lazy" className="graded parallax absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="photo-shade absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-[90rem]">
+        <div className="mx-auto w-full max-w-[90rem]">
           <p data-reveal="rise" className="eyebrow">Ortaq tariximizi qoruyaq</p>
           <DisplayTitle text="Öz kəndinin tarixini yaşat" className="mt-5 max-w-[14ch]" />
           <p data-reveal="rise" className="lead-caps mt-8 max-w-lg text-bone/90">

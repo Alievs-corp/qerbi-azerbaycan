@@ -31,7 +31,7 @@ export default async function Page({ params }: Params) {
   return (
     <article>
       <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
-        <PhotoBackdrop name="dereleyez" />
+        <PhotoBackdrop name="dereleyez" hero />
         <div className="mx-auto max-w-[90rem]">
           <p data-reveal="rise" data-shown="" className="caps text-bone/90">
             <Link href="/mahallar/" className="transition-colors duration-300 hover:text-amber">Mahallar</Link> /{" "}

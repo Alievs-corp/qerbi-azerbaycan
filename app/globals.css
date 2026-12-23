@@ -242,6 +242,9 @@
   .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); }
   /* Landscapes move slower than the page. Their section must use overflow-clip: overflow-hidden would capture the timeline. */
   .drift { scale: 1.06; animation: drift linear both; animation-timeline: view(); }
+  /* Sections below the cover: the photo is taller than its section by --travel above and below, and crosses that distance on the way. */
+  .parallax { --travel: 0.12; top: calc(var(--travel) * -100%); height: calc((1 + 2 * var(--travel)) * 100%); animation: parallax linear both; animation-timeline: view(); }
+  @media (min-width: 48rem) { .parallax { --travel: 0.22; } }
 }
 
 @keyframes climb { from { translate: 0 150%; rotate: 8deg; } }
@@ -254,6 +257,11 @@
 @keyframes photo-open { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes photo-settle { from { transform: scale(1.1); } }
 @keyframes drift { from { translate: 0 -2.5%; } to { translate: 0 2.5%; } }
+/* translate counts in the photo's own height, hence the division. */
+@keyframes parallax {
+  from { translate: 0 calc(var(--travel) / (1 + 2 * var(--travel)) * -100%); }
+  to { translate: 0 calc(var(--travel) / (1 + 2 * var(--travel)) * 100%); }
+}
 @keyframes loading { from { scale: 0.04 1; } to { scale: 0.92 1; } }
 @keyframes progress { from { scale: 0 1; } to { scale: 1 1; } }
 @keyframes veil { to { opacity: 0; visibility: hidden; } }
@@ -278,8 +286,9 @@
   .marquee { overflow-x: auto; }
   .marquee-track { animation: none !important; }
   .marquee [data-copy] { display: none; }
-  .curtain-fx, .intro-veil, .scroll-progress, .drift { animation: none !important; }
+  .curtain-fx, .intro-veil, .scroll-progress, .drift, .parallax { animation: none !important; }
   .drift { scale: none; }
+  .parallax { top: 0; height: 100%; }
   .intro-veil { display: none; }
   .js [data-reveal], .js [data-reveal] > *, .js .scramble .scr-real, .js .ltr { opacity: 1 !important; translate: none !important; }
 }

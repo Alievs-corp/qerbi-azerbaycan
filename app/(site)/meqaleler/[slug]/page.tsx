@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <article>
       <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
-        <PhotoBackdrop name="dilican-mese" />
+        <PhotoBackdrop name="dilican-mese" hero />
         <div className="mx-auto max-w-[90rem]">
           <p data-reveal="rise" data-shown="" className="caps flex flex-wrap items-center gap-x-2 gap-y-2 gap-y-2 text-bone/70">
             {article.categories.map((c) => (
