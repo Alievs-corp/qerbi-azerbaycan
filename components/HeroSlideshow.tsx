@@ -23,7 +23,8 @@ export function HeroSlideshow({ images, interval = 7000, className = "", numbere
 
   return (
     <>
-      <div aria-hidden="true" className={`absolute inset-0 overflow-hidden ${className || "-z-10"}`}>
+      {/* content-visibility stops the zoom while the cover is off screen. */}
+      <div aria-hidden="true" className={`absolute inset-0 overflow-hidden [content-visibility:auto] ${className || "-z-10"}`}>
         {images.map((src, i) => (
           <img key={src} src={withBase(src)} alt="" data-active={i === active}
             loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"}

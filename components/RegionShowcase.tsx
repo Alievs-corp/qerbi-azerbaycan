@@ -15,7 +15,7 @@ export function RegionShowcase({ regions }: { regions: ShowcaseRegion[] }) {
   const [active, setActive] = useState(0);
   const [warm, setWarm] = useState(false);
   return (
-    <section onMouseEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip bg-coal text-bone">
+    <section onMouseEnter={() => setWarm(true)} onFocus={() => setWarm(true)} className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip bg-coal py-24 text-bone md:py-32">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="parallax absolute inset-0 h-full w-full">
         {regions.map((r, i) => (warm || i === active) && (
@@ -25,7 +25,7 @@ export function RegionShowcase({ regions }: { regions: ShowcaseRegion[] }) {
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgb(10_10_9/0.8)_15%,rgb(10_10_9/0.45)_60%,rgb(10_10_9/0.1))]" />
       </div>
-      <div className="mx-auto w-full max-w-[95rem] px-5 py-24 md:px-10 md:py-32">
+      <div className="scene-text mx-auto w-full max-w-[95rem] px-5 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p data-reveal="rise" className="eyebrow">İrəvan xanlığı və ətrafı</p>

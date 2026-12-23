@@ -39,7 +39,7 @@ export function Header({ contact }: { contact: ContactInfo }) {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 text-bone transition-colors duration-500 ${solid ? "bg-coal/95 backdrop-blur-md" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 text-bone transition-colors duration-500 ${solid ? "bg-coal/95" : "bg-transparent"}`}>
       <div className={`mx-auto flex max-w-[95rem] items-center justify-between gap-6 px-5 transition-[padding] duration-500 md:px-10 ${solid ? "py-3" : "py-5 md:py-6"}`}>
         <Link href="/" aria-label="Qərbi Azərbaycan, ana səhifə" className="nav-link"><Logo /></Link>
         <nav aria-label="Əsas menyu" className="hidden items-center gap-1 whitespace-nowrap text-[0.9rem] xl:flex 2xl:text-[1rem]">

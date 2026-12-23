@@ -8,6 +8,7 @@ import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { PillButton } from "@/components/PillButton";
 import { RegionShowcase } from "@/components/RegionShowcase";
 import { Scramble } from "@/components/Scramble";
+import { ScrollScenes } from "@/components/ScrollScenes";
 import { SectionCard } from "@/components/SectionCard";
 import { Timeline } from "@/components/Timeline";
 import { withBase } from "@/lib/base";
@@ -65,32 +66,40 @@ export default async function Home() {
         </CardSlider>
       </section>
 
-      {/* Mission, over the Zangezur mountains: big capitals left */}
-      <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
-        <PhotoBackdrop name="zengezur" />
-        <div className="mx-auto w-full max-w-[90rem]">
-          <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
-          <p data-reveal="rise" className="lead-caps mt-8 max-w-xl text-bone/90">
-            Qərbi Azərbaycanın tarixini, mahallarını, kəndlərini və insanlarını sənədlər və xatirələr əsasında rəqəmsal arxivdə qoruyuruq ki, gələcək nəsillər öz köklərini tanısın.
-          </p>
-          <PillButton href="/layihe-haqqinda/" className="mt-8">Layihə haqqında →</PillButton>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section id="tarixin-yolu" tabIndex={-1} className="outline-none grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
-        <PhotoBackdrop name="dereleyez" />
-        <div className="mx-auto w-full min-w-0 max-w-[90rem]">
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
-            <DisplayTitle text="Tarixin yolu" />
-            <p data-reveal="rise" className="chip">{years.from} — {years.to}</p>
-          </div>
-          <Timeline points={timeline} />
-        </div>
-      </section>
-
-      {/* Regions */}
-      <RegionShowcase regions={mahals} />
+      {/* Mission, timeline and regions: one screen whose photo and text change as the page scrolls */}
+      <ScrollScenes scenes={[
+        {
+          key: "mission",
+          content: (
+            <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
+              <PhotoBackdrop name="zengezur" />
+              <div className="scene-text mx-auto w-full max-w-[90rem]">
+                <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
+                <p data-reveal="rise" className="lead-caps mt-8 max-w-xl text-bone/90">
+                  Qərbi Azərbaycanın tarixini, mahallarını, kəndlərini və insanlarını sənədlər və xatirələr əsasında rəqəmsal arxivdə qoruyuruq ki, gələcək nəsillər öz köklərini tanısın.
+                </p>
+                <PillButton href="/layihe-haqqinda/" className="mt-8">Layihə haqqında →</PillButton>
+              </div>
+            </section>
+          ),
+        },
+        {
+          key: "timeline", anchor: "tarixin-yolu",
+          content: (
+            <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
+              <PhotoBackdrop name="dereleyez" />
+              <div className="scene-text mx-auto w-full min-w-0 max-w-[90rem]">
+                <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+                  <DisplayTitle text="Tarixin yolu" />
+                  <p data-reveal="rise" className="chip">{years.from} — {years.to}</p>
+                </div>
+                <Timeline points={timeline} />
+              </div>
+            </section>
+          ),
+        },
+        { key: "regions", content: <RegionShowcase regions={mahals} /> },
+      ]} />
 
       {/* People: a centred caps statement on white, the portraits below */}
       <section>
