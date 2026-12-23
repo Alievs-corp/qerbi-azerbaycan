@@ -6,16 +6,12 @@ import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
-import { getPeople, getPerson } from "@/lib/content";
+import { getPerson } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { bodyDescription, pageMeta } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd, personJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
 
-export const dynamicParams = true;
-export async function generateStaticParams() {
-  return (await getPeople()).map((p) => ({ slug: p.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getPerson((await params).slug);

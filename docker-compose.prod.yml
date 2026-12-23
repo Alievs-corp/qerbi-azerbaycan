@@ -1,0 +1,68 @@
+# Production (Coolify, Docker Compose build pack). Coolify generates the SERVICE_PASSWORD_* values itself.
+# Set in Coolify: S3_ACCESS_KEY, S3_SECRET_KEY (Hetzner Object Storage credentials).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://qerbi:${SERVICE_PASSWORD_DB}@db:5432/qerbi
+      SESSION_SECRET: ${SERVICE_PASSWORD_64_SESSION}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${SERVICE_PASSWORD_ADMIN}
+      SITE_URL: ${SITE_URL:-https://qerbiazerbaycan.az}
+      S3_ENDPOINT: ${S3_ENDPOINT:-https://fsn1.your-objectstorage.com}
+      S3_REGION: ${S3_REGION:-fsn1}
+      S3_BUCKET: ${S3_BUCKET:-qerbi-azerbaycan}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+    expose:
+      - "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: qerbi
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_DB}
+      POSTGRES_DB: qerbi
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qerbi -d qerbi"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Daily dump into its own volume, 14 days kept.
+  db-backup:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      PGPASSWORD: ${SERVICE_PASSWORD_DB}
+    volumes:
+      - backups:/backups
+    # After the app is healthy, so the first dump already holds the migrated and seeded database.
+    depends_on:
+      app:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          pg_dump -h db -U qerbi -Fc qerbi -f "/backups/qerbi-$$(date +%F).dump" || echo "backup failed"
+          find /backups -name '*.dump' -mtime +14 -delete
+          sleep 86400
+        done
+
+volumes:
+  pgdata:
+  backups:

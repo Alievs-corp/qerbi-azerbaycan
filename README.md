@@ -31,7 +31,7 @@ Bu yoxlamaların hamısı (lint və tiplərlə birlikdə) hər PR-da və `main`-
 
 ## İnternetə çıxarmaq
 
-Vercel + Neon üçün addım-addım təlimat: [docs/deploy.md](docs/deploy.md).
+Hetzner + Coolify: [docs/deploy-hetzner.md](docs/deploy-hetzner.md). Vercel + Neon variantı: [docs/deploy.md](docs/deploy.md).
 
 ## Köhnə saytdan məzmun
 

@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { putUpload, s3Bucket } from "./s3";
 import { MAX_IMAGE_BYTES, UPLOAD_MESSAGES } from "./upload-rules";
 
 export type ImageType = "jpg" | "png" | "webp";
@@ -10,7 +11,7 @@ export class UploadError extends Error {}
 
 const CONTENT_TYPE: Record<ImageType, string> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 
-/** Where uploads live without Vercel Blob (local development). Served by app/uploads/[name]/route.ts. */
+/** Where uploads live without a bucket or Vercel Blob (local development). Served by app/uploads/[name]/route.ts. */
 export const UPLOAD_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "storage", "uploads");
 
 const starts = (b: Uint8Array, sig: number[], at = 0) => sig.every((v, i) => b[at + i] === v);
@@ -35,7 +36,7 @@ export function contentTypeOf(name: string): string {
   return CONTENT_TYPE[name.split(".").pop() as ImageType];
 }
 
-/** Validates and stores an image; returns its public URL (Vercel Blob when configured, else /uploads/…). */
+/** Validates and stores an image; returns its public URL (/uploads/… for the S3 bucket or local disk, else the Vercel Blob URL). */
 export async function saveImage(file: File, opts: { dir?: string } = {}): Promise<string> {
   if (!file || file.size === 0) throw new UploadError(UPLOAD_MESSAGES.empty);
   if (file.size > MAX_IMAGE_BYTES) throw new UploadError(UPLOAD_MESSAGES.tooBig);
@@ -44,6 +45,10 @@ export async function saveImage(file: File, opts: { dir?: string } = {}): Promis
   if (!type) throw new UploadError(UPLOAD_MESSAGES.badType);
 
   const name = `${randomUUID()}.${type}`;
+  if (s3Bucket()) {
+    await putUpload(name, bytes, CONTENT_TYPE[type]);
+    return `/uploads/${name}`;
+  }
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     const { put } = await import("@vercel/blob");
     const blob = await put(`uploads/${name}`, Buffer.from(bytes), { access: "public", contentType: CONTENT_TYPE[type] });

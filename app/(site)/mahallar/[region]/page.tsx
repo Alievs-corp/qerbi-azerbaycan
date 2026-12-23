@@ -3,16 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { PillButton } from "@/components/PillButton";
-import { getRegion, getRegions } from "@/lib/content";
+import { getRegion } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { indexing, pageMeta, regionDescription } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
 
-export const dynamicParams = true;
-export async function generateStaticParams() {
-  return (await getRegions()).map((r) => ({ region: r.slug }));
-}
 
 type Params = { params: Promise<{ region: string }> };
 
