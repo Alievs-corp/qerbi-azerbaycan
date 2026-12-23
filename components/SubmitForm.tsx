@@ -10,7 +10,7 @@ type Props = { action: (prev: State, fd: FormData) => Promise<State>; kind?: Kin
 
 const EMPTY = { name: "", phone: "", email: "", kind: "Foto" as Kind, place: "", description: "", link: "" };
 const input =
-  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-wine focus:ring-4 focus:ring-wine/15 aria-[invalid=true]:border-red-700";
+  "w-full rounded-md border border-ink/15 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-night focus:ring-4 focus:ring-night/15 aria-[invalid=true]:border-red-700";
 
 /**
  * Public "send us material" form. Text and a link only: files go through Google Drive or Dropbox.
@@ -25,8 +25,8 @@ export function SubmitForm({ action, kind }: Props) {
 
   if (state.ok) {
     return (
-      <div role="status" className="rounded-3xl bg-cream p-8 text-ink">
-        <p className="font-display text-3xl leading-tight text-wine">Materialınız göndərildi. Redaksiya yoxladıqdan sonra sizinlə əlaqə saxlayacaq.</p>
+      <div role="status" className="rounded-xl bg-bone p-8 text-ink">
+        <p className="font-display text-3xl leading-tight text-ink">Materialınız göndərildi. Redaksiya yoxladıqdan sonra sizinlə əlaqə saxlayacaq.</p>
       </div>
     );
   }
@@ -48,7 +48,7 @@ export function SubmitForm({ action, kind }: Props) {
   };
 
   return (
-    <form action={formAction} noValidate className="relative grid gap-5 rounded-3xl bg-cream p-6 text-ink md:p-8">
+    <form action={formAction} noValidate className="relative grid gap-5 rounded-xl bg-bone p-6 text-ink md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "Adınız", (a) => <input {...a} value={v.name} onChange={set("name")} autoComplete="name" required className={input} />)}
         {field("phone", "Telefon", (a) => <input {...a} value={v.phone} onChange={set("phone")} type="tel" autoComplete="tel" required className={input} />)}
@@ -76,7 +76,7 @@ export function SubmitForm({ action, kind }: Props) {
 
       {err.form && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 font-medium text-red-800">{err.form}</p>}
       <div className="flex flex-wrap items-center gap-4">
-        <button disabled={pending} className="caps rounded-full bg-wine px-8 py-4 text-cream transition-colors hover:bg-wine-deep disabled:opacity-60">
+        <button disabled={pending} className="caps rounded-full bg-ink px-8 py-4 text-bone transition-colors hover:bg-coal disabled:opacity-60">
           {pending ? "Göndərilir…" : "Materialı göndər"}
         </button>
         <a href={buildWhatsAppUrl(v)} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink/80 underline-offset-4 hover:underline">

@@ -8,7 +8,7 @@ export function TextPage({ page, image, aside }: { page: StaticPage; image?: str
   return (
     <>
       <PageHero title={page.title} image={image} eyebrow="Layihə" />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-[1fr_20rem] md:px-10 md:py-24">
+      <section className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10 md:py-24">
         <Prose blocks={page.blocks} className="text-[1.1rem] leading-[1.8]" />
         {aside}
       </section>

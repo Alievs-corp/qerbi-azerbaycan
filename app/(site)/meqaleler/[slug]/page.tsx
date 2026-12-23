@@ -25,30 +25,30 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const more = (await getArticles(cat)).filter((a) => a.slug !== article.slug).slice(0, 3);
   return (
     <article>
-      <header className="bg-gradient-to-b from-wine-deep to-wine px-5 pb-16 pt-44 text-center md:px-10 md:pt-52">
-        <div className="mx-auto max-w-4xl">
-          <p className="caps flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-cream/70">
+      <header className="border-b border-bone/10 bg-coal px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
+        <div className="mx-auto max-w-[90rem]">
+          <p className="caps flex flex-wrap items-center gap-x-2 gap-y-2 gap-y-2 text-bone/70">
             {article.categories.map((c) => (
-              <Link key={c} href={CATEGORY[c].href} className="text-gold hover:text-cream">{CATEGORY[c].label}</Link>
+              <Link key={c} href={CATEGORY[c].href} className="chip hover:bg-bone hover:text-coal">{CATEGORY[c].label}</Link>
             ))}
-            <time dateTime={article.date}>{formatDate(article.date)}</time>
+            <time dateTime={article.date} className="chip">{formatDate(article.date)}</time>
           </p>
-          <span className="rule" /><h1 className="font-display text-[clamp(2.4rem,5.5vw,4.6rem)] leading-[1.02]" style={{ textWrap: "balance" }}>{article.title}</h1>
+          <h1 className="hero-title mt-8 max-w-6xl text-[clamp(2.2rem,5.2vw,4.8rem)]">{article.title}</h1>
         </div>
         {article.image && (
-          <figure className="mt-12">
-            <img src={withBase(article.image)} alt="" className="mx-auto max-h-[70vh] w-auto max-w-full rounded-2xl object-contain" />
+          <figure className="mx-auto mt-12 max-w-[90rem]">
+            <img src={withBase(article.image)} alt="" className="max-h-[75vh] w-auto max-w-full rounded-md object-contain" />
           </figure>
         )}
       </header>
-      <div className="mx-auto max-w-4xl px-5 py-16 md:px-10 md:py-20">
+      <div className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20">
         <Prose blocks={article.body} className="text-[1.1rem] leading-[1.8]" />
-        {article.author && <p className="mt-10 border-t border-cream/20 pt-6 font-display text-xl">{article.author}</p>}
+        {article.author && <p className="caps mt-10 border-t border-bone/20 pt-6 text-bone/70">{article.author}</p>}
       </div>
       {more.length > 0 && (
-        <section className="border-t border-cream/15">
-          <div className="mx-auto max-w-7xl px-5 py-16 md:px-10">
-            <h2 className="font-display text-3xl md:text-4xl">Digər məqalələr</h2>
+        <section className="border-t border-bone/15">
+          <div className="mx-auto max-w-[95rem] px-5 py-16 md:px-10">
+            <h2 data-reveal="wipe" className="display-title text-[clamp(1.8rem,3.5vw,3rem)]">Digər məqalələr</h2>
             <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-3">
               {more.map((a) => <ArticleCard key={a.slug} article={a} />)}
             </div>

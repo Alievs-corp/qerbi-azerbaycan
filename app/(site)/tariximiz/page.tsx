@@ -10,7 +10,7 @@ export default async function Page() {
     <>
       <PageHero title="Tariximiz" image="/media/landscapes/hero-2.jpg"
         lead="İrəvan xanlığından XX əsrə qədər: tarixi dövrlər, hadisələr, şəhərlər və maarif ocaqları haqqında məqalələr." />
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-24">
         <ArticleGrid articles={await getArticles("tarix")} />
       </section>
     </>

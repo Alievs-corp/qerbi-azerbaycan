@@ -8,14 +8,14 @@ export function LoginForm() {
   return (
     <form action={action} className="mt-8 grid gap-5">
       <label className="grid gap-2">
-        <span className="text-sm text-cream/80">İstifadəçi adı</span>
-        <input name="username" autoComplete="username" required className="border-b border-cream/40 bg-transparent py-2 text-lg outline-none focus:border-gold" />
+        <span className="text-sm text-bone/80">İstifadəçi adı</span>
+        <input name="username" autoComplete="username" required className="border-b border-bone/40 bg-transparent py-2 text-lg outline-none focus:border-sage" />
       </label>
       <label className="grid gap-2">
-        <span className="text-sm text-cream/80">Şifrə</span>
-        <input name="password" type="password" autoComplete="current-password" required className="border-b border-cream/40 bg-transparent py-2 text-lg outline-none focus:border-gold" />
+        <span className="text-sm text-bone/80">Şifrə</span>
+        <input name="password" type="password" autoComplete="current-password" required className="border-b border-bone/40 bg-transparent py-2 text-lg outline-none focus:border-sage" />
       </label>
-      {state.error && <p role="alert" className="text-gold">{state.error}</p>}
+      {state.error && <p role="alert" className="text-sage">{state.error}</p>}
       <button disabled={pending} className="btn-line mt-2 disabled:opacity-60">
         {pending ? "Yoxlanılır…" : "Daxil ol"}
       </button>

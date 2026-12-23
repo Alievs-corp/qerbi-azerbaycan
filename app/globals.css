@@ -1,21 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  /* Site: deep wine, cream text, gold accents. */
-  --color-wine: #4a0f14;
-  --color-wine-deep: #2f0709;
-  --color-wine-soft: #6a1a1f;
-  --color-cream: #f4e7d4;
-  --color-gold: #d8a659;
+  /* Site: near-black and bone white, photographs carry the colour; a muted sage for small accents. */
+  --color-night: #121211;
+  --color-coal: #0a0a09;
+  --color-smoke: #252522;
+  --color-bone: #f2f0eb;
+  --color-sage: #b7c2a4;
   /* Admin panel. */
   --color-pine: #0f2a26;
   --color-teal: #1d4a47;
   --color-paper: #f5f0e1;
   --color-chamomile: #f3eea0;
-  --color-ink: #1b1b17;
+  --color-ink: #141413;
   --color-moss: #6f7d63;
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-sans-body), "Plus Jakarta Sans", system-ui, sans-serif;
+  /* One geometric grotesk for everything; it has every Azerbaijani letter, capital Ə included. */
+  --font-display: var(--font-grotesk), "Albert Sans", system-ui, sans-serif;
+  --font-logo: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-grotesk), "Albert Sans", system-ui, sans-serif;
 }
 
 @layer base {
@@ -24,78 +26,97 @@
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
   }
-  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
-  ::selection { background: var(--color-gold); color: var(--color-wine-deep); }
-  h1, h2, h3, h4, .font-display { font-weight: 500; letter-spacing: 0; }
+  :focus-visible { outline: 2px solid var(--color-sage); outline-offset: 3px; }
+  ::selection { background: var(--color-sage); color: var(--color-coal); }
+  h1, h2, h3, h4, .font-display { font-weight: 500; letter-spacing: -0.01em; }
+  /* On the public site every headline is set in capitals. */
+  .site :is(h1, h2, h3, h4, .font-display) { font-weight: 700; }
+  .site :is(h1, h2, h3, .font-display) { text-transform: uppercase; line-height: 1.18; letter-spacing: 0.005em; }
 }
 
 @layer components {
   /* Public site shell. */
-  .site { background: var(--color-wine); color: var(--color-cream); }
+  .site {
+    background: var(--color-night); color: var(--color-bone);
+    /* Bold type throughout: copy is semibold, headlines bold. The font-normal / font-medium utilities follow. */
+    --font-weight-normal: 600; --font-weight-medium: 700;
+    font-weight: 600;
+  }
+  /* A cover that stays put while what follows slides over it like a curtain. */
+  .curtain ~ * { position: relative; z-index: 1; background: var(--color-night); }
+  /* A white band on the dark site. */
+  .light { background: var(--color-bone); color: var(--color-ink); }
 
-  /* Section headline: light, high-contrast serif, centred by the page. */
+  /* Section headline: medium grotesk capitals, tight lines. */
   .display-title {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1;
-    font-size: clamp(2.6rem, 5.6vw, 4.9rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.16;
+    letter-spacing: 0.005em;
+    font-size: clamp(1.65rem, 3.3vw, 3rem);
     overflow-wrap: break-word;
     text-wrap: balance;
   }
-  /* Cover title on photos: serif capitals. */
+  /* Cover title on photographs. */
   .hero-title {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
     text-transform: uppercase;
-    line-height: 0.9;
-    letter-spacing: 0.01em;
-    font-size: clamp(2.5rem, 10.5vw, 8.25rem);
+    line-height: 1.16;
+    letter-spacing: 0.005em;
+    font-size: clamp(1.9rem, 3.9vw, 4rem);
+    overflow-wrap: break-word;
     text-wrap: balance;
-    text-shadow: 0 2px 30px rgb(40 10 6 / 0.35);
   }
-  /* Small spaced capitals for labels, menus and buttons. */
-  .caps { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.24em; text-transform: uppercase; }
-  .eyebrow { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.36em; text-transform: uppercase; }
-  .rule { display: block; width: 3.25rem; height: 1px; background: currentColor; opacity: 0.7; margin: 1.35rem auto; }
+  /* Small capitals for labels, menus, captions and short copy. */
+  .caps { font-family: var(--font-sans); font-size: 0.74rem; line-height: 1.35; letter-spacing: 0.03em; text-transform: uppercase; }
+  .eyebrow { font-family: var(--font-sans); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+  /* Body copy set in small capitals, as on the cover. */
+  .lead-caps { font-size: 0.82rem; line-height: 1.45; letter-spacing: 0.02em; text-transform: uppercase; }
 
-  /* Landscape photos warmed towards a golden hour. */
-  .warm { filter: sepia(0.38) saturate(1.3) hue-rotate(-10deg) brightness(0.96) contrast(1.04); }
+  /* Photographs graded slightly darker and cooler so white type sits on them. */
+  .graded { filter: saturate(0.8) brightness(0.76) contrast(1.08); }
   .photo-shade {
     background:
-      radial-gradient(60% 50% at 50% 42%, rgb(40 10 8 / 0.12), rgb(40 10 8 / 0.5)),
-      linear-gradient(rgb(60 20 10 / 0.3), transparent 35%);
+      linear-gradient(180deg, rgb(0 0 0 / 0.5), transparent 32%, transparent 52%, rgb(0 0 0 / 0.72)),
+      linear-gradient(90deg, rgb(0 0 0 / 0.35), transparent 60%);
   }
 
-  /* Outline pill button. */
+  /* Outline pill: buttons and the small figures under the cover. */
   .btn-line {
-    display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 0.9rem 2rem;
-    font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid color-mix(in srgb, currentColor 70%, transparent); border-radius: 999px; padding: 0.7rem 1.35rem;
+    font-family: var(--font-sans); font-size: 0.74rem; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase;
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
   }
-  .btn-line:hover { background: var(--color-cream); border-color: var(--color-cream); color: var(--color-wine); }
-  .btn-line.on-cream:hover { background: var(--color-wine); border-color: var(--color-wine); color: var(--color-cream); }
+  .btn-line:hover { background: var(--color-bone); border-color: var(--color-bone); color: var(--color-coal); }
+  /* The resting colour lives here, not in a utility class: utilities would win over the hover colour. */
+  .btn-line.on-light { color: var(--color-ink); }
+  .btn-line.on-light:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bone); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 1.9rem;
+    border: 1px solid color-mix(in srgb, currentColor 75%, transparent); border-radius: 999px; padding: 0.3rem 0.8rem;
+    font-size: 0.72rem; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+  }
+  .chip-round { width: 1.9rem; padding: 0; justify-content: center; }
 
   .prose-az { max-width: 68ch; }
   .prose-az p { margin-block: 0 1.1em; }
-  .prose-az h2 { font-family: var(--font-display); font-size: 2.1rem; line-height: 1.15; margin: 2.2em 0 0.6em; }
-  .prose-az h3 { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.2; margin: 2em 0 0.5em; }
+  .prose-az h2 { font-size: 1.75rem; line-height: 1.1; margin: 2.2em 0 0.7em; }
+  .prose-az h3 { font-size: 1.3rem; line-height: 1.15; margin: 2em 0 0.6em; }
   .prose-az ul { list-style: none; padding: 0; margin: 0 0 1.2em; }
   .prose-az li { padding-left: 1.4em; position: relative; margin-bottom: 0.45em; }
-  .prose-az li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.7em; height: 1px; background: currentColor; }
+  .prose-az li::before { content: "+"; position: absolute; left: 0; top: 0; opacity: 0.6; }
 
   /* Hero photos drift slowly; each starts at a different point (negative delay). */
   .kenburns { animation: kenburns 26s ease-in-out infinite alternate; transform-origin: 60% 40%; }
 
-  /* Home hero: the road draws upward, then each dated stop appears in order. */
-  .road-draw { animation: road-draw 2.4s cubic-bezier(0.45, 0, 0.2, 1) 0.3s both; }
-  .stop-in { animation: stop-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1.2) both; }
-
   /* Portrait strip: a seamless slow loop (the track holds the list twice). */
-  .marquee { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
   .marquee-track { animation: marquee 110s linear infinite; }
   .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 
@@ -108,16 +129,70 @@
   }
   .group:hover .draw-underline, .group:focus-visible .draw-underline { background-size: 100% 1px; }
 
-  .grain {
-    background-image: radial-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px);
-    background-size: 3px 3px;
+  /*
+   * Motion. Everything is hidden only under html.js, which a tiny script in the root layout sets before paint and
+   * takes away again if the page never hydrates, so the text is never lost. RevealObserver adds data-shown on entry.
+   */
+  /* Headlines write themselves in from the left. */
+  /* Room under the last line, so the mask does not cut the tail of Ş and Ç. */
+  [data-reveal="wipe"] { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .js [data-reveal="wipe"]:not([data-shown]) { opacity: 0; }
+  .js [data-reveal="wipe"][data-shown] { animation: wipe 1.5s cubic-bezier(0.3, 0.6, 0.2, 1) var(--delay, 0ms) backwards; }
+  /* Children rise in one after another. */
+  .js [data-reveal="up"] > * {
+    transition: opacity 0.8s ease, translate 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 80ms);
   }
+  .js [data-reveal="up"]:not([data-shown]) > * { opacity: 0; translate: 0 1.75rem; }
+  [data-reveal="up"] > :nth-child(2) { --i: 1; }
+  [data-reveal="up"] > :nth-child(3) { --i: 2; }
+  [data-reveal="up"] > :nth-child(4) { --i: 3; }
+  [data-reveal="up"] > :nth-child(5) { --i: 4; }
+  [data-reveal="up"] > :nth-child(6) { --i: 5; }
+  [data-reveal="up"] > :nth-child(7) { --i: 6; }
+  [data-reveal="up"] > :nth-child(8) { --i: 7; }
+  [data-reveal="up"] > :nth-child(n + 9) { --i: 8; }
+  /* One block fades up. */
+  .js [data-reveal="fade"] { transition: opacity 0.9s ease, translate 1s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--delay, 0ms); }
+  .js [data-reveal="fade"]:not([data-shown]) { opacity: 0; translate: 0 1.25rem; }
+
+  /* Small copy that resolves from random letters: the real text holds the layout, the letters run over it. */
+  .scramble { position: relative; }
+  .scr-fx { position: absolute; inset: 0; pointer-events: none; }
+  .js .scramble:not([data-scramble="done"]) .scr-real { opacity: 0; }
+
+  /* The cover lifts out of black on first load. */
+  .intro-veil { animation: veil 1.6s ease 0.1s forwards; pointer-events: none; }
 }
 
-@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.1); } }
-@keyframes road-draw { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-/* Uses the standalone `scale` property so it doesn't fight Tailwind's `translate` on the same element. */
-@keyframes stop-in { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
+/* Menu links and the logo only change colour, on hover and on press. Outside the layers, so it wins over the text colour utilities. */
+.nav-link { transition: color 0.25s ease; }
+.nav-link:focus-visible, .nav-link:active { color: var(--color-sage); }
+@media (hover: hover) { .nav-link:hover, .group:hover > .nav-link { color: var(--color-sage); } }
+
+/* While the next section slides over it, the cover photo sinks back. */
+@supports (animation-timeline: scroll()) {
+  .curtain-fx { animation: curtain-out linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+}
+
+@keyframes wipe {
+  from {
+    -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 58%); mask-image: linear-gradient(90deg, #000 42%, transparent 58%);
+    -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-image: linear-gradient(90deg, #000 42%, transparent 58%); mask-image: linear-gradient(90deg, #000 42%, transparent 58%);
+    -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 0 0; mask-position: 0 0;
+  }
+}
+@keyframes veil { to { opacity: 0; visibility: hidden; } }
+@keyframes curtain-out { to { opacity: 0.3; scale: 1.06; } }
+
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -128,7 +203,10 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .marquee { overflow-x: auto; mask-image: none; }
+  .marquee { overflow-x: auto; }
   .marquee-track { animation: none !important; }
   .marquee [data-copy] { display: none; }
+  .curtain-fx, .intro-veil { animation: none !important; }
+  .intro-veil { display: none; }
+  .js [data-reveal], .js [data-reveal] > *, .js .scramble .scr-real { opacity: 1 !important; translate: none !important; }
 }

@@ -14,5 +14,5 @@ export function Prose({ blocks, className = "" }: { blocks: Block[]; className?:
     else if (b.type === "h3") out.push(<h3 key={i}>{b.text}</h3>);
     else out.push(<p key={i}>{b.text}</p>);
   }
-  return <div className={`prose-az ${className}`}>{out}</div>;
+  return <div data-reveal="fade" className={`prose-az ${className}`}>{out}</div>;
 }

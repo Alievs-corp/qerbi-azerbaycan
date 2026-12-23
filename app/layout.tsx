@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Albert_Sans, Cormorant_Garamond } from "next/font/google";
+import { MOTION_SCRIPT, RevealObserver } from "@/components/RevealObserver";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-// Manrope has no capital Ə; Plus Jakarta Sans has every Azerbaijani letter.
-const sans = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans-body", display: "swap" });
+// A geometric grotesk with every Azerbaijani letter (capital Ə included; Manrope, Outfit and Figtree lack it).
+const grotesk = Albert_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-grotesk", display: "swap" });
+// Only the logo is set in this serif.
+const logo = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], weight: "700", variable: "--font-cormorant", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Qərbi Azərbaycan — tariximiz, yaddaşımız, irsimiz", template: "%s | Qərbi Azərbaycan" },
@@ -18,12 +15,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="az" className={`${cormorant.variable} ${sans.variable}`}>
+    <html lang="az" suppressHydrationWarning className={`${grotesk.variable} ${logo.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_SCRIPT }} />
+      </head>
       <body className="antialiased">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-wine-deep">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-sage focus:px-4 focus:py-2 focus:text-coal">
           Məzmuna keç
         </a>
         {children}
+        <RevealObserver />
       </body>
     </html>
   );

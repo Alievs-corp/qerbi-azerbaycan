@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
-import { CloudEdge } from "@/components/CloudEdge";
 import { DisplayTitle } from "@/components/DisplayTitle";
+import { Mark } from "@/components/Header";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PeopleStrip } from "@/components/PeopleStrip";
 import { PillButton } from "@/components/PillButton";
 import { RegionShowcase } from "@/components/RegionShowcase";
+import { Scramble } from "@/components/Scramble";
 import { SectionCard } from "@/components/SectionCard";
 import { Timeline } from "@/components/Timeline";
 import { withBase } from "@/lib/base";
@@ -26,99 +27,132 @@ const SECTIONS = [
   { title: "Xatirələr", href: "/xatireler/", image: "/media/d19e9969786ba552bc23d1a595ee2795.jpg" },
 ];
 
+const GATHER = ["Tarixi mənbələr", "Arxiv sənədləri", "Köhnə fotoşəkillər", "Ailə xatirələri"];
+
+const Check = () => (
+  <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="m3.5 8.5 3 3 6-7" /></svg>
+);
+
 export default async function Home() {
   const [latest, people, regions] = await Promise.all([getLatestArticles(6), getPeople(), getRegions()]);
   return (
     <>
-      {/* Cover: a warm landscape that clouds over into the wine page */}
-      <section className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden px-5 pb-80 pt-40 text-center">
-        <HeroSlideshow images={LANDSCAPES} className="-z-30" />
-        <div className="photo-shade absolute inset-0 -z-20" />
-        <CloudEdge />
-        <div>
-          <p className="eyebrow">Rəqəmsal tarix arxivi</p>
-          <span className="rule" />
-          <h1 className="hero-title">Qərbi<br />Azərbaycan</h1>
-          <p className="mx-auto mt-6 max-w-xl font-display text-[clamp(1.35rem,2.3vw,1.85rem)] leading-snug">
-            Mahalların, kəndlərin və insanların tarixi yaddaşı.
+      {/* Cover: full-bleed landscape, capitals top left, a caps paragraph and outline figures bottom left, photo numbers on the right */}
+      <section className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-32 md:px-10 md:pb-10 md:pt-40">
+        <HeroSlideshow images={LANDSCAPES} className="-z-20" numbered />
+        <div className="photo-shade absolute inset-0 -z-10" />
+        <div className="mx-auto w-full max-w-[90rem]">
+          <h1 data-reveal="wipe" data-shown="" className="hero-title max-w-[20ch]">Qərbi Azərbaycanın tarixi yaddaşı</h1>
+        </div>
+        <div className="mx-auto mt-16 w-full max-w-[90rem]">
+          <p className="lead-caps max-w-[34rem] text-bone/90">
+            <Scramble text="Mahalların, kəndlərin və insanların tarixi yaddaşı. Tarixi mənbələri, arxiv sənədlərini, köhnə fotoları və ailə xatirələrini bir yerdə toplayırıq." />
           </p>
-          <PillButton href="/mahallar/" className="mt-8 bg-wine-deep/35 backdrop-blur-sm">Mahalları kəşf et</PillButton>
+          <ul className="mt-5 flex flex-wrap items-center gap-1.5" aria-label="Arxiv rəqəmlərlə">
+            <li className="chip chip-round" aria-hidden="true"><Check /></li>
+            <li className="chip chip-round" aria-hidden="true"><Mark className="size-3.5" /></li>
+            <li className="chip">Mahallar</li>
+            <li className="chip">{regions.length}</li>
+            <li className="chip">Şəxsiyyətlər</li>
+            <li className="chip">{people.length}</li>
+            <li className="chip">1578 — 1928</li>
+            <li><Link href="/mahallar/" aria-label="Mahalları kəşf et" className="chip chip-round bg-bone text-coal transition-colors hover:bg-sage">→</Link></li>
+          </ul>
         </div>
       </section>
 
-      {/* About */}
-      <section className="relative -mt-36 px-5 pb-24 text-center">
-        <DisplayTitle text="Keçmişi qoruyuruq" />
-        <span className="rule" />
-        <p className="mx-auto max-w-3xl font-display text-[clamp(1.5rem,3vw,2.35rem)] leading-tight text-cream/85">
-          Tarixi mənbələri, arxiv sənədlərini, köhnə fotoları və ailə xatirələrini bir yerdə toplayırıq.
-        </p>
-        <PillButton href="/layihe-haqqinda/" className="mt-9">Layihə haqqında</PillButton>
+      {/* Mission, on black: big capitals left, then a row of what we gather */}
+      <section className="bg-coal px-5 pb-14 pt-24 md:px-10 md:pt-32">
+        <div className="mx-auto max-w-[90rem]">
+          <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
+          <p data-reveal="fade" className="lead-caps mt-8 max-w-xl text-bone/75">
+            Qərbi Azərbaycanın tarixini, mahallarını, kəndlərini və insanlarını sənədlər və xatirələr əsasında rəqəmsal arxivdə qoruyuruq ki, gələcək nəsillər öz köklərini tanısın.
+          </p>
+          <PillButton href="/layihe-haqqinda/" className="mt-8">Layihə haqqında →</PillButton>
+          <ul data-reveal="up" className="caps mt-24 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-bone/15 pt-5 text-bone/80 md:grid-cols-4">
+            {GATHER.map((g) => <li key={g}><span aria-hidden="true" className="mr-2 text-sage">+</span>{g}</li>)}
+          </ul>
+        </div>
       </section>
 
-      {/* Sections */}
-      <section aria-labelledby="sections-title" className="mx-auto max-w-7xl px-5 pb-28 md:px-10">
-        <h2 id="sections-title" className="sr-only">Portalın bölmələri</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SECTIONS.map((s) => <SectionCard key={s.href} {...s} />)}
-        </div>
+      {/* Sections, on white: a caps statement, then the photo strip */}
+      <section aria-labelledby="sections-title" className="light px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[90rem]">
+          <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            <h2 id="sections-title" data-reveal="wipe" className="display-title max-w-[30ch] text-[clamp(1.5rem,2.8vw,2.5rem)]">
+              Tarixdən xəritələrə, sənədlərdən xatirələrə: portalın bölmələri
+            </h2>
+            <p className="caps text-ink/55">{String(SECTIONS.length).padStart(2, "0")} bölmə</p>
+          </div>
+          </div>
+        {/* A row of photos that runs off the right edge and scrolls sideways. */}
+        <ul data-reveal="fade" className="-mr-5 mt-14 flex max-w-[90rem] snap-x gap-3 overflow-x-auto pb-4 pr-5 [scrollbar-width:thin] md:-mr-10 min-[95rem]:mx-auto md:pr-10">
+          {SECTIONS.map((s, i) => (
+            <li key={s.href} className="w-[68vw] shrink-0 snap-start sm:w-[17rem] lg:w-[19rem]"><SectionCard {...s} index={i + 1} /></li>
+          ))}
+        </ul>
       </section>
 
       {/* Timeline */}
-      <section className="mx-auto max-w-7xl px-5 pb-28 md:px-10">
-        <div className="mb-12 text-center">
-          <p className="eyebrow text-gold">1578 — 1928</p>
-          <DisplayTitle text="Tarixin yolu" className="mt-4" />
+      <section className="px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[90rem]">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+            <DisplayTitle text="Tarixin yolu" />
+            <p className="chip">1578 — 1928</p>
+          </div>
+          <Timeline points={getTimeline()} />
         </div>
-        <Timeline points={getTimeline()} />
       </section>
 
       {/* Regions */}
       <RegionShowcase regions={showcaseRegions(regions)} images={LANDSCAPES} />
 
-      {/* People */}
-      <section className="py-28">
-        <div className="mx-auto max-w-7xl px-5 text-center md:px-10">
-          <DisplayTitle text="Görkəmli şəxsiyyətlər" />
-          <span className="rule" />
-          <Link href="/sexsiyyetler/" className="caps text-gold hover:text-cream">Bütün şəxsiyyətlər</Link>
+      {/* People: a centred caps statement on white, the portraits on black */}
+      <section>
+        <div className="light px-5 py-24 text-center md:py-32">
+          <h2 data-reveal="wipe" className="mx-auto max-w-4xl text-[clamp(1.25rem,2.1vw,1.8rem)] font-medium uppercase leading-[1.18]">
+            Görkəmli şəxsiyyətlər: elm, maarif, mətbuat, incəsənət və dövlət idarəçiliyində iz qoymuş insanlar
+          </h2>
+          <PillButton href="/sexsiyyetler/" onLight className="mt-9">Bütün şəxsiyyətlər →</PillButton>
         </div>
-        <div className="mt-14">
+        <div className="bg-coal py-10">
           <PeopleStrip people={people} />
         </div>
       </section>
 
       {/* Share your village */}
-      <section className="px-3 pb-28 md:px-6">
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] px-5 py-28 text-center md:py-40">
-          <img src={withBase("/media/landscapes/hero-3.jpg")} alt="" loading="lazy" className="warm absolute inset-0 -z-20 h-full w-full object-cover" />
-          <div className="absolute inset-0 -z-10 bg-wine-deep/55" />
+      <section className="relative isolate overflow-hidden px-5 py-28 md:px-10 md:py-40">
+        <img src={withBase("/media/landscapes/hero-3.jpg")} alt="" loading="lazy" className="graded absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="photo-shade absolute inset-0 -z-10" />
+        <div className="mx-auto max-w-[90rem]">
           <p className="eyebrow">Ortaq tariximizi qoruyaq</p>
-          <span className="rule" />
-          <DisplayTitle text="Öz kəndinin tarixini yaşat" />
-          <p className="mx-auto mt-6 max-w-xl text-lg text-cream/90">
+          <DisplayTitle text="Öz kəndinin tarixini yaşat" className="mt-5 max-w-[14ch]" />
+          <p data-reveal="fade" className="lead-caps mt-8 max-w-lg text-bone/90">
             Doğulduğunuz kəndin tarixini, ailə fotolarınızı, nənə və babalarınızın xatirələrini və tarixi sənədlərinizi bizimlə paylaşın.
           </p>
-          <PillButton href="/material-gonder/" className="mt-8">Öz tarixini paylaş</PillButton>
+          <PillButton href="/material-gonder/" className="mt-8">Öz tarixini paylaş →</PillButton>
         </div>
       </section>
 
-      {/* Latest, on a cream panel */}
-      <section className="rounded-t-[2.5rem] bg-cream text-ink">
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-28">
+      {/* Latest, on white */}
+      <section className="light">
+        <div className="mx-auto max-w-[95rem] px-5 py-24 md:px-10 md:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <DisplayTitle text="Son yeniliklər" className="text-wine" />
-            <PillButton href="/tariximiz/" onCream>Bütün məqalələr</PillButton>
+            <DisplayTitle text="Son yeniliklər" />
+            <PillButton href="/tariximiz/" onLight>Bütün məqalələr →</PillButton>
           </div>
-          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-            {latest.map((a) => <ArticleCard key={a.slug} article={a} onCream />)}
+          <div className="mt-14 grid gap-x-3 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {latest.map((a) => <div key={a.slug} data-reveal="fade"><ArticleCard article={a} onLight /></div>)}
           </div>
         </div>
-        <div className="border-t border-wine/15 px-5 py-24 text-center md:py-28">
-          <DisplayTitle text="Sizin də paylaşacağınız bir tarix var?" className="text-wine" />
-          <span className="rule text-wine" />
-          <p className="mx-auto max-w-xl text-lg text-ink/80">Tarixi fotoşəkillərinizi, sənədlərinizi, araşdırmalarınızı və ailə xatirələrinizi rəqəmsal arxivimizə təqdim edin.</p>
-          <PillButton href="/material-gonder/" onCream className="mt-8">Material göndər</PillButton>
+        <div className="border-t border-ink/10 px-5 py-24 md:px-10 md:py-28">
+          <div className="mx-auto grid max-w-[90rem] gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            <DisplayTitle text="Sizin də paylaşacağınız bir tarix var?" className="max-w-[18ch]" />
+            <div>
+              <p data-reveal="fade" className="lead-caps max-w-sm text-ink/70">Tarixi fotoşəkillərinizi, sənədlərinizi, araşdırmalarınızı və ailə xatirələrinizi rəqəmsal arxivimizə təqdim edin.</p>
+              <PillButton href="/material-gonder/" onLight className="mt-6">Material göndər →</PillButton>
+            </div>
+          </div>
         </div>
       </section>
     </>

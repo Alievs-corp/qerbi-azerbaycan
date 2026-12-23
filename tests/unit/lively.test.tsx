@@ -39,6 +39,17 @@ describe("HeroSlideshow", () => {
     expect(visible(container)).toBe("/a.jpg");
   });
 
+  it("with numbers, shows a button per photo that switches to it and marks the current one", () => {
+    mockReducedMotion(false);
+    const { container } = render(<HeroSlideshow images={images} interval={7000} numbered />);
+    expect(screen.getByRole("button", { name: "Foto 1" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Foto 3" }));
+    expect(visible(container)).toBe("/c.jpg");
+    expect(screen.getByRole("button", { name: "Foto 3" }).getAttribute("aria-pressed")).toBe("true");
+    act(() => void vi.advanceTimersByTime(7000));
+    expect(visible(container)).toBe("/a.jpg");
+  });
+
   it("is decorative: every image has empty alt text", () => {
     mockReducedMotion(false);
     const { container } = render(<HeroSlideshow images={images} />);

@@ -21,19 +21,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!person) notFound();
   return (
     <article>
-      <header className="bg-gradient-to-b from-wine-deep to-wine px-5 pb-16 pt-44 text-center md:px-10 md:pt-52">
-        <div className="mx-auto max-w-6xl">
-          <Link href="/sexsiyyetler/" className="caps text-gold hover:text-cream">Bütün şəxsiyyətlər</Link>
-          <span className="rule" /><h1 className="font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1.02]" style={{ textWrap: "balance" }}>{person.name}</h1>
-          {person.years && <p className="caps mt-5 text-cream/70">{person.years}</p>}
+      <header className="border-b border-bone/10 bg-coal px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
+        <div className="mx-auto max-w-[90rem]">
+          <Link href="/sexsiyyetler/" className="btn-line">← Bütün şəxsiyyətlər</Link>
+          <h1 className="hero-title mt-8 max-w-6xl">{person.name}</h1>
+          {person.years && <p className="chip mt-6">{person.years}</p>}
         </div>
       </header>
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[18rem_1fr] md:px-10 md:py-20">
+      <div className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[18rem_1fr] md:px-10 md:py-20">
         <div className="md:sticky md:top-28 md:self-start">
           {person.image ? (
-            <img src={withBase(person.image)} alt={person.name} className="w-full max-w-xs rounded-2xl object-cover" />
+            <img src={withBase(person.image)} alt={person.name} className="w-full max-w-xs rounded-md object-cover grayscale" />
           ) : (
-            <div aria-hidden="true" className="flex aspect-[4/5] max-w-xs items-center justify-center rounded-2xl bg-wine-deep font-display text-8xl text-gold/70">
+            <div aria-hidden="true" className="flex aspect-[4/5] max-w-xs items-center justify-center rounded-md bg-smoke text-8xl font-medium text-bone/30">
               {initials(person.name)}
             </div>
           )}

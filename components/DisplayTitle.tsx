@@ -1,6 +1,6 @@
 type Props = { text: string; as?: "h1" | "h2"; className?: string };
 
-/** Section headline in the light serif. */
+/** Section headline in grotesk capitals. */
 export function DisplayTitle({ text, as: Tag = "h2", className = "" }: Props) {
-  return <Tag className={`display-title ${className}`}>{text}</Tag>;
+  return <Tag data-reveal="wipe" className={`display-title ${className}`}>{text}</Tag>;
 }
