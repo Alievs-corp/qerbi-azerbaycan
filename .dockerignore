@@ -1,0 +1,12 @@
+.git
+.github
+.next
+.next-e2e
+node_modules
+lib/generated
+storage
+test-results
+playwright-report
+tests
+.env*
+*.tsbuildinfo

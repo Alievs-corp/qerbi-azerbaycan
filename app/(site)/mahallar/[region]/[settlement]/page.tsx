@@ -6,15 +6,11 @@ import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { PillButton } from "@/components/PillButton";
 import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
-import { getRegion, getRegions, getSettlement } from "@/lib/content";
+import { getRegion, getSettlement } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { indexing, pageMeta, settlementDescription } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
-
-export const dynamicParams = true;
-export const generateStaticParams = async () =>
-  (await getRegions()).flatMap((r) => r.settlements.map((s) => ({ region: r.slug, settlement: s.slug })));
 
 type Params = { params: Promise<{ region: string; settlement: string }> };
 

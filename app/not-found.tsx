@@ -3,9 +3,13 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PillButton } from "@/components/PillButton";
 import { getContact } from "@/lib/content";
+import { connection } from "next/server";
 
 // Lives outside the (site) group, so it brings the site chrome itself.
+export const dynamic = "force-dynamic";
+
 export default async function NotFound() {
+  await connection();
   return (
     <div className="site min-h-dvh">
       <Header contact={await getContact()} />

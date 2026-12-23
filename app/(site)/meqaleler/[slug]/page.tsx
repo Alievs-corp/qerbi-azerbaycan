@@ -12,10 +12,6 @@ import { bodyDescription, pageMeta } from "@/lib/seo";
 import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
 
-export const dynamicParams = true;
-export async function generateStaticParams() {
-  return (await getArticles()).map((a) => ({ slug: a.slug }));
-}
 
 const CATEGORY = { tarix: { label: "Tariximiz", href: "/tariximiz/" }, "medeni-irs": { label: "Mədəni irsimiz", href: "/medeni-irs/" } };
 

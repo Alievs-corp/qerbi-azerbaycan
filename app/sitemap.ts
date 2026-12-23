@@ -3,7 +3,9 @@ import { getArticles, getPeople, getRegions } from "@/lib/content";
 import { PUBLIC_PAGES, isThin } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
 
-/** Every page meant for search engines. Refreshed together with the site after an admin edit. */
+export const dynamic = "force-dynamic";
+
+/** Every page meant for search engines. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [articles, people, regions] = await Promise.all([getArticles(), getPeople(), getRegions()]);
   const paths = new Set<string>([
