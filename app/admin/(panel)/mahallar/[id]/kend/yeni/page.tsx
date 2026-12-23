@@ -5,13 +5,14 @@ import { createSettlement } from "@/app/actions/regions";
 import { AdminForm } from "@/components/admin/AdminForm";
 import { villageFields } from "@/components/admin/forms";
 import { prisma } from "@/lib/db";
+import { rowId } from "@/lib/row-id";
 
 export const metadata: Metadata = { title: "Yeni kənd" };
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const id = Number((await params).id);
-  const r = Number.isInteger(id) ? await prisma.region.findUnique({ where: { id } }) : null;
+  const id = rowId((await params).id);
+  const r = id ? await prisma.region.findUnique({ where: { id } }) : null;
   if (!r) notFound();
   return (
     <>

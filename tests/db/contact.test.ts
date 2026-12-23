@@ -37,7 +37,7 @@ beforeEach(async () => {
 describe("contact details", () => {
   it("shows the built-in number until something is saved, then the saved details", async () => {
     expect((await getContact()).phone).toBe("050 228 29 31");
-    await expect(updateContact({}, form({ email: "info@example.az", address: "Bakı" }))).rejects.toEqual(redirectTo("/admin/elaqe/?saxlandi=1"));
+    await expect(updateContact({}, form({ email: "info@example.az", address: "Bakı" }))).rejects.toEqual(redirectTo("/admin/elaqe/?saxlandi="));
     expect(await getContact()).toEqual({ phone: "055 111 22 33", tel: "+994551112233", whatsappUrl: "https://wa.me/994551112233", email: "info@example.az", address: "Bakı" });
     await expect(updateContact({}, form({ phone: "012 555 00 11" }))).rejects.toEqual(redirectTo("/admin/elaqe/"));
     expect(await prisma.contact.count()).toBe(1);

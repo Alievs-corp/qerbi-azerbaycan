@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatDate } from "@/components/ArticleCard";
 import { prisma } from "@/lib/db";
+import { azIncludes } from "@/lib/slug";
 
 export const metadata: Metadata = { title: "Məqalələr" };
 export const dynamic = "force-dynamic";
@@ -10,11 +11,10 @@ const CATEGORY: Record<string, string> = { tarix: "Tariximiz", "medeni-irs": "M�
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").trim();
-  const articles = await prisma.article.findMany({
-    where: q ? { title: { contains: q, mode: "insensitive" } } : undefined,
+  const articles = (await prisma.article.findMany({
     orderBy: [{ date: "desc" }, { id: "desc" }],
     select: { id: true, slug: true, title: true, date: true, categories: true, published: true },
-  });
+  })).filter((a) => azIncludes(a.title, q));
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">

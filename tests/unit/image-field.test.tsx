@@ -34,6 +34,14 @@ describe("ImageField", () => {
     expect(await screen.findByRole("alert")).toHaveProperty("textContent", "Yalnız JPG, PNG və ya WEBP şəkil yükləmək olar");
     expect(hidden(container).value).toBe("/media/a.jpg");
   });
+  it("tells the form while a photo is on its way, and explains a failed upload", async () => {
+    uploadImage.mockRejectedValue(new Error("network"));
+    const onPending = vi.fn();
+    render(<ImageField name="image" onPending={onPending} />);
+    choose(new File(["x"], "a.jpg", { type: "image/jpeg" }));
+    expect((await screen.findByRole("alert")).textContent).toBe("Şəkil yüklənmədi. Yenidən cəhd edin.");
+    await waitFor(() => expect(onPending.mock.calls.map((c) => c[0])).toEqual([false, true, false]));
+  });
   it("rejects a too-large file before sending it", () => {
     render(<ImageField name="image" />);
     choose(new File([new Uint8Array(MAX_IMAGE_BYTES + 1)], "big.jpg", { type: "image/jpeg" }));

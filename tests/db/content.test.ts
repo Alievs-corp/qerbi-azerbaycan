@@ -64,6 +64,12 @@ describe("regions", () => {
 describe("JSON-backed pages and timeline", () => {
   it("still loads static pages and the timeline", async () => {
     expect(getPage("haqqimizda").title).toContain("Qərbi Azərbaycan");
-    for (const p of getTimeline()) expect(await getArticle(p.articleSlug), p.articleSlug).toBeDefined();
+    for (const p of await getTimeline()) expect(p.articleSlug, p.label).toBeDefined();
+  });
+  it("drops the link of a date whose article is hidden", async () => {
+    const slug = (await getTimeline())[0].articleSlug!;
+    await prisma.article.update({ where: { slug }, data: { published: false } });
+    expect((await getTimeline())[0].articleSlug).toBeUndefined();
+    await prisma.article.update({ where: { slug }, data: { published: true } });
   });
 });

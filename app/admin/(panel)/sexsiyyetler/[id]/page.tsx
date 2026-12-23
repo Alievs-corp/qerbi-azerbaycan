@@ -7,14 +7,15 @@ import { DeleteButton } from "@/components/admin/DeleteButton";
 import { PERSON_FIELDS } from "@/components/admin/forms";
 import { blocksToText } from "@/lib/blocks";
 import { prisma } from "@/lib/db";
+import { rowId } from "@/lib/row-id";
 import type { Block } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Şəxsiyyəti redaktə et" };
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const id = Number((await params).id);
-  const p = Number.isInteger(id) ? await prisma.person.findUnique({ where: { id } }) : null;
+  const id = rowId((await params).id);
+  const p = id ? await prisma.person.findUnique({ where: { id } }) : null;
   if (!p) notFound();
   return (
     <>

@@ -6,14 +6,15 @@ import { ArticleForm } from "@/components/admin/ArticleForm";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { blocksToText } from "@/lib/blocks";
 import { prisma } from "@/lib/db";
+import { rowId } from "@/lib/row-id";
 import type { Block } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Məqaləni redaktə et" };
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const id = Number((await params).id);
-  const a = Number.isInteger(id) ? await prisma.article.findUnique({ where: { id } }) : null;
+  const id = rowId((await params).id);
+  const a = id ? await prisma.article.findUnique({ where: { id } }) : null;
   if (!a) notFound();
   return (
     <>

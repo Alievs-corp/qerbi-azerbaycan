@@ -35,7 +35,7 @@ export default async function Home() {
   const [latest, people, regions] = await Promise.all([getLatestArticles(8), getPeople(), getRegions()]);
   // One entry per name: the figure on the cover and the list further down always agree.
   const mahals = showcaseRegions(regions);
-  const timeline = getTimeline();
+  const timeline = await getTimeline();
   const years = { from: Number(timeline[0].year), to: Number(timeline[timeline.length - 1].year) };
   return (
     <>

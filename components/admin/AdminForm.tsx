@@ -19,6 +19,7 @@ type Props = {
 /** Generic admin form with controlled inputs (a failed save keeps what was typed). */
 export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
+  const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
   const e = state.errors ?? {};
   const set = (k: string, val: string) => setV((x) => ({ ...x, [k]: val }));
@@ -31,7 +32,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
         if (f.kind === "image") {
           return (
             <div key={f.name}>
-              <ImageField name={f.name} defaultValue={v[f.name]} label={f.label} />
+              <ImageField name={f.name} defaultValue={v[f.name]} label={f.label} onPending={setUploading} />
               {err && <p role="alert" className="mt-1 text-sm text-red-800">{err}</p>}
             </div>
           );
@@ -54,8 +55,8 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
         );
       })}
       <div className="flex flex-wrap items-center gap-4 border-t border-ink/15 pt-6">
-        <button disabled={pending} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
-          {pending ? "Saxlanılır…" : submitLabel}
+        <button disabled={pending || uploading} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
+          {uploading ? "Şəkil yüklənir…" : pending ? "Saxlanılır…" : submitLabel}
         </button>
         <Link href={cancelHref} className="underline hover:text-teal">Ləğv et</Link>
       </div>

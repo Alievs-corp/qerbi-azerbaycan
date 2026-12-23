@@ -20,6 +20,7 @@ type Props = { action: (state: FormState, fd: FormData) => Promise<FormState>; i
 /** Inputs are controlled so a failed save keeps what the admin typed. */
 export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
+  const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
   const set = <K extends keyof ArticleFormValues>(k: K, val: ArticleFormValues[K]) => setV((x) => ({ ...x, [k]: val }));
   const e = state.errors ?? {};
@@ -66,7 +67,7 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       </fieldset>
 
       <div>
-        <ImageField name="image" defaultValue={v.image} />
+        <ImageField name="image" defaultValue={v.image} onPending={setUploading} />
         {e.image && <p role="alert" className="mt-1 text-sm text-red-800">{e.image}</p>}
       </div>
 
@@ -82,8 +83,8 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       </label>
 
       <div className="flex flex-wrap items-center gap-4 border-t border-ink/15 pt-6">
-        <button disabled={pending} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
-          {pending ? "Saxlanılır…" : submitLabel}
+        <button disabled={pending || uploading} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
+          {uploading ? "Şəkil yüklənir…" : pending ? "Saxlanılır…" : submitLabel}
         </button>
         <Link href="/admin/meqaleler/" className="underline hover:text-teal">Ləğv et</Link>
       </div>

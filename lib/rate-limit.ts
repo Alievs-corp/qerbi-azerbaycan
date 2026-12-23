@@ -13,3 +13,6 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   hits.set(key, recent);
   return true;
 }
+
+/** Forgets the hits for `key`, e.g. after a correct password. */
+export const clearLimit = (key: string) => void hits.delete(key);

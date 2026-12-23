@@ -16,7 +16,7 @@ import { prisma } from "./db";
 import type { Article as ArticleRow, Person as PersonRow, Region as RegionRow, Settlement as SettlementRow } from "./generated/prisma/client";
 import type { Article, Block, Category, Credit, Person, Region, Settlement, StaticPage } from "./types";
 
-export type TimelinePoint = { year: string; label: string; articleSlug: string };
+export type TimelinePoint = { year: string; label: string; /** missing when the article is hidden or deleted */ articleSlug?: string };
 
 // ---- row → public type mappers ----
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -100,4 +100,9 @@ export function getPage(slug: string): StaticPage {
 }
 
 export const getCredits = (): Credit[] => creditsJson as Credit[];
-export const getTimeline = (): TimelinePoint[] => timelineJson as TimelinePoint[];
+export async function getTimeline(): Promise<TimelinePoint[]> {
+  const points = timelineJson as TimelinePoint[];
+  const live = await prisma.article.findMany({ where: { published: true, slug: { in: points.flatMap((p) => p.articleSlug ?? []) } }, select: { slug: true } });
+  const slugs = new Set(live.map((a) => a.slug));
+  return points.map((p) => (p.articleSlug && slugs.has(p.articleSlug) ? p : { ...p, articleSlug: undefined }));
+}

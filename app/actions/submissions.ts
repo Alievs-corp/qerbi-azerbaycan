@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { deletedFrom, savedAt } from "@/lib/admin-notice";
 import { requireAdmin } from "@/lib/auth/guard";
 import { prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
@@ -33,5 +34,11 @@ export async function submitMaterial(_prev: SubmitState, fd: FormData): Promise<
 export async function setSubmissionStatus(id: number, status: string): Promise<void> {
   await requireAdmin();
   if (isStatus(status)) await prisma.submission.updateMany({ where: { id }, data: { status } });
-  redirect(`/admin/muracietler/${id}/`);
+  redirect(savedAt(`/admin/muracietler/${id}/`));
+}
+
+export async function deleteSubmission(id: number): Promise<void> {
+  await requireAdmin();
+  await prisma.submission.deleteMany({ where: { id } });
+  redirect(deletedFrom("/admin/muracietler/"));
 }

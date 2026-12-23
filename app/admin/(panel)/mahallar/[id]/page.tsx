@@ -6,13 +6,14 @@ import { AdminForm } from "@/components/admin/AdminForm";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { REGION_FIELDS } from "@/components/admin/forms";
 import { prisma } from "@/lib/db";
+import { rowId } from "@/lib/row-id";
 
 export const metadata: Metadata = { title: "Mahal" };
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const id = Number((await params).id);
-  const r = Number.isInteger(id)
+  const id = rowId((await params).id);
+  const r = id
     ? await prisma.region.findUnique({ where: { id }, include: { settlements: { orderBy: [{ sortOrder: "asc" }, { id: "asc" }] } } })
     : null;
   if (!r) notFound();

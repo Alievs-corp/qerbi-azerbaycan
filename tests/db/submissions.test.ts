@@ -17,7 +17,7 @@ vi.stubEnv("ADMIN_USERNAME", "admin");
 
 const { prisma } = await import("@/lib/db");
 const { createSession } = await import("@/lib/auth/session");
-const { submitMaterial, setSubmissionStatus } = await import("@/app/actions/submissions");
+const { submitMaterial, setSubmissionStatus, deleteSubmission } = await import("@/app/actions/submissions");
 const { resetDb } = await import("./helpers");
 
 const form = (over: Record<string, string> = {}) => {
@@ -81,5 +81,17 @@ describe("setSubmissionStatus", () => {
     expect((await prisma.submission.findFirstOrThrow()).status).toBe("derc_edildi");
     await setSubmissionStatus(s.id, "silindi").catch(() => {});
     expect((await prisma.submission.findFirstOrThrow()).status).toBe("derc_edildi");
+  });
+});
+
+describe("deleteSubmission", () => {
+  it("needs an admin session, then removes the submission", async () => {
+    await submitMaterial({}, form());
+    const s = await prisma.submission.findFirstOrThrow();
+    await expect(deleteSubmission(s.id)).rejects.toEqual(redirectTo("/admin/giris/"));
+    expect(await prisma.submission.count()).toBe(1);
+    await createSession("admin");
+    await expect(deleteSubmission(s.id)).rejects.toEqual(redirectTo("/admin/muracietler/"));
+    expect(await prisma.submission.count()).toBe(0);
   });
 });

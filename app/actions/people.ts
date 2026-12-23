@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { freeSlug, isUniqueViolation } from "@/lib/admin-actions";
+import { deletedFrom, savedAt } from "@/lib/admin-notice";
 import { requireAdmin } from "@/lib/auth/guard";
 import { prisma } from "@/lib/db";
 import { revalidateSite } from "@/lib/revalidate";
@@ -31,7 +32,7 @@ export async function createPerson(_prev: FormState, fd: FormData): Promise<Form
     throw e;
   }
   revalidateSite();
-  redirect(LIST);
+  redirect(savedAt(LIST));
 }
 
 export async function updatePerson(id: number, _prev: FormState, fd: FormData): Promise<FormState> {
@@ -50,12 +51,12 @@ export async function updatePerson(id: number, _prev: FormState, fd: FormData): 
     throw e;
   }
   revalidateSite();
-  redirect(LIST);
+  redirect(savedAt(LIST));
 }
 
 export async function deletePerson(id: number): Promise<void> {
   await requireAdmin();
   await prisma.person.deleteMany({ where: { id } });
   revalidateSite();
-  redirect(LIST);
+  redirect(deletedFrom(LIST));
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/db";
+import { azIncludes } from "@/lib/slug";
 import { withBase } from "@/lib/base";
 
 export const metadata: Metadata = { title: "Şəxsiyyətlər" };
@@ -8,11 +9,10 @@ export const dynamic = "force-dynamic";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").trim();
-  const people = await prisma.person.findMany({
-    where: q ? { name: { contains: q, mode: "insensitive" } } : undefined,
+  const people = (await prisma.person.findMany({
     orderBy: [{ sortOrder: "asc" }, { id: "asc" }],
     select: { id: true, name: true, years: true, image: true },
-  });
+  })).filter((p) => azIncludes(p.name, q));
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">

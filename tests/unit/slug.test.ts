@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { azSlug, uniqueSlug } from "@/lib/slug";
+import { azIncludes, azSlug, uniqueSlug } from "@/lib/slug";
 
 describe("azSlug", () => {
   it("transliterates capital İ to plain i (old site produced i-revan)", () => {
@@ -30,5 +30,13 @@ describe("uniqueSlug", () => {
     const taken = new Set<string>();
     expect(uniqueSlug("goyce", taken)).toBe("goyce");
     expect(taken.has("goyce")).toBe(true);
+  });
+});
+
+describe("azIncludes", () => {
+  it("finds a name however its i letters are typed", () => {
+    for (const q of ["İğdır", "IĞDIR", "iğdır", "igdir", ""]) expect(azIncludes("İğdır mahalı", q), q).toBe(true);
+    expect(azIncludes("Işıq", "ışıq")).toBe(true);
+    expect(azIncludes("Göyçə", "abaran")).toBe(false);
   });
 });

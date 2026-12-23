@@ -7,6 +7,7 @@ import { DeleteButton } from "@/components/admin/DeleteButton";
 import { villageFields } from "@/components/admin/forms";
 import { blocksToText } from "@/lib/blocks";
 import { prisma } from "@/lib/db";
+import { rowId } from "@/lib/row-id";
 import type { Block } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Kəndi redaktə et" };
@@ -14,7 +15,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string; sid: string }> }) {
   const { id, sid } = await params;
-  const s = Number.isInteger(Number(sid)) ? await prisma.settlement.findUnique({ where: { id: Number(sid) }, include: { region: true } }) : null;
+  const key = rowId(sid);
+  const s = key ? await prisma.settlement.findUnique({ where: { id: key }, include: { region: true } }) : null;
   if (!s || String(s.regionId) !== id) notFound();
   const body = s.body as Block[];
   // A body that only repeats the summary is shown empty, so the form matches what the admin typed.

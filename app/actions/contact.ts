@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { savedAt } from "@/lib/admin-notice";
 import { requireAdmin } from "@/lib/auth/guard";
 import { prisma } from "@/lib/db";
 import { revalidateSite } from "@/lib/revalidate";
@@ -13,5 +14,5 @@ export async function updateContact(_prev: FormState, fd: FormData): Promise<For
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
   await prisma.contact.upsert({ where: { id: 1 }, create: { id: 1, ...parsed.data }, update: parsed.data });
   revalidateSite();
-  redirect("/admin/elaqe/?saxlandi=1");
+  redirect(savedAt("/admin/elaqe/"));
 }

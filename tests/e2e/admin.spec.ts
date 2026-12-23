@@ -27,7 +27,7 @@ test("an article written in the panel appears on the site and disappears when de
   await page.getByLabel("Tariximiz").check();
   await page.locator("#body").fill("Sınaq üçün yazılmış qısa mətn.");
   await page.getByRole("button", { name: "Məqaləni yarat" }).click();
-  await expect(page).toHaveURL(/\/admin\/meqaleler\/$/);
+  await expect(page).toHaveURL(/\/admin\/meqaleler\/(\?.*)?$/);
 
   await page.goto("/meqaleler/test-meqalesi/");
   await expect(page.locator("h1")).toHaveText("Test məqaləsi");
@@ -37,7 +37,7 @@ test("an article written in the panel appears on the site and disappears when de
   await page.getByRole("link", { name: "Test məqaləsi", exact: true }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Məqaləni sil" }).click();
-  await expect(page).toHaveURL(/\/admin\/meqaleler\/$/);
+  await expect(page).toHaveURL(/\/admin\/meqaleler\/(\?.*)?$/);
   expect((await page.request.get("/meqaleler/test-meqalesi/")).status()).toBe(404);
 });
 

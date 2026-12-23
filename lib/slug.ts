@@ -14,6 +14,9 @@ export function azSlug(s: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+/** Whether `text` contains `query`, ignoring case and Azerbaijani letters (IĞDIR, iğdır and igdir all find İğdır). An empty query matches all. */
+export const azIncludes = (text: string, query: string): boolean => azSlug(text).includes(azSlug(query));
+
 /** Returns base, or base-2, base-3… if already taken; records the result in `taken`. */
 export function uniqueSlug(base: string, taken: Set<string>): string {
   let slug = base;

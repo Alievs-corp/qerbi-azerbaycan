@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { setSubmissionStatus } from "@/app/actions/submissions";
+import { deleteSubmission, setSubmissionStatus } from "@/app/actions/submissions";
+import { DeleteButton } from "@/components/admin/DeleteButton";
 import { prisma } from "@/lib/db";
+import { rowId } from "@/lib/row-id";
 import { STATUSES, type Status } from "@/lib/submission-rules";
 
 export const metadata: Metadata = { title: "Müraciət" };
 export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
-  const id = Number((await params).id);
-  const s = Number.isInteger(id) ? await prisma.submission.findUnique({ where: { id } }) : null;
+  const id = rowId((await params).id);
+  const s = id ? await prisma.submission.findUnique({ where: { id } }) : null;
   if (!s) notFound();
   const rows: [string, React.ReactNode][] = [
     ["Növ", s.kind],
@@ -23,7 +25,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   return (
     <>
       <p className="text-sm"><Link href="/admin/muracietler/" className="underline hover:text-teal">Müraciətlər</Link> / {s.name}</p>
-      <h1 className="mt-2 font-display text-4xl">{s.name}</h1>
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+        <h1 className="font-display text-4xl">{s.name}</h1>
+        <DeleteButton action={deleteSubmission.bind(null, s.id)} label="Müraciəti sil" confirmText={`"${s.name}" müraciəti silinsin? Bunu geri qaytarmaq olmur.`} />
+      </div>
       <p className="mt-2 text-ink/70">Status: <strong>{STATUSES[s.status as Status] ?? s.status}</strong></p>
 
       <dl className="mt-8 grid max-w-3xl gap-x-8 gap-y-3 sm:grid-cols-[10rem_1fr]">

@@ -1,18 +1,19 @@
 "use client";
 
-import { useId, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
 import { uploadImage } from "@/app/actions/upload";
 import { withBase } from "@/lib/base";
 import { ACCEPT_IMAGES, MAX_IMAGE_BYTES, UPLOAD_MESSAGES } from "@/lib/upload-rules";
 
-type Props = { name: string; defaultValue?: string; label?: string };
+type Props = { name: string; defaultValue?: string; label?: string; onPending?: (pending: boolean) => void };
 
-/** Image picker for admin forms: uploads on choose, previews, and keeps the URL in a hidden input named `name`. */
-export function ImageField({ name, defaultValue = "", label = "Şəkil" }: Props) {
+/** Image picker for admin forms: uploads on choose, previews, and keeps the URL in a hidden input named `name`. `onPending` lets the form hold back saving until the photo is in. */
+export function ImageField({ name, defaultValue = "", label = "Şəkil", onPending }: Props) {
   const [url, setUrl] = useState(defaultValue);
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
   const inputId = useId();
+  useEffect(() => onPending?.(pending), [pending, onPending]);
 
   function onChoose(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -22,7 +23,7 @@ export function ImageField({ name, defaultValue = "", label = "Şəkil" }: Props
     const fd = new FormData();
     fd.set("file", file);
     startTransition(async () => {
-      const res = await uploadImage(fd);
+      const res = await uploadImage(fd).catch(() => ({ url: undefined, error: UPLOAD_MESSAGES.failed }));
       if (res.url) {
         setUrl(res.url);
         setError("");

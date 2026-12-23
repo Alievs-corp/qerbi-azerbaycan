@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { deletedFrom, savedAt } from "@/lib/admin-notice";
 import { requireAdmin } from "@/lib/auth/guard";
 import { prisma } from "@/lib/db";
 import { freeSlug, isUniqueViolation } from "@/lib/admin-actions";
@@ -30,7 +31,7 @@ export async function createArticle(_prev: FormState, fd: FormData): Promise<For
     throw e;
   }
   revalidateSite();
-  redirect(LIST);
+  redirect(savedAt(LIST));
 }
 
 export async function updateArticle(id: number, _prev: FormState, fd: FormData): Promise<FormState> {
@@ -49,12 +50,12 @@ export async function updateArticle(id: number, _prev: FormState, fd: FormData):
     throw e;
   }
   revalidateSite();
-  redirect(LIST);
+  redirect(savedAt(LIST));
 }
 
 export async function deleteArticle(id: number): Promise<void> {
   await requireAdmin();
   await prisma.article.deleteMany({ where: { id } });
   revalidateSite();
-  redirect(LIST);
+  redirect(deletedFrom(LIST));
 }

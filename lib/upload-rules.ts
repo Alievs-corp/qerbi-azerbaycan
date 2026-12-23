@@ -5,5 +5,6 @@ export const ACCEPT_IMAGES = "image/jpeg,image/png,image/webp";
 export const UPLOAD_MESSAGES = {
   empty: "Şəkil seçilməyib",
   tooBig: "Şəkil 4 MB-dan böyük ola bilməz",
+  failed: "Şəkil yüklənmədi. Yenidən cəhd edin.",
   badType: "Yalnız JPG, PNG və ya WEBP şəkil yükləmək olar",
 } as const;

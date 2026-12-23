@@ -3,13 +3,14 @@
 import { redirect } from "next/navigation";
 import { verifyPassword } from "@/lib/auth/password";
 import { createSession, deleteSession } from "@/lib/auth/session";
-import { rateLimit } from "@/lib/rate-limit";
+import { clearLimit, rateLimit } from "@/lib/rate-limit";
 import { clientIp } from "@/lib/request";
 
 export type LoginState = { error?: string };
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  if (!rateLimit(`login:${await clientIp()}`, 5, 15 * 60_000)) {
+  const key = `login:${await clientIp()}`;
+  if (!rateLimit(key, 5, 15 * 60_000)) {
     return { error: "Çox cəhd edildi. 15 dəqiqə sonra yenidən yoxlayın." };
   }
   const username = String(formData.get("username") ?? "");
@@ -19,6 +20,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   if (!passwordOk || !process.env.ADMIN_USERNAME || username !== process.env.ADMIN_USERNAME) {
     return { error: "İstifadəçi adı və ya şifrə yanlışdır" };
   }
+  clearLimit(key);
   await createSession(username);
   redirect("/admin/");
 }

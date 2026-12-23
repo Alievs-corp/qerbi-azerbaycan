@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { freeSlug, isUniqueViolation } from "@/lib/admin-actions";
+import { deletedFrom, savedAt } from "@/lib/admin-notice";
 import { requireAdmin } from "@/lib/auth/guard";
 import { prisma } from "@/lib/db";
 import { revalidateSite } from "@/lib/revalidate";
@@ -36,7 +37,7 @@ export async function createRegion(_prev: FormState, fd: FormData): Promise<Form
     throw e;
   }
   revalidateSite();
-  redirect(regionPage(id));
+  redirect(savedAt(regionPage(id)));
 }
 
 export async function updateRegion(id: number, _prev: FormState, fd: FormData): Promise<FormState> {
@@ -55,7 +56,7 @@ export async function updateRegion(id: number, _prev: FormState, fd: FormData): 
     throw e;
   }
   revalidateSite();
-  redirect(regionPage(id));
+  redirect(savedAt(regionPage(id)));
 }
 
 export async function deleteRegion(id: number): Promise<FormState> {
@@ -63,7 +64,7 @@ export async function deleteRegion(id: number): Promise<FormState> {
   if (await prisma.settlement.count({ where: { regionId: id } })) return { errors: { form: "Əvvəlcə bu mahalın kəndlərini silin" } };
   await prisma.region.deleteMany({ where: { id } });
   revalidateSite();
-  redirect(LIST);
+  redirect(deletedFrom(LIST));
 }
 
 // ---- settlements (villages) ----
@@ -90,7 +91,7 @@ export async function createSettlement(regionId: number, _prev: FormState, fd: F
     throw e;
   }
   revalidateSite();
-  redirect(regionPage(regionId));
+  redirect(savedAt(regionPage(regionId)));
 }
 
 export async function updateSettlement(id: number, _prev: FormState, fd: FormData): Promise<FormState> {
@@ -111,7 +112,7 @@ export async function updateSettlement(id: number, _prev: FormState, fd: FormDat
     throw e;
   }
   revalidateSite();
-  redirect(regionPage(current.regionId));
+  redirect(savedAt(regionPage(current.regionId)));
 }
 
 export async function deleteSettlement(id: number): Promise<void> {
@@ -120,5 +121,5 @@ export async function deleteSettlement(id: number): Promise<void> {
   if (!current) redirect(LIST);
   await prisma.settlement.delete({ where: { id } });
   revalidateSite();
-  redirect(regionPage(current.regionId));
+  redirect(deletedFrom(regionPage(current.regionId)));
 }
