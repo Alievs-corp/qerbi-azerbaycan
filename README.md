@@ -27,6 +27,8 @@ npm run dev
 
 E2E testlər test bazasını (`DATABASE_URL_TEST`) yeniləyir, məzmunla doldurur, saytı `.next-e2e` qovluğuna build edir və 4173 portunda işə salır. Ona görə işləyən lokal serverə toxunmurlar.
 
+Bu yoxlamaların hamısı (lint və tiplərlə birlikdə) hər PR-da və `main`-ə push olunanda GitHub Actions-da işləyir: `.github/workflows/ci.yml`.
+
 ## İnternetə çıxarmaq
 
 Vercel + Neon üçün addım-addım təlimat: [docs/deploy.md](docs/deploy.md).
