@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# A throwaway database that lives only for the run, so it needs no password.
+env:
+  DATABASE_URL: postgresql://qerbi@localhost:5432/qerbi_test
+  DATABASE_URL_TEST: postgresql://qerbi@localhost:5432/qerbi_test
+
+jobs:
+  check:
+    name: Lint, types and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: qerbi
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: qerbi_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U qerbi" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run test:db
+
+  e2e:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: qerbi
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: qerbi_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U qerbi" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: test-results/
+          retention-days: 7
