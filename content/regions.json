@@ -1,0 +1,1413 @@
+[
+  {
+    "slug": "abaran",
+    "name": "Abaran",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=9"
+  },
+  {
+    "slug": "derecicek",
+    "name": "Dərəçiçək",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [
+      {
+        "slug": "derecicek",
+        "name": "Dərəçiçək",
+        "summary": "Dərəçiçək Əlibəy dağının ətəyində yerləşən qədim yaşayış məntəqələrindən biridir. Kəndin adı tarixi mənbələrdə 1728-ci ildən məlum",
+        "body": [
+          {
+            "type": "p",
+            "text": "Dərəçiçək Əlibəy dağının ətəyində yerləşən qədim yaşayış məntəqələrindən biridir. Kəndin adı tarixi mənbələrdə 1728-ci ildən məlum"
+          }
+        ],
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=16"
+      }
+    ],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=11"
+  },
+  {
+    "slug": "derekend-parcenis",
+    "name": "Dərəkənd-Parçenis",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=14"
+  },
+  {
+    "slug": "gernibasar",
+    "name": "Gərnibasar",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=3"
+  },
+  {
+    "slug": "goyce",
+    "name": "Göyçə",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [
+      {
+        "slug": "adiyaman",
+        "name": "Adıyaman",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=46"
+      },
+      {
+        "slug": "agbulaq",
+        "name": "Ağbulaq",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=30"
+      },
+      {
+        "slug": "agcakelkidi",
+        "name": "Ağcakəlkidi",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=57"
+      },
+      {
+        "slug": "agcaqala",
+        "name": "Ağcaqala",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=76"
+      },
+      {
+        "slug": "agkilse",
+        "name": "Ağkilsə",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=14"
+      },
+      {
+        "slug": "agkilse-2",
+        "name": "Ağkilsə",
+        "summary": "Göyçə mahalının qədim yaşayış məntəqələrindən olan Ağkilsə kəndi zəngin tarixi, özünəməxsus adət-ənənələri və",
+        "body": [
+          {
+            "type": "p",
+            "text": "Göyçə mahalının qədim yaşayış məntəqələrindən olan Ağkilsə kəndi zəngin tarixi, özünəməxsus adət-ənənələri və qədim abidələri ilə seçilir. Kəndin yaranması XVI əsrin əvvəllərinə, təxminən 1610-cu ilə aid edilir."
+          },
+          {
+            "type": "p",
+            "text": "Tarixi məlumatlara əsasən, Ağkilsənin əsasını Cənubi Azərbaycanın Ərdəbil və Sulduz bölgələrindən Göyçə mahalına köç edən Məşədi Xavərlilər tayfasından olan dörd qardaş qoyub. Bu ailənin nümayəndələri Göyçənin məşhur aşıq ənənələrinin daşıyıcılarından olan, Aşıq Ələsgərin mənsub olduğu Alməmmədlilər tayfası ilə qohumluq əlaqələri saxlayıblar."
+          },
+          {
+            "type": "p",
+            "text": "Rəvayətlərə görə, Məşədi Xavərlilər Cənubi Azərbaycan xanları ilə uzun müddət davam edən münaqişələrdən sonra doğma yurdlarını tərk edərək Göyçə mahalına üz tutublar. Onlar indiki Ağkilsə ərazisini özlərinə yaşayış yeri seçiblər. Burada qədim alban dövrünə aid kilsənin mövcudluğu yaşayış məntəqəsinin Ağkilsə adlandırılmasında mühüm rol oynayıb."
+          },
+          {
+            "type": "p",
+            "text": "Kəndin əsasını qoyan dörd qardaşdan biri olan Xavəroğlu Məhəmməd sonralar Ağkilsədən ayrılaraq Dərəçiçək (Razdan) rayonunun Təkəlik kəndinə köçüb və orada məskunlaşıb."
+          },
+          {
+            "type": "p",
+            "text": "Ağkilsə kəndi Basarkeçər rayonunun ərazisində, rayon mərkəzindən təxminən 12 kilometr şərqdə, düzənlik sahədə yerləşirdi. Kəndin coğrafi mövqeyi onu ətraf yaşayış məntəqələri ilə birləşdirirdi. Şərqdə Zərzibil kəndi ilə 2 kilometr, qərbdə Nərimanlı kəndi ilə 5 kilometr, şimalda Zod kəndi ilə 2 kilometr, cənubda isə Qaraqoyunlu kəndi ilə 4 kilometr məsafədə qonşuluq edirdi."
+          },
+          {
+            "type": "p",
+            "text": "Kəndin uzunluğu təxminən 1,5 kilometr, eni isə 500 metr təşkil edirdi. Ağkilsənin ümumi torpaq sahəsi 1521 hektar olub. Bunun 525 hektarı əkin sahələrindən, 996 hektarı isə biçənək və otlaq ərazilərindən ibarət idi. Sonuncu sahələrə Çalmalı yaylağı da daxil idi."
+          },
+          {
+            "type": "p",
+            "text": "Kəndin adının dəyişdirilməsi"
+          },
+          {
+            "type": "p",
+            "text": "Ağkilsə mövcud olduğu dövr ərzində iki dəfə ad dəyişikliyinə məruz qalıb. 1975-ci il yanvarın 3-dək yaşayış məntəqəsi tarixi Ağkilsə adını daşıyıb. Həmin tarixdən etibarən kənd Azad adlandırılıb. Bu ad 1988-ci ilin dekabrınadək istifadə olunub. Ad dəyişikliyi bölgədə həyata keçirilən antitürk siyasətinin nəticələrindən biri kimi qiymətləndirilir."
+          },
+          {
+            "type": "p",
+            "text": "Bununla belə, kəndin tarixi yaddaşında türk mənşəli yer adları, qədim yurd yerləri, bulaqlar və digər coğrafi adlar özünəməxsus yer tuturdu. Bu toponimlər Ağkilsənin keçmişi, əhalisinin məişəti və bölgənin tarixi coğrafiyası haqqında mühüm məlumatlar daşıyır."
+          },
+          {
+            "type": "p",
+            "text": "Tarixi və dini abidələri"
+          },
+          {
+            "type": "p",
+            "text": "Ağkilsə kəndi qədim tarixi abidələri ilə də diqqəti cəlb edirdi. Kəndin mərkəzində yerləşən alban kilsəsi bu baxımdan xüsusi əhəmiyyət daşıyırdı. Tarixi III–V əsrlərə aid edilən kilsənin 1254-cü ildə Əhməd Xoca adlı türk xeyriyyəçisi tərəfindən təmir olunduğu bildirilir. Kiçik giriş qapısının üzərindəki daş kitabədə qrabar əlifbası ilə yazılmış mətnin olduğu qeyd edilir."
+          },
+          {
+            "type": "p",
+            "text": "Kitabənin oxunmasının çətinliyi uzun müddət onun mənşəyi ətrafında mübahisələrə səbəb olub. Kilsənin tarixi ilə bağlı məsələnin aydınlaşdırılması üçün 1958-ci ildə Basarkeçər Rayon Xalq Deputatları Soveti İcraiyyə Komitəsinin sədri vəzifəsində çalışmış, Ağkilsə sakini və Göyçənin tanınmış el ağsaqqalı Bilal Məmmədov təşəbbüs göstərib. O, kitabənin araşdırılması məqsədilə İrəvandan alban tarixi və yazısı üzrə mütəxəssis dəvət edib."
+          },
+          {
+            "type": "p",
+            "text": "Məlumata görə, Zod qızıl mədəninin direktoru və Brest qalasının müdafiəçisi olmuş Samvel Matevosiyanın da iştirak etdiyi komissiya kitabəni araşdırıb və onun alban irsi ilə əlaqəli olduğunu təsdiqləyib."
+          },
+          {
+            "type": "p",
+            "text": "Kəndin digər mühüm dini abidələri sırasında Dədə Ələsgərin qəbirüstü abidəsi və XIX əsrin sonlarında Hacılar tayfasının nümayəndələri tərəfindən inşa edilmiş məscid də var idi. Bu abidələr Ağkilsənin dini-mədəni həyatının və tarixi yaddaşının mühüm nümunələri sayılırdı."
+          },
+          {
+            "type": "p",
+            "text": "Qədim yurd yerləri və toponimlər"
+          },
+          {
+            "type": "p",
+            "text": "Ağkilsənin ətrafı təbii gözəllikləri, bulaqları, dərələri və qədim yaşayış məkanları ilə zəngin idi. Kənd sakinlərinin yaddaşında qorunan belə yerlərdən Səhnəbani bulağı (Böyük bulaq), Mehdi bulağı, Döş bulağı, Hallaclı yurdu, Bəzirxana bulağı, Qumlu bulaq, Bəşir düşən dərə, Dərə yurdu, Yelvə dərəsi, Axund təpəsi, Daşlı güney, Qalaq daşları və Sarı xəndək xüsusi qeyd olunur."
+          },
+          {
+            "type": "p",
+            "text": "Bu adlar təkcə coğrafi məkanları deyil, həm də kəndin keçmişini, burada yaşamış insanların həyat tərzini və nəsillərdən-nəsillərə ötürülən yaddaşı əks etdirirdi."
+          },
+          {
+            "type": "p",
+            "text": "Sarı xəndək adlanan ərazidə aparılmış arxeoloji qazıntılar zamanı üç və dörd mərtəbəli qəbir konstruksiyalarının aşkar edildiyi bildirilir. Bu tapıntılar ərazinin qədim tarixinin öyrənilməsi baxımından maraq doğurur."
+          },
+          {
+            "type": "p",
+            "text": "Ağkilsənin iqtisadi və məişət həyatında su dəyirmanları da mühüm rol oynayıb. Müxtəlif dövrlərdə kənddə həm yerli sakinlərə, həm də ətraf kəndlərin əhalisinə xidmət göstərən su ilə işləyən üç un dəyirmanı fəaliyyət göstərib."
+          },
+          {
+            "type": "p",
+            "text": "Ağkilsə yalnız coğrafi ad və yaşayış məntəqəsi deyildi. Bura nəsillərin xatirələrinin, qədim toponimlərin, dini abidələrin, el sənətinin və zəngin mədəni irsin yaşadığı bir yurd idi. Kəndin tarixi, onun sakinlərinin keçmişi və bu gün yaddaşlarda qorunan adları Göyçə mahalının ümumi tarixi-mədəni mənzərəsinin ayrılmaz hissəsidir."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=87"
+      },
+      {
+        "slug": "altuntaxt",
+        "name": "Altuntaxt",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=29"
+      },
+      {
+        "slug": "azadkaha",
+        "name": "Azadkaha",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=23"
+      },
+      {
+        "slug": "basarkecer",
+        "name": "Basarkeçər",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=70"
+      },
+      {
+        "slug": "bedeli",
+        "name": "Bədəli",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=28"
+      },
+      {
+        "slug": "bedkal",
+        "name": "Bədkal",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=21"
+      },
+      {
+        "slug": "boyuk-daye",
+        "name": "Böyük Dayə",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=36"
+      },
+      {
+        "slug": "boyuk-ordek",
+        "name": "Böyük Ördək",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=4"
+      },
+      {
+        "slug": "boyuk-yengice",
+        "name": "Böyük Yengicə",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=42"
+      },
+      {
+        "slug": "bugdayitepe",
+        "name": "Buğdayitəpə",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=9"
+      },
+      {
+        "slug": "buzxana",
+        "name": "Buzxana",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=25"
+      },
+      {
+        "slug": "camalgol",
+        "name": "Camalgöl",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=2"
+      },
+      {
+        "slug": "canqur",
+        "name": "Canqur",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=45"
+      },
+      {
+        "slug": "canqurtaran",
+        "name": "Canqurtaran",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=38"
+      },
+      {
+        "slug": "ceten",
+        "name": "Çətən",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=82"
+      },
+      {
+        "slug": "cil",
+        "name": "Cil",
+        "summary": "Cil kəndi Krasnoselo (indiki Çəmbərək) rayonunu Vardenis rayonundan ayıran ilk yaşayış məntəqəsidir. Tarixi mə",
+        "body": [
+          {
+            "type": "p",
+            "text": "Cil kəndi Krasnoselo (indiki Çəmbərək) rayonunu Vardenis rayonundan ayıran ilk yaşayış məntəqəsidir. Tarixi mənbələrdə kəndin XII əsrdə salındığı qeyd olunur."
+          },
+          {
+            "type": "p",
+            "text": "Cil – İrəvan quberniyasının Yeni Bayazid qəzasında, indiki Ermənistan Respublikasının Çəmbərək (Krasnoselo) rayonunda yerləşən kənddir. Rayon mərkəzindən 28 kilometr cənub-şərqdə, Göyçə gölünün sahilində yerləşir. Kənd Qafqazın 5 verstlik xəritəsində də qeydə alınmışdır. F. Kırzıoğlu kəndin adını «Cilkəndi» formasında göstərmişdir."
+          },
+          {
+            "type": "p",
+            "text": "31 dekabr 1937-ci ildə Çəmbərək rayonu yaradılana qədər Cil kəndi Vardenis rayonunun inzibati ərazisinə daxil olmuşdur. Tarixi mənbələrdə yaşayış məntəqəsinin XII əsrdə salındığı bildirilir."
+          },
+          {
+            "type": "p",
+            "text": "Cil toponiminin mənşəyi"
+          },
+          {
+            "type": "p",
+            "text": "«Cil» toponimi Azərbaycan dilində torpağın səthini örtən süpürgəvari ot mənasında işlənən «cil» sözü əsasında yaranmışdır. Bu söz Qazax dialektində otun bir növünü, Naxçıvan dialektində isə ağacın kökünü ifadə edir."
+          },
+          {
+            "type": "p",
+            "text": "Cil otu əsasən bataqlıq ərazilərdə bitir və kökündə aşı maddəsi olur. Toponim bitki adı ilə bağlı olduğuna görə fitotoponim hesab edilir. Quruluş etibarilə sadə toponimdir."
+          },
+          {
+            "type": "p",
+            "text": "Beləliklə, Cil kəndinin adı ərazinin təbii-bitki örtüyü ilə əlaqədar yaranmış Azərbaycan mənşəli toponimlərdəndir."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=88"
+      },
+      {
+        "slug": "deli-agacan",
+        "name": "Dəli Ağacan",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=74"
+      },
+      {
+        "slug": "delikdas",
+        "name": "Dəlikdaş",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=39"
+      },
+      {
+        "slug": "deliqardas",
+        "name": "Dəliqardaş",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=22"
+      },
+      {
+        "slug": "diger-agkilsa",
+        "name": "Digər Ağkilsa",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=34"
+      },
+      {
+        "slug": "diger-kesiskend",
+        "name": "Digər Keşişkənd",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=71"
+      },
+      {
+        "slug": "dilenci",
+        "name": "Dilənçi",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=41"
+      },
+      {
+        "slug": "dilican",
+        "name": "Dilican",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=10"
+      },
+      {
+        "slug": "doyurek",
+        "name": "Döyürək",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=60"
+      },
+      {
+        "slug": "elkovas",
+        "name": "Əlkovas",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=19"
+      },
+      {
+        "slug": "emirkend",
+        "name": "Əmirkənd",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=26"
+      },
+      {
+        "slug": "emiryar",
+        "name": "Əmiryar",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=33"
+      },
+      {
+        "slug": "erdanuc",
+        "name": "Ərdanuc",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=83"
+      },
+      {
+        "slug": "eyrice",
+        "name": "Əyriçə",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=85"
+      },
+      {
+        "slug": "goldek",
+        "name": "Göldək",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=81"
+      },
+      {
+        "slug": "golkend",
+        "name": "Gölkənd",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=35"
+      },
+      {
+        "slug": "gor",
+        "name": "Gör",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=11"
+      },
+      {
+        "slug": "gorucuoren",
+        "name": "Görüçüören",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=31"
+      },
+      {
+        "slug": "goyrenis",
+        "name": "Göyrənis",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=50"
+      },
+      {
+        "slug": "horaduz",
+        "name": "Horaduz",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=1"
+      },
+      {
+        "slug": "ilanli",
+        "name": "İlanlı",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=64"
+      },
+      {
+        "slug": "irekend",
+        "name": "İrəkənd",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=63"
+      },
+      {
+        "slug": "iynedir",
+        "name": "İynədir",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=40"
+      },
+      {
+        "slug": "karcan",
+        "name": "Karçan",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=55"
+      },
+      {
+        "slug": "kediqarabulaq",
+        "name": "Kediqarabulaq",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=66"
+      },
+      {
+        "slug": "kesiskend",
+        "name": "Keşişkənd",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=24"
+      },
+      {
+        "slug": "kesiskend-2",
+        "name": "Keşişkənd",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=65"
+      },
+      {
+        "slug": "kemendbulaq",
+        "name": "Kəməndbulaq",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=8"
+      },
+      {
+        "slug": "kenizek",
+        "name": "Kənizək",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=17"
+      },
+      {
+        "slug": "kicik-daye",
+        "name": "Kiçik Dayə",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=37"
+      },
+      {
+        "slug": "kicik-ordek",
+        "name": "Kiçik Ördək",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=5"
+      },
+      {
+        "slug": "kicik-yenice",
+        "name": "Kiçik Yenicə",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=48"
+      },
+      {
+        "slug": "kolani",
+        "name": "Kolanı",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=20"
+      },
+      {
+        "slug": "mereq",
+        "name": "Mərəq",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=77"
+      },
+      {
+        "slug": "mezre",
+        "name": "Məzrə",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=78"
+      },
+      {
+        "slug": "nahdam",
+        "name": "Nahdam",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=61"
+      },
+      {
+        "slug": "qalaciq",
+        "name": "Qalaçıq",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=12"
+      },
+      {
+        "slug": "qaracubuq",
+        "name": "Qaraçubuq",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=79"
+      },
+      {
+        "slug": "qaradeli",
+        "name": "Qaradəli",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=3"
+      },
+      {
+        "slug": "qarakilse",
+        "name": "Qarakilsə",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=27"
+      },
+      {
+        "slug": "qarakoynek",
+        "name": "Qaraköynək",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=54"
+      },
+      {
+        "slug": "qaraoren",
+        "name": "Qaraören",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=13"
+      },
+      {
+        "slug": "qazanci",
+        "name": "Qazançı",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=59"
+      },
+      {
+        "slug": "qazanliqdere",
+        "name": "Qazanlıqdərə",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=44"
+      },
+      {
+        "slug": "qirxbulaq",
+        "name": "Qırxbulaq",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=69"
+      },
+      {
+        "slug": "qizilca",
+        "name": "Qızılca",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=56"
+      },
+      {
+        "slug": "qizildas",
+        "name": "Qızıldaş",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=32"
+      },
+      {
+        "slug": "qizilkilse",
+        "name": "Qızılkilsə",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=67"
+      },
+      {
+        "slug": "qiziloren-ovudoyrat",
+        "name": "Qızılören (Övüdoyrat)",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=15"
+      },
+      {
+        "slug": "qiziltepe",
+        "name": "Qızıltəpə",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=53"
+      },
+      {
+        "slug": "quscu",
+        "name": "Quşçu",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=73"
+      },
+      {
+        "slug": "sahacci",
+        "name": "Şahaççı",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=6"
+      },
+      {
+        "slug": "sahnezer",
+        "name": "Şahnəzər",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=84"
+      },
+      {
+        "slug": "salameleyk",
+        "name": "Salaməleyk",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=49"
+      },
+      {
+        "slug": "siyaqud",
+        "name": "Siyaqud",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=51"
+      },
+      {
+        "slug": "solaq",
+        "name": "Solaq",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=72"
+      },
+      {
+        "slug": "soyudlu",
+        "name": "Söyüdlü",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=68"
+      },
+      {
+        "slug": "uzunxac",
+        "name": "Uzunxaç",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=47"
+      },
+      {
+        "slug": "vanevan",
+        "name": "Vanevan",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=52"
+      },
+      {
+        "slug": "vardenis",
+        "name": "Vardenis",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=7"
+      },
+      {
+        "slug": "velikend",
+        "name": "Vəlikənd",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=58"
+      },
+      {
+        "slug": "virs-derbend",
+        "name": "Virs (Dərbənd)",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=43"
+      },
+      {
+        "slug": "xac",
+        "name": "Xaç",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=16"
+      },
+      {
+        "slug": "xatun",
+        "name": "Xatun",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=75"
+      },
+      {
+        "slug": "yalaqli",
+        "name": "Yalaqlı",
+        "summary": "Tarixi Məzrə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Məzrə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=62"
+      },
+      {
+        "slug": "zar",
+        "name": "Zar",
+        "summary": "Tarixi Göyçə nahiyəsi kəndi.",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi Göyçə nahiyəsi kəndi."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=18"
+      },
+      {
+        "slug": "zod",
+        "name": "Zod",
+        "summary": "Zod — Göyçə mahalının Basarkeçər rayonunda yerləşən qədim yaşayış məntəqəsidir. Kənd rayon mərkəzindən 9 km şə",
+        "body": [
+          {
+            "type": "p",
+            "text": "Tarixi adları: Zod; 3 aprel 1991-ci il tarixli qərarla adı Sotk olaraq dəyişdirilib."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12&settlement=80"
+      }
+    ],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=12"
+  },
+  {
+    "slug": "korpubasar",
+    "name": "Körpübasar",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=5"
+  },
+  {
+    "slug": "qirxbulaq",
+    "name": "Qırxbulaq",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı, 1827-ci il ərəfəsində inzibati-ərazi bölgüsü.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=1"
+  },
+  {
+    "slug": "seyidli-agsaqqalli",
+    "name": "Seyidli-Ağsaqqallı",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=10"
+  },
+  {
+    "slug": "seedli",
+    "name": "Səədli",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=8"
+  },
+  {
+    "slug": "serdarabad",
+    "name": "Sərdarabad",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=6"
+  },
+  {
+    "slug": "serur",
+    "name": "Şərur",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=13"
+  },
+  {
+    "slug": "surmeli",
+    "name": "Sürməli",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=15"
+  },
+  {
+    "slug": "talin",
+    "name": "Talın",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [
+      {
+        "slug": "talin",
+        "name": "Talin",
+        "summary": "Talın rayonu — Ermənistan SSR-də 1930-cu il sentyabrın 9-da yaradılmış inzibati rayonlardan biri olmuşdur. Ray",
+        "body": [
+          {
+            "type": "p",
+            "text": "Talın rayonu — Ermənistan SSR-də 1930-cu il sentyabrın 9-da yaradılmış inzibati rayonlardan biri olmuşdur. Rayonun ərazisi 1288 km², inzibati mərkəzi Yuxarı Talın qəsəbəsi idi. Rayon mərkəzindən İrəvan şəhərinə qədər məsafə 74 km təşkil edirdi."
+          },
+          {
+            "type": "p",
+            "text": "Rayon ərazisinin bir hissəsindən Arpaçay (sonradan Axuryan adlandırılıb) axır. Alagöz dağının bir hissəsi və Qaraburun yaylası da Talın rayonunun ərazisinə daxildir."
+          },
+          {
+            "type": "p",
+            "text": "Tarixi yer adlarının dəyişdirilməsi"
+          },
+          {
+            "type": "p",
+            "text": "Ermənistan SSR Ali Soveti Rəyasət Heyətinin müxtəlif fərmanları ilə Talın rayonu ərazisində yerləşən bir sıra qədim türk mənşəli yaşayış məntəqələrinin adları dəyişdirilmişdir."
+          },
+          {
+            "type": "p",
+            "text": "1918-ci il hadisələri"
+          },
+          {
+            "type": "p",
+            "text": "Quldərviş kəndi"
+          },
+          {
+            "type": "p",
+            "text": "1918-ci ildə Quldərviş kəndinin 400 nəfərdən artıq azərbaycanlı sakini işgəncələrlə öldürülmüşdür. Sağ qalan əhali dağ yolları ilə Türkiyənin müxtəlif vilayətlərinə qaçmağa məcbur olmuşdur. Hadisələrdən sonra kəndə ermənilər yerləşmişlər."
+          },
+          {
+            "type": "p",
+            "text": "Əkərək kəndi"
+          },
+          {
+            "type": "p",
+            "text": "1918-ci ilədək Əkərək kəndində 670 nəfər əhali yaşayırdı. Daşnak hökumətinin təşviqi ilə silahlı dəstələr kəndi dağıtmış, əhalinin böyük hissəsini qətlə yetirmişdir. Sağ qalan sakinlər Türkiyəyə qaçmağa məcbur olmuş, qaçqınların bir qismi yolda həlak olmuşdur. Sonradan kəndə ermənilər yerləşdirilmiş, kəndin azərbaycanlı əhalisinin sonrakı taleyi barədə məlumat əldə edilməmişdir."
+          }
+        ],
+        "status": "Yoxlanılıb",
+        "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=7&settlement=86"
+      }
+    ],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=7"
+  },
+  {
+    "slug": "vedibasar",
+    "name": "Vedibasar",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=4"
+  },
+  {
+    "slug": "zengibasar",
+    "name": "Zəngibasar",
+    "summary": "İrəvan xanlığının tarixi mahallarından biri.",
+    "source": "Mənbə: Prezident Kitabxanası — İrəvan xanlığı.",
+    "settlements": [],
+    "sourceUrl": "https://qerbiazerbaycan.az/pages/mahallar.php?region=2"
+  }
+]

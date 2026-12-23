@@ -1,0 +1,107 @@
+{
+  "slug": "menbeler",
+  "eyebrow": "QƏRBİ AZƏRBAYCAN PORTALI",
+  "title": "Mənbələr və istinadlar",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Tarixi məlumatların etibarlı əsasları"
+    },
+    {
+      "type": "p",
+      "text": "Portalda təqdim olunan tarixi məlumatların mənbələrinin göstərilməsi, sənədlərin yoxlanılması və elmi istinadların qorunması əsas prinsiplərimizdəndir."
+    },
+    {
+      "type": "h2",
+      "text": "İstifadə olunan mənbələrin istiqamətləri"
+    },
+    {
+      "type": "h3",
+      "text": "Tarixi arxiv sənədləri"
+    },
+    {
+      "type": "p",
+      "text": "Dövlət və digər arxivlərdə saxlanılan sənədlər, rəsmi yazışmalar, siyahıyaalma materialları və tarixi qeydlər."
+    },
+    {
+      "type": "h3",
+      "text": "Tarixi kitablar və nəşrlər"
+    },
+    {
+      "type": "p",
+      "text": "Qərbi Azərbaycanın tarixi, coğrafiyası, yaşayış məntəqələri və mədəni irsi haqqında nəşr olunmuş kitablar və elmi əsərlər."
+    },
+    {
+      "type": "h3",
+      "text": "Tarixi xəritələr"
+    },
+    {
+      "type": "p",
+      "text": "Müxtəlif dövrlərə aid coğrafi xəritələr, yaşayış məntəqələrinin adları və inzibati bölgüləri əks etdirən materiallar."
+    },
+    {
+      "type": "h3",
+      "text": "Elmi məqalələr və tədqiqatlar"
+    },
+    {
+      "type": "p",
+      "text": "Tarixçilərin, coğrafiyaşünasların və digər tədqiqatçıların elmi məqalələri, dissertasiyaları və araşdırmaları."
+    },
+    {
+      "type": "h3",
+      "text": "Foto və video materiallar"
+    },
+    {
+      "type": "p",
+      "text": "Tarixi yaşayış məntəqələrini, ailə tarixlərini, memarlıq nümunələrini və mədəni irsi əks etdirən görüntülər."
+    },
+    {
+      "type": "h3",
+      "text": "Şifahi tarix və ailə xatirələri"
+    },
+    {
+      "type": "p",
+      "text": "Kənd sakinlərinin, ailə üzvlərinin və hadisələrin şahidlərinin təqdim etdiyi xatirələr, müsahibələr və məlumatlar."
+    },
+    {
+      "type": "h2",
+      "text": "Mənbələrə yanaşma prinsiplərimiz"
+    },
+    {
+      "type": "li",
+      "text": "İmkan daxilində hər materialın ilkin mənbəyi göstərilir."
+    },
+    {
+      "type": "li",
+      "text": "Kitab və elmi nəşrlərin müəllifi, adı və nəşr məlumatları qeyd edilir."
+    },
+    {
+      "type": "li",
+      "text": "Arxiv sənədləri üzrə arxiv, fond, siyahı və iş məlumatları göstərilir."
+    },
+    {
+      "type": "li",
+      "text": "Şifahi xatirələr ayrıca qeyd olunur və arxiv sənədi kimi təqdim edilmir."
+    },
+    {
+      "type": "li",
+      "text": "Mənbəyi müəyyən edilməyən məlumatlar təsdiqlənmiş fakt kimi təqdim olunmur."
+    },
+    {
+      "type": "li",
+      "text": "Tarixi məlumatlar mümkün olduqda bir neçə mənbə əsasında müqayisə edilir."
+    },
+    {
+      "type": "h2",
+      "text": "Sizdə tarixi mənbə varmı?"
+    },
+    {
+      "type": "p",
+      "text": "Köhnə kitab, sənəd, xəritə, fotoşəkil və ya ailə arxivinizdə qorunan tarixi məlumatları bizimlə paylaşa bilərsiniz."
+    },
+    {
+      "type": "p",
+      "text": "Ana səhifəyə qayıt"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Prose } from "@/components/Prose";
+import { PhotoBackdrop } from "@/components/PhotoBackdrop";
+import { PillButton } from "@/components/PillButton";
+import { StickyPhoto } from "@/components/StickyPhoto";
+import { withBase } from "@/lib/base";
+import { getRegion, getRegions, getSettlement } from "@/lib/content";
+import { shareImage } from "@/lib/site";
+import { Letters } from "@/components/Letters";
+
+export const dynamicParams = true;
+export const generateStaticParams = async () =>
+  (await getRegions()).flatMap((r) => r.settlements.map((s) => ({ region: r.slug, settlement: s.slug })));
+
+type Params = { params: Promise<{ region: string; settlement: string }> };
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { region, settlement } = await params;
+  const s = await getSettlement(region, settlement);
+  return s ? { title: `${s.name} kəndi`, description: s.summary, ...shareImage(s.image) } : {};
+}
+
+export default async function Page({ params }: Params) {
+  const { region: rs, settlement: ss } = await params;
+  const region = await getRegion(rs);
+  const s = await getSettlement(rs, ss);
+  if (!region || !s) notFound();
+  const onlySummary = s.body.length === 0 || (s.body.length === 1 && s.body[0].text === s.summary);
+  return (
+    <article>
+      <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
+        <PhotoBackdrop name="dereleyez" hero />
+        <div className="mx-auto max-w-[90rem]">
+          <p data-reveal="rise" data-shown="" className="caps text-bone/90">
+            <Link href="/mahallar/" className="transition-colors duration-300 hover:text-amber">Mahallar</Link> /{" "}
+            <Link href={`/mahallar/${region.slug}/`} className="transition-colors duration-300 hover:text-amber">{region.name}</Link> / {s.name}
+          </p>
+          <h1 data-reveal="letters" aria-label={s.name} data-shown="" className="hero-title mt-8"><Letters text={s.name} /></h1>
+          {s.status && <p data-reveal="rise" data-shown="" className="chip mt-6 [--delay:300ms] border-amber/60 text-amber">Məlumatın statusu: {s.status}</p>}
+        </div>
+      </header>
+      <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${s.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
+        {s.image && (
+          <StickyPhoto title={s.name} note={region.name}>
+            <img src={withBase(s.image)} alt={s.name} className="h-auto max-h-[70vh] w-full rounded object-contain md:max-h-[calc(100dvh-14rem)]" />
+          </StickyPhoto>
+        )}
+        <div className="max-w-[68ch]">
+          {onlySummary ? <p data-reveal="rise" className="text-xl">{s.summary}</p> : <Prose blocks={s.body} className="text-[1.1rem] leading-[1.8]" />}
+          <div className="mt-14 border-t border-bone/25 pt-8">
+            <p data-reveal="rise" className="text-2xl font-medium uppercase">{s.name} haqqında məlumatınız var?</p>
+            <p data-reveal="rise" className="mt-3 text-bone/80">Kəndin tarixi, köhnə fotoşəkillər, ailə xatirələri və sənədlər bu səhifəni tamamlayacaq.</p>
+            <PillButton href="/material-gonder/" className="mt-6">Material göndər →</PillButton>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

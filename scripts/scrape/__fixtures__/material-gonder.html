@@ -1,0 +1,80 @@
+?>
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Öz kəndinin tarixini yaşat | Qərbi Azərbaycan</title>
+<meta name="description" content="Qərbi Azərbaycan kəndlərinin tarixini, ailə xatirələrini, köhnə fotoları və tarixi sənədləri bizimlə paylaşın.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#20352f;font-family:Arial,sans-serif}
+.header{background:#102e29;padding:22px 15px;text-align:center;color:#fff}
+.container{max-width:850px;margin:45px auto;padding:0 18px}
+.intro{text-align:center;margin-bottom:30px}
+.intro small{color:#b48b43;font-weight:bold;letter-spacing:2px}
+h1{font-family:Georgia,serif;font-size:36px;margin:15px 0}
+.intro p{color:#68756e;line-height:1.8}
+.form-box{background:white;padding:35px;border-radius:12px;box-shadow:0 5px 25px #0000000c}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{margin-bottom:20px}.field.full{grid-column:1/-1}
+label{display:block;font-weight:bold;margin-bottom:9px;font-size:14px}
+input,select,textarea{width:100%;padding:14px;border:1px solid #d8ddd8;border-radius:6px;font-size:15px;background:#fff}
+textarea{min-height:160px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #d5b36d;border-color:#b48b43}
+.upload{border:2px dashed #d5c8a7;padding:25px;border-radius:8px;background:#faf9f5}
+.upload small{display:block;color:#778078;margin-top:10px;line-height:1.6}
+button{background:#b48b43;color:white;border:0;padding:17px 25px;width:100%;border-radius:6px;font-size:16px;font-weight:bold;cursor:pointer}
+button:hover{background:#967036}
+.notice{padding:16px;margin-bottom:22px;border-radius:6px;line-height:1.6}
+.success{background:#e3f5e9;color:#176335}.error{background:#fbe6e6;color:#9b2525}
+.footer{text-align:center;background:#102e29;color:#fff;padding:25px;font-size:13px}
+.consent{display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.consent input{width:auto;margin-top:3px;flex:0 0 auto}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-box{padding:22px 16px}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="header"><strong>QƏRBİ AZƏRBAYCAN</strong><br><small>Tariximiz · Yaddaşımız · İrsimiz</small></div>
+<div class="container">
+    <div class="intro">
+        <small>ORTAQ TARİXİMİZİ QORUYAQ</small>
+        <h1>Öz kəndinin tarixini yaşat</h1>
+        <p>Hər kəndin bir tarixi, hər ailənin bir xatirəsi var. Öz kəndinizin tarixini, köhnə fotoşəkilləri, ailə xatirələrini və tarixi sənədləri bizimlə paylaşın. Gələcək nəsillər üçün bu irsi birlikdə qoruyaq.</p>
+    </div>
+    <div class="form-box">
+                
+        <form method="POST" action="" enctype="multipart/form-data">
+            <input type="hidden" name="token" value="9f6e11746f3679346054b6d81c87dfc14303f1c149679d462cc73d35e8537378">
+            <div style="position:absolute;left:-9999px" aria-hidden="true">
+                <label>Bu xananı boş saxlayın</label><input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="form-grid">
+                <div class="field"><label>Adınız və soyadınız *</label><input type="text" name="name" required maxlength="150" placeholder="Ad və soyad"></div>
+                <div class="field"><label>Telefon nömrəsi</label><input type="tel" name="phone" maxlength="50" placeholder="+994 XX XXX XX XX"></div>
+                <div class="field"><label>E-poçt ünvanınız *</label><input type="email" name="email" required maxlength="254" placeholder="example@gmail.com"></div>
+                <div class="field"><label>Kəndinizin adı *</label><input type="text" name="village" required maxlength="150" placeholder="Doğulduğunuz kənd"></div>
+                <div class="field full"><label>Mahal / Rayon</label><input type="text" name="district" maxlength="150" placeholder="Mahalın və ya rayonun adı"></div>
+                <div class="field full">
+                    <label>Hansı materialı göndərirsiniz? *</label>
+                    <select name="category" required>
+                        <option value="">Seçin</option><option value="Kənd tarixi">Kəndin tarixi</option>
+                        <option value="Ailə xatirələri">Ailə xatirələri</option><option value="Köhnə fotoşəkillər">Köhnə fotoşəkillər</option>
+                        <option value="Tarixi sənədlər">Tarixi sənədlər</option><option value="Tarixi xəritələr">Tarixi xəritələr</option>
+                        <option value="Şəxsiyyətlər">Tarixi şəxsiyyətlər</option><option value="Digər">Digər</option>
+                    </select>
+                </div>
+                <div class="field full"><label>Tarixi məlumat və xatirələriniz *</label><textarea name="message" required maxlength="15000" placeholder="Kəndiniz, ailəniz, babalarınız, tarixi hadisələr və xatirələr haqqında məlumat yazın..."></textarea></div>
+                <div class="field full"><label>Foto və sənədləri əlavə edin</label><div class="upload">
+                    <input type="file" name="files[]" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx">
+                    <small>JPG, PNG, WEBP, PDF, DOC, DOCX formatları. Maksimum 5 fayl, hər biri 5 MB. Ümumi ölçü maksimum 12 MB.</small>
+                </div></div>
+                <div class="field full"><label class="consent"><input type="checkbox" name="consent" value="1" required><span>Göndərdiyim materialların tarixi irsin qorunması məqsədilə redaksiya tərəfindən yoxlanılmasına və əlaqə üçün istifadə edilməsinə razıyam.</span></label></div>
+                <div class="field full"><button type="submit">MATERİALI GÖNDƏR →</button></div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="footer">© 2026 Qərbi Azərbaycan — Tariximiz, yaddaşımız, irsimiz.</div>
+</body>
+</html>

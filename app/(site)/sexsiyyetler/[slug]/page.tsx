@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { initials } from "@/components/PersonCard";
+import { PhotoBackdrop } from "@/components/PhotoBackdrop";
+import { Prose } from "@/components/Prose";
+import { StickyPhoto } from "@/components/StickyPhoto";
+import { withBase } from "@/lib/base";
+import { getPeople, getPerson } from "@/lib/content";
+import { shareImage } from "@/lib/site";
+import { Letters } from "@/components/Letters";
+
+export const dynamicParams = true;
+export async function generateStaticParams() {
+  return (await getPeople()).map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = await getPerson((await params).slug);
+  return p ? { title: p.name, description: p.body[0]?.text.slice(0, 160), ...shareImage(p.image) } : {};
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const person = await getPerson((await params).slug);
+  if (!person) notFound();
+  return (
+    <article>
+      <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
+        <PhotoBackdrop name="zengezur" hero />
+        <div className="mx-auto max-w-[90rem]">
+          <Link data-reveal="rise" data-shown="" href="/sexsiyyetler/" className="btn-line">← Bütün şəxsiyyətlər</Link>
+          <h1 data-reveal="letters" aria-label={person.name} data-shown="" className="hero-title mt-8 max-w-6xl"><Letters text={person.name} /></h1>
+          {person.years && <p data-reveal="rise" data-shown="" className="chip mt-6 [--delay:300ms]">{person.years}</p>}
+        </div>
+      </header>
+      <div className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16 md:px-10 md:py-20">
+        <StickyPhoto title={person.name} note={person.years}>
+          {person.image ? (
+            <img src={withBase(person.image)} alt={person.name} className="h-auto max-h-[70vh] w-full rounded object-contain grayscale md:max-h-[calc(100dvh-14rem)]" />
+          ) : (
+            <div aria-hidden="true" className="flex aspect-[4/5] items-center justify-center rounded bg-smoke text-8xl font-medium text-bone/30">
+              {initials(person.name)}
+            </div>
+          )}
+        </StickyPhoto>
+        <Prose blocks={person.body} className="text-[1.1rem] leading-[1.8]" />
+      </div>
+    </article>
+  );
+}

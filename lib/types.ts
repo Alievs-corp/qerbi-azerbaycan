@@ -1,0 +1,49 @@
+export type Block = { type: "p" | "h2" | "h3" | "li"; text: string };
+
+export type Category = "tarix" | "medeni-irs";
+
+export type Article = {
+  slug: string;
+  title: string;
+  /** ISO date YYYY-MM-DD */
+  date: string;
+  categories: Category[];
+  image?: string;
+  body: Block[];
+  author?: string;
+  sourceUrl: string;
+};
+
+export type Person = {
+  slug: string;
+  name: string;
+  years?: string;
+  image?: string;
+  excerpt?: string;
+  body: Block[];
+  sourceUrl: string;
+};
+
+export type Settlement = {
+  slug: string;
+  name: string;
+  summary: string;
+  body: Block[];
+  status?: string;
+  image?: string;
+  sourceUrl: string;
+};
+
+export type Region = {
+  slug: string;
+  name: string;
+  summary: string;
+  source?: string;
+  image?: string;
+  settlements: Settlement[];
+  sourceUrl: string;
+};
+
+export type StaticPage = { slug: string; eyebrow?: string; title: string; blocks: Block[] };
+
+export type Credit = { file: string; author: string; source: string; license: string };

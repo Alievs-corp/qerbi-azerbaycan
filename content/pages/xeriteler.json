@@ -1,0 +1,47 @@
+{
+  "slug": "xeriteler",
+  "eyebrow": "QƏRBİ AZƏRBAYCAN PORTALI",
+  "title": "Tarixi xəritələr",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Qərbi Azərbaycanın tarixi coğrafiyası"
+    },
+    {
+      "type": "p",
+      "text": "Bu bölmə Qərbi Azərbaycanın tarixi ərazilərini, mahallarını, şəhər və kəndlərini əks etdirən xəritələrin toplanmasına və rəqəmsal arxivinin yaradılmasına həsr olunur."
+    },
+    {
+      "type": "h2",
+      "text": "Xəritə arxivinin istiqamətləri"
+    },
+    {
+      "type": "li",
+      "text": "Tarixi mahal və bölgələrin xəritələri"
+    },
+    {
+      "type": "li",
+      "text": "Şəhər və kəndlərin tarixi xəritələri"
+    },
+    {
+      "type": "li",
+      "text": "Tarixi toponimləri əks etdirən xəritələr"
+    },
+    {
+      "type": "li",
+      "text": "Arxiv və coğrafi sənədlər"
+    },
+    {
+      "type": "li",
+      "text": "Müxtəlif dövrlərə aid xəritə materialları"
+    },
+    {
+      "type": "p",
+      "text": "Xəritələr mənbələri və tarixi dövrləri göstərilməklə təqdim ediləcək."
+    },
+    {
+      "type": "p",
+      "text": "Ana səhifəyə qayıt"
+    }
+  ]
+}

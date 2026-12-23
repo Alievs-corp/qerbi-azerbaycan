@@ -1,0 +1,59 @@
+import { expect, test, type Page } from "@playwright/test";
+import { E2E_ADMIN } from "../../playwright.config";
+
+async function login(page: Page, password = E2E_ADMIN.password) {
+  await page.goto("/admin/giris/");
+  await page.locator("input[name=username]").fill(E2E_ADMIN.username);
+  await page.locator("input[name=password]").fill(password);
+  await page.getByRole("button", { name: "Daxil ol" }).click();
+}
+
+test("the panel is closed without signing in", async ({ page }) => {
+  await page.goto("/admin/");
+  await expect(page).toHaveURL(/\/admin\/giris\/$/);
+});
+
+test("a wrong password is refused", async ({ page }) => {
+  await login(page, "yanlis-parol");
+  await expect(page.locator("form").getByRole("alert")).toHaveText("İstifadəçi adı və ya şifrə yanlışdır");
+  await expect(page).toHaveURL(/\/admin\/giris\/$/);
+});
+
+test("an article written in the panel appears on the site and disappears when deleted", async ({ page }) => {
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await page.goto("/admin/meqaleler/yeni/");
+  await page.locator("#title").fill("Test məqaləsi");
+  await page.getByLabel("Tariximiz").check();
+  await page.locator("#body").fill("Sınaq üçün yazılmış qısa mətn.");
+  await page.getByRole("button", { name: "Məqaləni yarat" }).click();
+  await expect(page).toHaveURL(/\/admin\/meqaleler\/(\?.*)?$/);
+
+  await page.goto("/meqaleler/test-meqalesi/");
+  await expect(page.locator("h1")).toHaveText("Test məqaləsi");
+  await expect(page.getByText("Sınaq üçün yazılmış qısa mətn.")).toBeVisible();
+
+  await page.goto("/admin/meqaleler/?q=Test%20m%C9%99qal%C9%99si");
+  await page.getByRole("link", { name: "Test məqaləsi", exact: true }).click();
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Məqaləni sil" }).click();
+  await expect(page).toHaveURL(/\/admin\/meqaleler\/(\?.*)?$/);
+  expect((await page.request.get("/meqaleler/test-meqalesi/")).status()).toBe(404);
+});
+
+test("material sent from the site reaches the inbox as new", async ({ page }) => {
+  const name = `E2E göndərən ${Date.now()}`;
+  await page.goto("/material-gonder/");
+  await page.getByLabel("Adınız").fill(name);
+  await page.getByLabel("Telefon").fill("050 123 45 67");
+  await page.getByLabel("Material haqqında").fill("Köhnə ailə fotosu.");
+  await page.getByRole("button", { name: "Materialı göndər" }).click();
+  await expect(page.getByRole("status")).toContainText("Materialınız göndərildi");
+
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await page.goto("/admin/muracietler/?status=yeni");
+  const row = page.getByRole("link", { name: new RegExp(name) });
+  await expect(row).toBeVisible();
+  await expect(row).toContainText("Yeni");
+});

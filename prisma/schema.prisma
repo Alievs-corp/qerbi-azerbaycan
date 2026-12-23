@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Article {
+  id         Int      @id @default(autoincrement())
+  slug       String   @unique
+  title      String
+  date       DateTime @db.Date
+  categories String[]
+  image      String?
+  body       Json
+  author     String?
+  sourceUrl  String?
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Person {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  name      String
+  years     String?
+  image     String?
+  excerpt   String?
+  body      Json
+  sourceUrl String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Region {
+  id          Int          @id @default(autoincrement())
+  slug        String       @unique
+  name        String
+  summary     String
+  source      String?
+  image       String?
+  settlements Settlement[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Settlement {
+  id        Int      @id @default(autoincrement())
+  regionId  Int
+  region    Region   @relation(fields: [regionId], references: [id], onDelete: Restrict)
+  slug      String
+  name      String
+  summary   String
+  body      Json
+  status    String?
+  image     String?
+  sourceUrl String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([regionId, slug])
+}
+
+model Submission {
+  id          Int      @id @default(autoincrement())
+  name        String
+  phone       String
+  email       String?
+  kind        String
+  place       String?
+  description String
+  link        String?
+  status      String   @default("yeni")
+  ip          String?
+  createdAt   DateTime @default(now())
+}
+
+/// How to reach the project. One row, id 1.
+model Contact {
+  id        Int      @id @default(1)
+  phone     String
+  whatsapp  String   @default("")
+  email     String   @default("")
+  address   String   @default("")
+  updatedAt DateTime @updatedAt
+}
