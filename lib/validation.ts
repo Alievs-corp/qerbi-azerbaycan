@@ -64,26 +64,37 @@ const personSchema = z.object({
 });
 export type PersonInput = z.infer<typeof personSchema>;
 
-const regionSchema = z.object({ name: nameField, slug: slugField, summary: summaryField, source: optional(300, "Mənbə çox uzundur") });
+const regionSchema = z.object({ name: nameField, slug: slugField, summary: summaryField, source: optional(300, "Mənbə çox uzundur"), image: imageField });
 export type RegionInput = z.infer<typeof regionSchema>;
 
 /** A village body may be left empty: the page then shows the summary. */
 const settlementSchema = z
-  .object({ name: nameField, slug: slugField, summary: summaryField, body: z.string().transform(textToBlocks), status: optional(50, "Status çox uzundur") })
+  .object({ name: nameField, slug: slugField, summary: summaryField, body: z.string().transform(textToBlocks), status: optional(50, "Status çox uzundur"), image: imageField })
   .transform((d) => ({ ...d, body: d.body.length ? d.body : [{ type: "p" as const, text: d.summary }] }));
 export type SettlementInput = z.infer<typeof settlementSchema>;
 
 const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, str(fd, k)]));
 
 export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body"]));
-export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source"]));
-export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status"]));
+export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source", "image"]));
+export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status", "image"]));
 
 const PHONE_CHARS = /^[+\d\s()-]+$/;
+const isPhone = (s: string) => PHONE_CHARS.test(s) && s.replace(/\D/g, "").length >= 7 && s.replace(/\D/g, "").length <= 15;
+const emailField = z.string().trim().refine((s) => s === "" || z.email().safeParse(s).success, "E-poçt ünvanı düzgün deyil");
+
+const contactSchema = z.object({
+  phone: z.string().trim().refine(isPhone, "Telefon nömrəsi düzgün deyil"),
+  whatsapp: z.string().trim().refine((s) => s === "" || isPhone(s), "WhatsApp nömrəsi düzgün deyil"),
+  email: emailField,
+  address: optional(300, "Ünvan çox uzundur"),
+});
+export const parseContactForm = (fd: FormData) => contactSchema.safeParse(pick(fd, ["phone", "whatsapp", "email", "address"]));
+
 const submissionSchema = z.object({
   name: z.string().trim().min(1, "Adınızı yazın").max(200, "Ad çox uzundur"),
-  phone: z.string().trim().refine((s) => PHONE_CHARS.test(s) && s.replace(/\D/g, "").length >= 7 && s.replace(/\D/g, "").length <= 15, "Telefon nömrəsi düzgün deyil"),
-  email: z.string().trim().refine((s) => s === "" || z.email().safeParse(s).success, "E-poçt ünvanı düzgün deyil"),
+  phone: z.string().trim().refine(isPhone, "Telefon nömrəsi düzgün deyil"),
+  email: emailField,
   kind: z.enum(KINDS, { message: "Material növünü seçin" }),
   place: optional(200, "Yer adı çox uzundur"),
   description: z.string().trim().min(1, "Materialı qısaca təsvir edin").max(5000, "Təsvir çox uzundur (ən çox 5000 simvol)"),

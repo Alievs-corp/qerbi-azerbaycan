@@ -52,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <section className="mt-14 border-t border-ink/15 pt-8">
         <h2 className="font-display text-2xl">Mahal haqqında</h2>
         <AdminForm fields={REGION_FIELDS} action={updateRegion.bind(null, r.id)} submitLabel="Dəyişiklikləri saxla" cancelHref="/admin/mahallar/"
-          initial={{ name: r.name, slug: r.slug, summary: r.summary, source: r.source ?? "" }} />
+          initial={{ name: r.name, slug: r.slug, summary: r.summary, source: r.source ?? "", image: r.image ?? "" }} />
       </section>
     </>
   );

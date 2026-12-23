@@ -9,12 +9,12 @@ export function initials(name: string): string {
 export function PersonCard({ person }: { person: Person }) {
   return (
     <Link href={`/sexsiyyetler/${person.slug}/`} className="group block">
-      <div className="aspect-[4/5] overflow-hidden rounded-md bg-smoke">
+      <div className="photo-in portrait aspect-[3/4] overflow-hidden rounded-md bg-smoke">
         {person.image ? (
           <img src={withBase(person.image)} alt="" loading="lazy"
-            className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
+            className="h-full w-full object-cover object-top transition duration-700" />
         ) : (
-          <div aria-hidden="true" className="flex h-full items-center justify-center text-7xl font-medium text-bone/30">
+          <div aria-hidden="true" className="flex h-full items-center bg-smoke justify-center text-7xl font-medium text-bone/30">
             {initials(person.name)}
           </div>
         )}

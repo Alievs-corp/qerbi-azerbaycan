@@ -18,6 +18,7 @@ const { prisma } = await import("@/lib/db");
 const { createSession } = await import("@/lib/auth/session");
 const { createPerson, updatePerson, deletePerson } = await import("@/app/actions/people");
 const { createRegion, updateRegion, deleteRegion, createSettlement, updateSettlement, deleteSettlement } = await import("@/app/actions/regions");
+const { getRegion, getSettlement } = await import("@/lib/content");
 const { resetDb } = await import("./helpers");
 
 const form = (fields: Record<string, string>) => {
@@ -77,6 +78,25 @@ describe("regions and settlements", () => {
     expect((await updateRegion(g.id, {}, regionForm({ slug: "zengibasar" }))).errors).toEqual({ slug: "Bu slug artıq var" });
     await expect(updateRegion(g.id, {}, regionForm({ name: "Göyçə mahalı", slug: "goyce" }))).rejects.toEqual(redirectTo(`/admin/mahallar/${g.id}/`));
     expect((await prisma.region.findUniqueOrThrow({ where: { id: g.id } })).name).toBe("Göyçə mahalı");
+  });
+
+  it("saves, clears and checks the photo of a region and a village", async () => {
+    const g = await region("Göyçə");
+    expect(g.image).toBeNull();
+    await swallow(updateRegion(g.id, {}, regionForm({ image: "/uploads/goyce.jpg" })));
+    await swallow(createSettlement(g.id, {}, villageForm({ image: "/uploads/agkilse.jpg" })));
+    const s = await prisma.settlement.findFirstOrThrow();
+    expect((await getRegion("goyce"))?.image).toBe("/uploads/goyce.jpg");
+    expect((await getSettlement("goyce", "agkilse"))?.image).toBe("/uploads/agkilse.jpg");
+
+    const bad = { image: "Şəkil ünvanı düzgün deyil" };
+    expect((await updateRegion(g.id, {}, regionForm({ image: "javascript:alert(1)" }))).errors).toEqual(bad);
+    expect((await updateSettlement(s.id, {}, villageForm({ image: "javascript:alert(1)" }))).errors).toEqual(bad);
+
+    await swallow(updateRegion(g.id, {}, regionForm()));
+    await swallow(updateSettlement(s.id, {}, villageForm()));
+    expect((await getRegion("goyce"))?.image).toBeUndefined();
+    expect((await getSettlement("goyce", "agkilse"))?.image).toBeUndefined();
   });
 
   it("numbers repeated village names within a region but not across regions", async () => {

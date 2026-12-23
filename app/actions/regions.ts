@@ -12,8 +12,8 @@ import {
 const LIST = "/admin/mahallar/";
 const regionPage = (id: number) => `/admin/mahallar/${id}/`;
 
-const regionData = (d: RegionInput) => ({ name: d.name, summary: d.summary, source: d.source || null });
-const villageData = (d: SettlementInput) => ({ name: d.name, summary: d.summary, body: d.body, status: d.status || null });
+const regionData = (d: RegionInput) => ({ name: d.name, summary: d.summary, source: d.source || null, image: d.image || null });
+const villageData = (d: SettlementInput) => ({ name: d.name, summary: d.summary, body: d.body, status: d.status || null, image: d.image || null });
 
 const regionSlugs = async (base: string) =>
   (await prisma.region.findMany({ where: { slug: { startsWith: base } }, select: { slug: true } })).map((r) => r.slug);

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { PillButton } from "@/components/PillButton";
 import { getRegion, getRegions } from "@/lib/content";
+import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
 export async function generateStaticParams() {
@@ -22,14 +23,14 @@ export default async function Page({ params }: Params) {
   if (!region) notFound();
   return (
     <>
-      <PageHero title={region.name} image="/media/landscapes/hero-1.jpg" lead={region.summary}>
+      <PageHero title={region.name} image={region.image ?? "/media/landscapes/hero-1.jpg"} lead={region.summary}>
         <p className="caps mt-6 text-bone/60"><Link href="/mahallar/" className="transition-colors duration-300 hover:text-amber">Mahallar</Link> / {region.name}</p>
       </PageHero>
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-24">
         {region.source && <p data-reveal="rise" className="max-w-2xl lead-caps border-l border-amber pl-4 text-bone/75">{region.source}</p>}
         {region.settlements.length ? (
           <>
-            <h2 data-reveal="wipe" className="display-title mt-12 text-[clamp(1.8rem,3.5vw,3rem)]">Kəndlər və yaşayış məntəqələri</h2>
+            <h2 data-reveal="letters" aria-label="Kəndlər və yaşayış məntəqələri" className="display-title mt-12 text-[clamp(1.8rem,3.5vw,3rem)]"><Letters text="Kəndlər və yaşayış məntəqələri" /></h2>
             <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {region.settlements.map((s) => (
                 <li key={s.slug} data-reveal="rise" className="border-t border-bone/20">

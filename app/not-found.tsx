@@ -2,12 +2,13 @@ import { DisplayTitle } from "@/components/DisplayTitle";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PillButton } from "@/components/PillButton";
+import { getContact } from "@/lib/content";
 
 // Lives outside the (site) group, so it brings the site chrome itself.
-export default function NotFound() {
+export default async function NotFound() {
   return (
     <div className="site min-h-dvh">
-      <Header />
+      <Header contact={await getContact()} />
       <main id="main">
         <section className="px-5 pb-28 pt-44 md:px-10">
           <div className="mx-auto max-w-[90rem]">

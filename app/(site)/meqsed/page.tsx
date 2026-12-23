@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { getPage } from "@/lib/content";
+import { Letters } from "@/components/Letters";
 
 export const metadata: Metadata = { title: "Məqsəd və missiya" };
 
@@ -19,7 +20,7 @@ export default function Page() {
         </section>
       )}
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-24">
-        <h2 data-reveal="wipe" className="display-title text-[clamp(1.5rem,2.8vw,2.5rem)]">Layihənin əsas istiqamətləri</h2>
+        <h2 data-reveal="letters" aria-label="Layihənin əsas istiqamətləri" className="display-title text-[clamp(1.5rem,2.8vw,2.5rem)]"><Letters text="Layihənin əsas istiqamətləri" /></h2>
         <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {goals.map((g, i) => (
             <li key={g} data-reveal="rise" className="border-t border-bone/20 pt-6">

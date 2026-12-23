@@ -9,6 +9,7 @@ function create() {
   return new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
 }
 
-/** One client per process (reused across dev hot reloads). */
-export const prisma = globalForPrisma.prisma ?? create();
+/** One client per process, reused across dev hot reloads, but not after `prisma generate`: the old client does not know new columns. */
+const kept = globalForPrisma.prisma;
+export const prisma = kept instanceof PrismaClient ? kept : create();
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;

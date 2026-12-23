@@ -2,15 +2,18 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { SubmitForm } from "@/components/SubmitForm";
+import { contactInfo, DEFAULT_CONTACT } from "@/lib/contact";
 
 afterEach(cleanup);
+
+const contact = contactInfo(DEFAULT_CONTACT);
 
 const fill = (label: RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 
 describe("SubmitForm", () => {
   it("sends the fields and thanks the sender", async () => {
     const action = vi.fn(async () => ({ ok: true }));
-    render(<SubmitForm action={action} />);
+    render(<SubmitForm contact={contact} action={action} />);
     fill(/^Adınız/, "Aysel");
     fill(/^Telefon/, "050 123 45 67");
     fill(/^Material haqqında/, "Babamın evinin fotosu");
@@ -22,7 +25,7 @@ describe("SubmitForm", () => {
 
   it("shows each field's error next to it and keeps what was typed", async () => {
     const action = vi.fn(async () => ({ errors: { phone: "Telefon nömrəsi düzgün deyil" } }));
-    render(<SubmitForm action={action} />);
+    render(<SubmitForm contact={contact} action={action} />);
     fill(/^Adınız/, "Aysel");
     fill(/^Telefon/, "abc");
     fill(/^Material haqqında/, "Foto");
@@ -33,7 +36,7 @@ describe("SubmitForm", () => {
   });
 
   it("offers WhatsApp with what has been typed so far", () => {
-    render(<SubmitForm action={vi.fn()} />);
+    render(<SubmitForm contact={contact} action={vi.fn()} />);
     fill(/^Adınız/, "Aysel");
     const href = screen.getByRole("link", { name: /WhatsApp/ }).getAttribute("href")!;
     expect(href).toMatch(/^https:\/\/wa\.me\/994502282931\?text=/);
@@ -42,7 +45,7 @@ describe("SubmitForm", () => {
 
   it("can be fixed to one kind, without the kind menu", async () => {
     const action = vi.fn(async () => ({ ok: true }));
-    render(<SubmitForm action={action} kind="Digər" />);
+    render(<SubmitForm contact={contact} action={action} kind="Digər" />);
     expect(screen.queryByLabelText(/^Materialın növü/)).toBeNull();
     fill(/^Adınız/, "A"); fill(/^Telefon/, "0501234567"); fill(/^Müraciətiniz/, "Sual");
     fireEvent.click(screen.getByRole("button", { name: "Materialı göndər" }));

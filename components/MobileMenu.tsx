@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { CTA, NAV, PHONE, isGroup } from "@/lib/nav";
+import type { ContactInfo } from "@/lib/contact";
+import { CTA, NAV, isGroup } from "@/lib/nav";
 import { Logo } from "./Header";
 
 /** Full-screen menu built on <dialog>: the browser traps focus and closes it on Escape. */
-export function MobileMenu() {
+export function MobileMenu({ contact }: { contact: ContactInfo }) {
   const ref = useRef<HTMLDialogElement>(null);
   const close = () => ref.current?.close();
   return (
@@ -38,7 +39,7 @@ export function MobileMenu() {
           </nav>
           <div className="mt-auto pt-10">
             <Link href={CTA.href} onClick={close} className="btn-line">{CTA.label}</Link>
-            <p className="mt-6 text-bone/60">Telefon: <a href={`tel:${PHONE.tel}`} className="text-bone underline underline-offset-4">{PHONE.display}</a></p>
+            <p className="mt-6 text-bone/60">Telefon: <a href={`tel:${contact.tel}`} className="text-bone underline underline-offset-4">{contact.phone}</a></p>
           </div>
         </div>
       </dialog>

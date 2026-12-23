@@ -14,7 +14,7 @@ export default function Page() {
         <ul className="grid gap-10 md:grid-cols-2">
           {getCredits().map((c) => (
             <li key={c.file} data-reveal="rise" className="grid grid-cols-[8rem_1fr] gap-5">
-              <img src={withBase(c.file)} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <img src={withBase(c.file)} alt="" loading="lazy" className="h-auto w-full" />
               <div>
                 <p className="font-display text-xl">{c.author}</p>
                 <p className="text-sm text-bone/70">{c.license}</p>

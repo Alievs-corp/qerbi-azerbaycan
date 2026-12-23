@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; s
       </div>
       <AdminForm fields={villageFields(s.region.slug)} action={updateSettlement.bind(null, s.id)} submitLabel="Dəyişiklikləri saxla"
         cancelHref={`/admin/mahallar/${s.regionId}/`}
-        initial={{ name: s.name, slug: s.slug, summary: s.summary, body: bodyText, status: s.status ?? "" }} />
+        initial={{ name: s.name, slug: s.slug, summary: s.summary, body: bodyText, status: s.status ?? "", image: s.image ?? "" }} />
     </>
   );
 }

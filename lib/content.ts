@@ -10,6 +10,8 @@ import menbeler from "@/content/pages/menbeler.json";
 import senedler from "@/content/pages/senedler.json";
 import xatireler from "@/content/pages/xatireler.json";
 import xeriteler from "@/content/pages/xeriteler.json";
+import { cache } from "react";
+import { type ContactInfo, contactInfo, DEFAULT_CONTACT } from "./contact";
 import { prisma } from "./db";
 import type { Article as ArticleRow, Person as PersonRow, Region as RegionRow, Settlement as SettlementRow } from "./generated/prisma/client";
 import type { Article, Block, Category, Credit, Person, Region, Settlement, StaticPage } from "./types";
@@ -29,10 +31,10 @@ const toPerson = (r: PersonRow): Person => ({
   body: r.body as Block[], sourceUrl: r.sourceUrl ?? "",
 });
 const toSettlement = (r: SettlementRow): Settlement => ({
-  slug: r.slug, name: r.name, summary: r.summary, body: r.body as Block[], status: opt(r.status), sourceUrl: r.sourceUrl ?? "",
+  slug: r.slug, name: r.name, summary: r.summary, body: r.body as Block[], status: opt(r.status), image: opt(r.image), sourceUrl: r.sourceUrl ?? "",
 });
 const toRegion = (r: RegionRow & { settlements: SettlementRow[] }): Region => ({
-  slug: r.slug, name: r.name, summary: r.summary, source: opt(r.source),
+  slug: r.slug, name: r.name, summary: r.summary, source: opt(r.source), image: opt(r.image),
   settlements: r.settlements.map(toSettlement), sourceUrl: "",
 });
 
@@ -76,6 +78,11 @@ export async function getSettlement(regionSlug: string, slug: string): Promise<S
   const r = await prisma.settlement.findFirst({ where: { slug, region: { slug: regionSlug } } });
   return r ? toSettlement(r) : undefined;
 }
+
+// ---- contact details ----
+/** Read once per request, however many parts of the page show it. */
+export const getContact = cache(async (): Promise<ContactInfo> =>
+  contactInfo((await prisma.contact.findUnique({ where: { id: 1 } })) ?? DEFAULT_CONTACT));
 
 // ---- static pages, credits, timeline (still JSON) ----
 const PAGES = {

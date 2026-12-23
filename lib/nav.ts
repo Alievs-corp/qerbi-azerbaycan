@@ -30,6 +30,5 @@ export const NAV: NavItem[] = [
 ];
 
 export const CTA: NavLink = { label: "Material göndər", href: "/material-gonder/" };
-export const PHONE = { display: "050 228 29 31", tel: "+994502282931", whatsapp: "https://wa.me/994502282931" };
 
 export const isGroup = (i: NavItem): i is NavGroup => "children" in i;

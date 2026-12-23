@@ -30,6 +30,7 @@ export type Settlement = {
   summary: string;
   body: Block[];
   status?: string;
+  image?: string;
   sourceUrl: string;
 };
 
@@ -38,6 +39,7 @@ export type Region = {
   name: string;
   summary: string;
   source?: string;
+  image?: string;
   settlements: Settlement[];
   sourceUrl: string;
 };

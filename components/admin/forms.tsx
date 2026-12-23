@@ -28,6 +28,7 @@ export const PERSON_FIELDS: FieldDef[] = [
 export const REGION_FIELDS: FieldDef[] = [
   { name: "name", label: "Mahalın adı", large: true },
   { name: "slug", label: "Ünvan (slug)", kind: "slug", from: "name", path: "/mahallar/" },
+  { name: "image", label: "Mahalın şəkli (istəyə görə)", kind: "image" },
   { name: "summary", label: "Qısa məlumat", kind: "textarea", rows: 3 },
   { name: "source", label: "Mənbə (istəyə görə)" },
 ];
@@ -35,7 +36,15 @@ export const REGION_FIELDS: FieldDef[] = [
 export const villageFields = (regionSlug: string): FieldDef[] => [
   { name: "name", label: "Kəndin adı", large: true },
   { name: "slug", label: "Ünvan (slug)", kind: "slug", from: "name", path: `/mahallar/${regionSlug}/` },
+  { name: "image", label: "Kəndin şəkli (istəyə görə)", kind: "image" },
   { name: "summary", label: "Qısa məlumat", kind: "textarea", rows: 3 },
   { name: "body", label: "Ətraflı mətn (istəyə görə)", kind: "textarea", rows: 14, hint: <>Boş qalsa səhifədə qısa məlumat göstərilir. {BODY_HINT}</> },
   { name: "status", label: "Məlumatın statusu (istəyə görə)", hint: "Məsələn: Yoxlanılıb" },
+];
+
+export const CONTACT_FIELDS: FieldDef[] = [
+  { name: "phone", label: "Telefon", large: true, hint: "Saytda yazdığınız kimi görünür. Məsələn: 050 123 45 67" },
+  { name: "whatsapp", label: "WhatsApp nömrəsi (istəyə görə)", hint: "Boş qalsa telefon nömrəsi işlədilir." },
+  { name: "email", label: "E-poçt (istəyə görə)", hint: "Boş qalsa saytda göstərilmir." },
+  { name: "address", label: "Ünvan (istəyə görə)", kind: "textarea", rows: 2, hint: "Boş qalsa saytda göstərilmir." },
 ];

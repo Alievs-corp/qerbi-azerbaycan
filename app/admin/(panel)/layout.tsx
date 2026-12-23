@@ -11,6 +11,7 @@ const LINKS = [
   { href: "/admin/sexsiyyetler/", label: "Şəxsiyyətlər" },
   { href: "/admin/mahallar/", label: "Mahallar və kəndlər" },
   { href: "/admin/muracietler/", label: "Müraciətlər" },
+  { href: "/admin/elaqe/", label: "Əlaqə məlumatları" },
 ];
 
 export default async function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -42,6 +42,7 @@ model Region {
   name        String
   summary     String
   source      String?
+  image       String?
   settlements Settlement[]
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
@@ -56,6 +57,7 @@ model Settlement {
   summary   String
   body      Json
   status    String?
+  image     String?
   sourceUrl String?
   sortOrder Int      @default(0)
   createdAt DateTime @default(now())
@@ -76,4 +78,14 @@ model Submission {
   status      String   @default("yeni")
   ip          String?
   createdAt   DateTime @default(now())
+}
+
+/// How to reach the project. One row, id 1.
+model Contact {
+  id        Int      @id @default(1)
+  phone     String
+  whatsapp  String   @default("")
+  email     String   @default("")
+  address   String   @default("")
+  updatedAt DateTime @updatedAt
 }

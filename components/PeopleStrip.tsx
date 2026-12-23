@@ -15,9 +15,9 @@ export function PeopleStrip({ people }: { people: Person[] }) {
       {list.map((p) => (
         <li key={p.slug} className="w-44 shrink-0 md:w-56">
           <Link href={`/sexsiyyetler/${p.slug}/`} tabIndex={copy ? -1 : undefined} className="group block">
-            <div className="aspect-[3/4] overflow-hidden rounded-md bg-ink/10">
+            <div className="portrait aspect-[3/4] overflow-hidden rounded-md bg-ink/10">
               <img src={withBase(p.image!)} alt="" loading="lazy"
-                className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
             </div>
             <p className="card-title caps mt-3">{p.name}</p>
             {p.years && <p className="caps mt-0.5 opacity-60">{p.years}</p>}

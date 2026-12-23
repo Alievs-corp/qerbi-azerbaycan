@@ -1,23 +1,31 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { CTA, NAV, PHONE, isGroup } from "@/lib/nav";
+import { getContact } from "@/lib/content";
+import { CTA, NAV, isGroup } from "@/lib/nav";
 import { Logo } from "./Header";
 import { PhotoBackdrop } from "./PhotoBackdrop";
 
-export function Footer() {
+export async function Footer() {
+  const contact = await getContact();
   const top = NAV.filter((i) => !isGroup(i));
   const groups = NAV.filter(isGroup);
   return (
-    <footer className="relative isolate overflow-hidden bg-coal text-bone">
+    <footer className="relative isolate flow-root overflow-clip bg-coal text-bone">
       <PhotoBackdrop name="goyce" />
       <div className="mx-auto grid max-w-[95rem] gap-12 px-5 pb-16 pt-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-10">
         <div data-reveal="up">
           <Logo />
           <p className="lead-caps mt-6 max-w-xs text-bone/90">Qərbi Azərbaycanın tarixi, mahalları, kəndləri və insanları haqqında rəqəmsal arxiv.</p>
           <div className="mt-6 flex flex-wrap gap-2">
-            <a href={`tel:${PHONE.tel}`} className="btn-line">{PHONE.display}</a>
+            <a href={`tel:${contact.tel}`} className="btn-line">{contact.phone}</a>
             <Link href={CTA.href} className="btn-line">{CTA.label}</Link>
           </div>
+          {(contact.email || contact.address) && (
+            <div className="mt-5 grid max-w-xs gap-1 text-[0.92rem] text-bone/90">
+              {contact.email && <a href={`mailto:${contact.email}`} className="nav-link justify-self-start break-all">{contact.email}</a>}
+              {contact.address && <p className="whitespace-pre-line">{contact.address}</p>}
+            </div>
+          )}
         </div>
         <FooterList title="Portal" links={top.map((i) => i as { label: string; href: string })} delay={120} />
         {groups.map((g, i) => <FooterList key={g.label} title={g.label} links={g.children} delay={240 + i * 120} />)}
@@ -41,7 +49,7 @@ export function Footer() {
 function FooterList({ title, links, delay }: { title: string; links: { label: string; href: string }[]; delay: number }) {
   return (
     <div style={{ "--delay": `${delay}ms` } as CSSProperties}>
-      <p data-reveal="fade" className="caps text-bone/75">{title}</p>
+      <p data-reveal="rise" className="caps text-bone/75">{title}</p>
       <ul data-reveal="up" className="mt-5 grid gap-2 text-[0.92rem] text-bone/95">
         {links.map((l) => (
           <li key={l.href}>

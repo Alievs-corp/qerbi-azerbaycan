@@ -1,4 +1,5 @@
 import type { Block } from "@/lib/types";
+import { Letters } from "./Letters";
 
 /** Renders scraped content blocks; consecutive list items are grouped into one list. Each paragraph comes in as it is reached. */
 export function Prose({ blocks, className = "" }: { blocks: Block[]; className?: string }) {
@@ -10,8 +11,8 @@ export function Prose({ blocks, className = "" }: { blocks: Block[]; className?:
       while (i < blocks.length && blocks[i].type === "li") items.push(blocks[i++]);
       i--;
       out.push(<ul key={i}>{items.map((it, j) => <li key={j} data-reveal="rise">{it.text}</li>)}</ul>);
-    } else if (b.type === "h2") out.push(<h2 key={i} data-reveal="wipe">{b.text}</h2>);
-    else if (b.type === "h3") out.push(<h3 key={i} data-reveal="wipe">{b.text}</h3>);
+    } else if (b.type === "h2") out.push(<h2 key={i} data-reveal="letters" aria-label={b.text}><Letters text={b.text} /></h2>);
+    else if (b.type === "h3") out.push(<h3 key={i} data-reveal="letters" aria-label={b.text}><Letters text={b.text} /></h3>);
     else out.push(<p key={i} data-reveal="rise">{b.text}</p>);
   }
   return <div className={`prose-az ${className}`}>{out}</div>;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Prose } from "@/components/Prose";
 import { getPage } from "@/lib/content";
+import { Letters } from "@/components/Letters";
 
 export const metadata: Metadata = { title: "Haqqımızda" };
 
@@ -17,12 +18,12 @@ export default function Page() {
       <PageHero title="Haqqımızda" image="/media/landscapes/hero-2.jpg" />
       <section className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10 md:py-24">
         <div>
-          <h2 data-reveal="wipe" className="display-title text-[clamp(1.8rem,3.5vw,3rem)]">{page.title}</h2>
+          <h2 data-reveal="letters" aria-label={page.title} className="display-title text-[clamp(1.8rem,3.5vw,3rem)]"><Letters text={page.title} /></h2>
           <Prose blocks={intro} className="mt-8 text-[1.1rem] leading-[1.8]" />
         </div>
         {team.length > 0 && (
           <aside className="self-start border-t border-bone/40 pt-6">
-            <h2 data-reveal="wipe" className="font-display text-2xl">{page.blocks[teamAt].text}</h2>
+            <h2 data-reveal="letters" aria-label={page.blocks[teamAt].text} className="font-display text-2xl"><Letters text={page.blocks[teamAt].text} /></h2>
             <dl className="mt-6 grid gap-5">
               {team.map((b) => {
                 const m = b.text.match(ROLE);

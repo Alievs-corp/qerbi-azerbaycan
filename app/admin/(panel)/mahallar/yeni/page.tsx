@@ -10,7 +10,7 @@ export default function Page() {
     <>
       <h1 className="font-display text-4xl">Yeni mahal</h1>
       <AdminForm fields={REGION_FIELDS} action={createRegion} submitLabel="Mahalı yarat" cancelHref="/admin/mahallar/"
-        initial={{ name: "", slug: "", summary: "", source: "" }} />
+        initial={{ name: "", slug: "", summary: "", source: "", image: "" }} />
     </>
   );
 }

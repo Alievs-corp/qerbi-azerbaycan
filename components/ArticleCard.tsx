@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { withBase } from "@/lib/base";
 import type { Article } from "@/lib/types";
+import { FramedPhoto } from "./FramedPhoto";
 
 /** 2026-12-09 → 09.12.2026 */
 export function formatDate(iso: string): string {
@@ -10,14 +10,13 @@ export function formatDate(iso: string): string {
 
 type Props = { article: Article; onLight?: boolean };
 
-/** Photo, then a caption row (date left, "Oxu" right), then the title in capitals. */
+/** The whole photo, uncropped, then a caption row (date left, "Oxu" right), then the title in capitals. */
 export function ArticleCard({ article, onLight = false }: Props) {
   return (
     <Link href={`/meqaleler/${article.slug}/`} className={`group block ${onLight ? "text-ink" : "text-bone"}`}>
-      <div className="aspect-[4/3] overflow-hidden rounded-md">
+      <div className="photo-in relative aspect-[3/2] overflow-hidden rounded-md">
         {article.image ? (
-          <img src={withBase(article.image)} alt="" loading="lazy"
-            className="graded h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+          <FramedPhoto src={article.image} />
         ) : (
           <div aria-hidden="true" className={`flex h-full w-full items-end p-5 ${onLight ? "bg-ink/10" : "bg-smoke"}`}>
             <span className="text-7xl font-medium uppercase leading-none opacity-30">{article.title.charAt(0)}</span>

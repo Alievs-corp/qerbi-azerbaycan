@@ -1,12 +1,12 @@
 "use client";
 
 import { type ReactNode, useActionState, useState } from "react";
-import { PHONE } from "@/lib/nav";
+import type { ContactInfo } from "@/lib/contact";
 import { type Kind, KINDS } from "@/lib/submission-rules";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 type State = { ok?: boolean; errors?: Record<string, string> };
-type Props = { action: (prev: State, fd: FormData) => Promise<State>; kind?: Kind };
+type Props = { action: (prev: State, fd: FormData) => Promise<State>; kind?: Kind; contact: ContactInfo };
 
 const EMPTY = { name: "", phone: "", email: "", kind: "Foto" as Kind, place: "", description: "", link: "" };
 const input =
@@ -16,7 +16,7 @@ const input =
  * Public "send us material" form. Text and a link only: files go through Google Drive or Dropbox.
  * Inputs are controlled so a rejected submission keeps what was typed; WhatsApp is offered with the same text.
  */
-export function SubmitForm({ action, kind }: Props) {
+export function SubmitForm({ action, kind, contact }: Props) {
   const [v, setV] = useState({ ...EMPTY, kind: kind ?? EMPTY.kind });
   const [state, formAction, pending] = useActionState(action, {});
   const err = state.errors ?? {};
@@ -79,8 +79,8 @@ export function SubmitForm({ action, kind }: Props) {
         <button disabled={pending} className="caps rounded-full bg-ink px-8 py-4 text-bone transition-colors hover:bg-coal disabled:opacity-60">
           {pending ? "Göndərilir…" : "Materialı göndər"}
         </button>
-        <a href={buildWhatsAppUrl(v)} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink/80 underline-offset-4 hover:underline">
-          və ya WhatsApp ilə göndərin ({PHONE.display})
+        <a href={buildWhatsAppUrl(v, contact.whatsappUrl)} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink/80 underline-offset-4 hover:underline">
+          və ya WhatsApp ilə göndərin
         </a>
       </div>
     </form>
