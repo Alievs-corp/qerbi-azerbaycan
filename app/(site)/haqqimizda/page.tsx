@@ -3,8 +3,9 @@ import { PageHero } from "@/components/PageHero";
 import { Prose } from "@/components/Prose";
 import { getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { staticMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Haqqımızda" };
+export const metadata: Metadata = staticMeta("/haqqimizda/", "Haqqımızda");
 
 const ROLE = /^(.+?):\s*(.*)$/;
 

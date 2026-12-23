@@ -12,8 +12,10 @@ export function MobileMenu({ contact }: { contact: ContactInfo }) {
   const close = () => ref.current?.close();
   return (
     <>
-      <button type="button" onClick={() => ref.current?.showModal()} className="btn-line px-4 py-2.5 xl:hidden" aria-haspopup="dialog">
-        Menyu
+      <button type="button" onClick={() => ref.current?.showModal()} className="btn-line grid size-11 place-items-center p-0 xl:hidden" aria-haspopup="dialog" aria-label="Menyu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
       </button>
       <dialog ref={ref} aria-label="Menyu" className="m-0 h-dvh max-h-none w-screen max-w-none bg-coal p-0 text-bone backdrop:bg-coal">
         <div className="flex h-full flex-col overflow-y-auto px-5 pb-10 pt-5">

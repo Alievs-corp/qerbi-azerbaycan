@@ -8,6 +8,8 @@ import { StickyPhoto } from "@/components/StickyPhoto";
 import { withBase } from "@/lib/base";
 import { getRegion, getRegions, getSettlement } from "@/lib/content";
 import { shareImage } from "@/lib/site";
+import { indexing, pageMeta, settlementDescription } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { Letters } from "@/components/Letters";
 
 export const dynamicParams = true;
@@ -18,8 +20,10 @@ type Params = { params: Promise<{ region: string; settlement: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { region, settlement } = await params;
-  const s = await getSettlement(region, settlement);
-  return s ? { title: `${s.name} kəndi`, description: s.summary, ...shareImage(s.image) } : {};
+  const [r, s] = await Promise.all([getRegion(region), getSettlement(region, settlement)]);
+  return r && s
+    ? pageMeta(`/mahallar/${r.slug}/${s.slug}/`, { title: `${s.name} kəndi`, description: settlementDescription(s, r.name), ...indexing(s), ...shareImage(s.image) })
+    : {};
 }
 
 export default async function Page({ params }: Params) {
@@ -30,6 +34,7 @@ export default async function Page({ params }: Params) {
   const onlySummary = s.body.length === 0 || (s.body.length === 1 && s.body[0].text === s.summary);
   return (
     <article>
+      <JsonLd data={breadcrumbJsonLd([["Mahallar və kəndlər", "/mahallar/"], [region.name, `/mahallar/${region.slug}/`], [s.name, `/mahallar/${region.slug}/${s.slug}/`]])} />
       <header className="relative isolate overflow-clip px-5 pb-14 pt-36 md:px-10 md:pb-16 md:pt-44">
         <PhotoBackdrop name="dereleyez" hero />
         <div className="mx-auto max-w-[90rem]">

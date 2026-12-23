@@ -61,12 +61,12 @@ export function HeroFigures({ regions, people, from, to, timelineId }: Props) {
   ];
 
   return (
-    <ul ref={list} data-reveal="up" aria-label="Arxiv rəqəmlərlə" className="grid max-w-xl grid-cols-2 gap-x-5 gap-y-6 md:gap-x-8">
+    <ul ref={list} data-reveal="up" aria-label="Arxiv rəqəmlərlə" className="grid max-w-xl grid-cols-2 gap-x-5 gap-y-4 md:gap-x-8 md:gap-y-6">
       {figures.map(({ label, href, value, now, onClick }) => (
         <li key={href} className="first:col-span-2">
           <Link href={href} onClick={onClick} aria-label={`${label}: ${value}`} className="figure block w-fit">
-            <span data-figure="" className="block whitespace-nowrap text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-none tracking-tight tabular-nums">{now}</span>
-            <span className="caps nav-link mt-3 block">{label}</span>
+            <span data-figure="" className="block whitespace-nowrap text-[1.7rem] md:text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-none tracking-tight tabular-nums">{now}</span>
+            <span className="caps nav-link mt-2 block max-md:text-[0.75rem] md:mt-3">{label}</span>
           </Link>
         </li>
       ))}

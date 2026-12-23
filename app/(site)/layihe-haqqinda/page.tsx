@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { TextPage } from "@/components/TextPage";
 import { PillButton } from "@/components/PillButton";
 import { getPage } from "@/lib/content";
+import { staticMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Layihə haqqında" };
+export const metadata: Metadata = staticMeta("/layihe-haqqinda/", "Layihə haqqında");
 
 export default function Page() {
   return (

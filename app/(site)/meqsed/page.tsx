@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { staticMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Məqsəd və missiya" };
+export const metadata: Metadata = staticMeta("/meqsed/", "Məqsəd və missiya");
 
 /** Built from the "Layihənin əsas istiqamətləri" list and "Missiyamız" text of the project page (the old meqsed.php was 404). */
 export default function Page() {

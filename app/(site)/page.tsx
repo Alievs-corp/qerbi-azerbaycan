@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CardSlider } from "@/components/CardSlider";
 import { DisplayTitle } from "@/components/DisplayTitle";
@@ -15,6 +16,7 @@ import { withBase } from "@/lib/base";
 import { getLatestArticles, getPeople, getRegions, getTimeline } from "@/lib/content";
 import { showcaseRegions } from "@/lib/showcase";
 import { Letters } from "@/components/Letters";
+import { staticMeta } from "@/lib/seo";
 
 const LANDSCAPES = ["/media/landscapes/hero-1.jpg", "/media/landscapes/goyce.jpg", "/media/landscapes/hero-3.jpg", "/media/landscapes/hero-4.jpg"];
 
@@ -30,6 +32,8 @@ const SECTIONS = [
   { title: "Xatirələr", href: "/xatireler/", image: "/media/d19e9969786ba552bc23d1a595ee2795.jpg" },
 ];
 
+export const metadata: Metadata = staticMeta("/");
+
 export default async function Home() {
   const [latest, people, regions] = await Promise.all([getLatestArticles(8), getPeople(), getRegions()]);
   // One entry per name: the figure on the cover and the list further down always agree.
@@ -39,15 +43,15 @@ export default async function Home() {
   return (
     <>
       {/* Cover: full-bleed landscape, capitals top left, three linked figures and a caps paragraph bottom left, photo numbers on the right */}
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden px-5 pb-8 pt-32 md:px-10 md:pb-10 md:pt-40">
+      <section className="relative isolate flex min-h-[72svh] flex-col justify-end overflow-hidden md:justify-between px-5 pb-8 pt-28 md:min-h-[100svh] md:px-10 md:pb-10 md:pt-40">
         <HeroSlideshow images={LANDSCAPES} className="-z-20" numbered />
         <div className="photo-shade absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-[90rem]">
-          <h1 data-reveal="letters" aria-label="Hər kəndin öz tarixi var" data-shown="" className="hero-title max-w-[16ch]"><Letters text="Hər kəndin öz tarixi var" /></h1>
+          <h1 data-reveal="letters" aria-label="Hər kəndin öz tarixi var" data-shown="" className="hero-title max-w-[16ch] max-md:text-[1.5rem]"><Letters text="Hər kəndin öz tarixi var" /></h1>
         </div>
-        <div className="mx-auto mt-16 w-full max-w-[90rem]">
+        <div className="mx-auto mt-6 w-full max-w-[90rem] md:mt-16">
           <HeroFigures regions={mahals.length} people={people.length} {...years} timelineId="tarixin-yolu" />
-          <p className="lead-caps mt-8 max-w-[34rem] text-bone/90">
+          <p className="lead-caps mt-5 max-w-[34rem] text-bone/90 max-md:text-[0.75rem] md:mt-8">
             <Scramble text="Mahallar, kəndlər və insanlar haqqında arxiv sənədlərini, köhnə fotoları və ailə xatirələrini bir yerdə toplayırıq." />
           </p>
         </div>
@@ -71,7 +75,7 @@ export default async function Home() {
         {
           key: "mission",
           content: (
-            <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
+            <section className="grid content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-14 md:px-10 md:py-32">
               <PhotoBackdrop name="zengezur" />
               <div className="scene-text mx-auto w-full max-w-[90rem]">
                 <DisplayTitle text="Keçmişi qoruyuruq, gələcəyə ötürürük:" className="max-w-[18ch]" />
@@ -86,10 +90,10 @@ export default async function Home() {
         {
           key: "timeline", anchor: "tarixin-yolu",
           content: (
-            <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-24 md:px-10 md:py-32">
+            <section className="grid content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-14 md:px-10 md:py-32">
               <PhotoBackdrop name="dereleyez" />
               <div className="scene-text mx-auto w-full min-w-0 max-w-[90rem]">
-                <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+                <div className="mb-8 flex flex-wrap items-end justify-between gap-6 md:mb-14">
                   <DisplayTitle text="Tarixin yolu" />
                   <p data-reveal="rise" className="chip">{years.from} — {years.to}</p>
                 </div>
@@ -113,7 +117,7 @@ export default async function Home() {
       </section>
 
       {/* Share your village */}
-      <section className="grid min-h-[80svh] content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-28 md:px-10 md:py-40">
+      <section className="grid content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-14 md:px-10 md:py-40">
         <img src={withBase("/media/landscapes/dilican.jpg")} alt="" loading="lazy" className="graded parallax absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="photo-shade absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-[90rem]">

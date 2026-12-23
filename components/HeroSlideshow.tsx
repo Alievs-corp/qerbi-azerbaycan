@@ -37,7 +37,7 @@ export function HeroSlideshow({ images, interval = 7000, className = "", numbere
           {images.map((src, i) => (
             <button key={src} type="button" aria-label={`Foto ${i + 1}`} aria-pressed={i === active}
               onClick={() => { setActive(i); setRound((r) => r + 1); }}
-              className={`grid size-7 place-items-center rounded-full border text-[0.68rem] transition-colors ${i === active ? "border-amber bg-amber text-coal" : "border-bone/40 bg-coal/25 text-bone/70 backdrop-blur-sm hover:border-bone hover:text-bone"}`}>
+              className={`grid size-7 place-items-center rounded-full border text-[0.75rem] transition-colors ${i === active ? "border-amber bg-amber text-coal" : "border-bone/40 bg-coal/25 text-bone/70 backdrop-blur-sm hover:border-bone hover:text-bone"}`}>
               {i + 1}
             </button>
           ))}

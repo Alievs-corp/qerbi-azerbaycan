@@ -4,8 +4,9 @@ import { PageHero } from "@/components/PageHero";
 import { SubmitForm } from "@/components/SubmitForm";
 import { getContact, getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { staticMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Əlaqə" };
+export const metadata: Metadata = staticMeta("/elaqe/", "Əlaqə");
 
 export default async function Page() {
   const contact = await getContact();
