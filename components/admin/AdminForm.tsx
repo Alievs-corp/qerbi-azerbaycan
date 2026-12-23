@@ -5,6 +5,7 @@ import { useActionState, useState } from "react";
 import { ImageField } from "@/components/admin/ImageField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
 import type { FieldDef } from "@/components/admin/forms";
+import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { azSlug } from "@/lib/slug";
 import type { FormState } from "@/lib/validation";
 
@@ -21,11 +22,13 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
   const [state, formAction, pending] = useActionState(action, {});
   const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
+  const form = useEarlyInput<HTMLFormElement>((el) =>
+    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image").map((f) => f.name)) })));
   const e = state.errors ?? {};
   const set = (k: string, val: string) => setV((x) => ({ ...x, [k]: val }));
 
   return (
-    <form action={formAction} className="mt-8 grid max-w-3xl gap-6" noValidate>
+    <form ref={form} action={formAction} className="mt-8 grid max-w-3xl gap-6" noValidate>
       {e.form && <p role="alert" className="border-l-4 border-red-800 bg-red-50 px-4 py-3 text-red-900">{e.form}</p>}
       {fields.map((f) => {
         const err = e[f.name];

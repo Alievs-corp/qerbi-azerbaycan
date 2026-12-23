@@ -2,6 +2,7 @@
 
 import { type ReactNode, useActionState, useState } from "react";
 import type { ContactInfo } from "@/lib/contact";
+import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { type Kind, KINDS } from "@/lib/submission-rules";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -19,6 +20,7 @@ const input =
 export function SubmitForm({ action, kind, contact }: Props) {
   const [v, setV] = useState({ ...EMPTY, kind: kind ?? EMPTY.kind });
   const [state, formAction, pending] = useActionState(action, {});
+  const form = useEarlyInput<HTMLFormElement>((el) => setV((s) => ({ ...s, ...typedValues(el, Object.keys(EMPTY)) })));
   const err = state.errors ?? {};
   const set = (k: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setV((s) => ({ ...s, [k]: e.target.value }));
@@ -48,7 +50,7 @@ export function SubmitForm({ action, kind, contact }: Props) {
   };
 
   return (
-    <form data-reveal="rise" action={formAction} noValidate className="relative grid gap-5 rounded-xl bg-bone p-6 text-ink md:p-8">
+    <form ref={form} data-reveal="rise" action={formAction} noValidate className="relative grid gap-5 rounded-xl bg-bone p-6 text-ink md:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", "Adınız", (a) => <input {...a} value={v.name} onChange={set("name")} autoComplete="name" required className={input} />)}
         {field("phone", "Telefon", (a) => <input {...a} value={v.phone} onChange={set("phone")} type="tel" autoComplete="tel" required className={input} />)}

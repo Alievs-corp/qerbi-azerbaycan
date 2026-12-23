@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { ImageField } from "@/components/admin/ImageField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
+import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { azSlug } from "@/lib/slug";
 import type { FormState } from "@/lib/validation";
 
@@ -23,12 +24,19 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
   const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
   const set = <K extends keyof ArticleFormValues>(k: K, val: ArticleFormValues[K]) => setV((x) => ({ ...x, [k]: val }));
+  const form = useEarlyInput<HTMLFormElement>((el) => {
+    const data = new FormData(el);
+    setV((x) => ({
+      ...x, ...typedValues(el, ["title", "slug", "date", "author", "body"]),
+      categories: data.getAll("categories").map(String), published: data.has("published"),
+    }));
+  });
   const e = state.errors ?? {};
   const toggleCategory = (c: string) =>
     set("categories", v.categories.includes(c) ? v.categories.filter((x) => x !== c) : [...v.categories, c]);
 
   return (
-    <form action={formAction} className="mt-8 grid max-w-3xl gap-6" noValidate>
+    <form ref={form} action={formAction} className="mt-8 grid max-w-3xl gap-6" noValidate>
       {e.form && <p role="alert" className="border-l-4 border-red-800 bg-red-50 px-4 py-3 text-red-900">{e.form}</p>}
 
       <Field id="title" label="Başlıq" error={e.title}>
