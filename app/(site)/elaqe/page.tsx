@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { submitMaterial } from "@/app/actions/submissions";
 import { PageHero } from "@/components/PageHero";
+import { SocialLinks } from "@/components/SocialLinks";
 import { SubmitForm } from "@/components/SubmitForm";
 import { getContact, getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
@@ -35,6 +36,12 @@ export default async function Page() {
             <div data-reveal="rise" className="rounded-md border border-bone/25 p-7">
               <p className="caps text-bone/60">Ünvan</p>
               <p className="mt-1 whitespace-pre-line text-xl font-medium tracking-tight">{contact.address}</p>
+            </div>
+          )}
+          {contact.socials.length > 0 && (
+            <div data-reveal="rise" className="rounded-md border border-bone/25 p-7">
+              <p className="caps text-bone/60">Sosial şəbəkələr</p>
+              <SocialLinks links={contact.socials} className="mt-4" />
             </div>
           )}
         </div>

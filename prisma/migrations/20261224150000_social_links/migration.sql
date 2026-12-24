@@ -1,0 +1,7 @@
+-- AlterTable
+ALTER TABLE "Contact" ADD COLUMN     "facebook" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "instagram" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "otherSocial" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "telegram" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "tiktok" TEXT NOT NULL DEFAULT '',
+ADD COLUMN     "youtube" TEXT NOT NULL DEFAULT '';

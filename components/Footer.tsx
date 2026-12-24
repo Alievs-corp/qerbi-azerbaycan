@@ -5,6 +5,7 @@ import { CTA, NAV, isGroup } from "@/lib/nav";
 import { CurrentYear } from "./CurrentYear";
 import { Logo } from "./Header";
 import { PhotoBackdrop } from "./PhotoBackdrop";
+import { SocialLinks } from "./SocialLinks";
 
 export async function Footer() {
   const contact = await getContact();
@@ -27,6 +28,7 @@ export async function Footer() {
               {contact.address && <p className="whitespace-pre-line">{contact.address}</p>}
             </div>
           )}
+          <SocialLinks links={contact.socials} className="mt-6 max-w-sm" />
         </div>
         <FooterList title="Portal" links={top.map((i) => i as { label: string; href: string })} delay={120} />
         {groups.map((g, i) => <FooterList key={g.label} title={g.label} links={g.children} delay={240 + i * 120} />)}

@@ -87,5 +87,12 @@ model Contact {
   whatsapp  String   @default("")
   email     String   @default("")
   address   String   @default("")
+  instagram   String @default("")
+  facebook    String @default("")
+  youtube     String @default("")
+  tiktok      String @default("")
+  telegram    String @default("")
+  /// a network that has no field of its own
+  otherSocial String @default("")
   updatedAt DateTime @updatedAt
 }
