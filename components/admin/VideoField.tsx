@@ -43,14 +43,14 @@ export function VideoField({ initial, errors, onPending }: Props) {
     setUnplayable(false);
     setUploading({ name: file.name, size: file.size, progress: 0 });
     try {
-      const [still, id] = await Promise.all([
+      const [{ still, playable }, id] = await Promise.all([
         capturePoster(file),
         uploadFile(file, { signal, onProgress: (progress) => !signal.aborted && setUploading((u) => u && { ...u, progress }) }),
       ]);
       const poster = still ? await savePoster(still) : "";
       if (signal.aborted) return;
       setSaved({ file: id, poster });
-      setUnplayable(!still);
+      setUnplayable(!playable);
       setFresh(true);
     } catch (e) {
       if (signal.aborted) return;
