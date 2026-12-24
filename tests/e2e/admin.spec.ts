@@ -19,6 +19,27 @@ test("a wrong password is refused", async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/giris\/$/);
 });
 
+test("signing out asks first", async ({ page }) => {
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  const dialog = page.getByRole("dialog", { name: "Çıxış etmək istədiyinizə əminsiniz?" });
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.getByRole("button", { name: "Çıxış" }).click();
+    await expect(dialog).toBeInViewport({ ratio: 1 });
+    await dialog.getByRole("button", { name: "Ləğv et" }).click();
+    await expect(dialog).toBeHidden();
+  }
+  await page.reload();
+  await expect(page).toHaveURL(/\/admin\/$/);
+
+  await page.getByRole("button", { name: "Çıxış" }).click();
+  await dialog.getByRole("button", { name: "Bəli, çıx" }).click();
+  await expect(page).toHaveURL(/\/admin\/giris\/$/);
+  await page.goto("/admin/");
+  await expect(page).toHaveURL(/\/admin\/giris\/$/);
+});
+
 test("an article written in the panel appears on the site and disappears when deleted", async ({ page, browser }) => {
   await login(page);
   await expect(page).toHaveURL(/\/admin\/$/);
