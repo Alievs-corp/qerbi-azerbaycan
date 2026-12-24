@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { deleteSubmission, setSubmissionStatus } from "@/app/actions/submissions";
 import { DeleteButton } from "@/components/admin/DeleteButton";
+import { type FileType, formatSize, groupOf } from "@/lib/file-rules";
 import { prisma } from "@/lib/db";
 import { rowId } from "@/lib/row-id";
 import { STATUSES, type Status } from "@/lib/submission-rules";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const id = rowId((await params).id);
-  const s = id ? await prisma.submission.findUnique({ where: { id } }) : null;
+  const s = id ? await prisma.submission.findUnique({ where: { id }, include: { files: { orderBy: { createdAt: "asc" } } } }) : null;
   if (!s) notFound();
   const rows: [string, React.ReactNode][] = [
     ["Növ", s.kind],
@@ -27,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <p className="text-sm"><Link href="/admin/muracietler/" className="underline hover:text-teal">Müraciətlər</Link> / {s.name}</p>
       <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
         <h1 className="font-display text-4xl">{s.name}</h1>
-        <DeleteButton action={deleteSubmission.bind(null, s.id)} label="Müraciəti sil" confirmText={`"${s.name}" müraciəti silinsin? Bunu geri qaytarmaq olmur.`} />
+        <DeleteButton action={deleteSubmission.bind(null, s.id)} label="Müraciəti sil" confirmText={`"${s.name}" müraciəti və faylları silinsin? Bunu geri qaytarmaq olmur.`} />
       </div>
       <p className="mt-2 text-ink/70">Status: <strong>{STATUSES[s.status as Status] ?? s.status}</strong></p>
 
@@ -41,6 +42,31 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </dl>
       <h2 className="mt-10 font-display text-2xl">Təsvir</h2>
       <p className="mt-3 max-w-3xl whitespace-pre-line rounded-2xl bg-white p-5 ring-1 ring-ink/10">{s.description}</p>
+
+      {s.files.length > 0 && (
+        <>
+          <h2 className="mt-10 font-display text-2xl">Fayllar</h2>
+          <ul className="mt-3 grid max-w-3xl gap-4 sm:grid-cols-2">
+            {s.files.map((f) => {
+              const src = `/admin/files/${f.id}/`;
+              const group = groupOf(f.type as FileType);
+              return (
+                <li key={f.id} className="grid content-between gap-3 rounded-2xl bg-white p-4 ring-1 ring-ink/10">
+                  {group === "video" && <video src={src} controls preload="metadata" className="aspect-video w-full bg-black" />}
+                  {/* Most browsers cannot show an iPhone HEIC photo. */}
+                  {group === "image" && f.type !== "heic" && (
+                    <a href={src} target="_blank" rel="noopener"><img src={src} alt={f.name} loading="lazy" className="aspect-video w-full object-contain" /></a>
+                  )}
+                  <p className="flex items-baseline justify-between gap-3 text-sm">
+                    <span className="min-w-0 break-words">{f.name} <span className="text-ink/60">({formatSize(f.size)})</span></span>
+                    <a href={`${src}?download`} className="shrink-0 font-semibold underline hover:text-teal">Endir</a>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      )}
 
       <h2 className="mt-10 font-display text-2xl">Statusu dəyiş</h2>
       <div className="mt-4 flex flex-wrap gap-2">

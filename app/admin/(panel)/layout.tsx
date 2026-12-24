@@ -31,7 +31,7 @@ export default async function AdminLayout({ children }: Readonly<{ children: Rea
           <button className="mt-2 underline hover:text-chamomile">Çıxış</button>
         </form>
       </aside>
-      <main id="main" className="px-5 py-8 md:px-10">{children}</main>
+      <main id="main" className="min-w-0 px-5 py-8 md:px-10">{children}</main>
       <Suspense><Notice /></Suspense>
     </div>
   );

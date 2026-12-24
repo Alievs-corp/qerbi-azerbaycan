@@ -26,6 +26,9 @@ test("an article written in the panel appears on the site and disappears when de
   await page.locator("#title").fill("Test məqaləsi");
   await page.getByLabel("Tariximiz").check();
   await page.locator("#body").fill("Sınaq üçün yazılmış qısa mətn.");
+  await page.getByLabel("Mətnə şəkil yüklə").setInputFiles("app/opengraph-image.jpg");
+  await expect(page.locator("#body")).toHaveValue(/^Sınaq üçün yazılmış qısa mətn\.\n\n!\[\]\(\S+\)$/);
+  await page.keyboard.type("Göyçə gölü");
   await page.getByLabel("Əlavə şəkillər yüklə").setInputFiles(["app/apple-icon.png", "app/opengraph-image.jpg"]);
   await expect(page.locator("input[name=images]")).toHaveCount(2);
   await page.getByRole("button", { name: "Məqaləni yarat" }).click();
@@ -34,6 +37,10 @@ test("an article written in the panel appears on the site and disappears when de
   await page.goto("/meqaleler/test-meqalesi/");
   await expect(page.locator("h1")).toHaveText("Test məqaləsi");
   await expect(page.getByText("Sınaq üçün yazılmış qısa mətn.")).toBeVisible();
+  const photo = page.locator(".prose-az figure");
+  await expect(photo).toHaveText("Göyçə gölü");
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole("list", { name: "Məqalənin şəkilləri" }).getByRole("link")).toHaveCount(2);
   // The signed-in admin is not counted; a visitor is, once.
   await expect(page.getByText("0 baxış")).toBeVisible();
@@ -44,12 +51,27 @@ test("an article written in the panel appears on the site and disappears when de
   await expect(visitor.getByText("1 baxış")).toBeVisible();
   await visitor.context().close();
 
+  await page.goto("/admin/");
+  await expect(page.getByRole("listitem").filter({ hasText: "Test məqaləsi" })).toContainText("1 baxış");
+
   await page.goto("/admin/meqaleler/?q=Test%20m%C9%99qal%C9%99si");
   await page.getByRole("link", { name: "Test məqaləsi", exact: true }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Məqaləni sil" }).click();
   await expect(page).toHaveURL(/\/admin\/meqaleler\/(\?.*)?$/);
   expect((await page.request.get("/meqaleler/test-meqalesi/")).status()).toBe(404);
+});
+
+test("the article list fits a phone and a tablet, with the views in sight", async ({ page }) => {
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  for (const width of [360, 768]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/admin/meqaleler/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 360, height: 740 });
+  await expect(page.locator("tbody tr").first().getByText(/\d+ baxış/)).toBeInViewport({ ratio: 1 });
 });
 
 test("material sent from the site reaches the inbox as new", async ({ page }) => {
@@ -91,4 +113,34 @@ test("a social link saved in the panel appears on the site and goes away when em
   await expect(page).toHaveURL(/saxlandi=/);
   await page.goto("/");
   await expect(page.locator("footer").getByRole("link", { name: "Instagram" })).toHaveCount(0);
+});
+
+test("a video of several parts sent from the site can be watched in the inbox, but not without signing in", async ({ page, browser }) => {
+  const name = `E2E video ${Date.now()}`;
+  const video = Buffer.alloc(9 * 1024 * 1024, 7);
+  video.write("\0\0\0\x18ftypisom", 0, "latin1");
+  await page.goto("/material-gonder/");
+  await page.getByLabel("Adınız").fill(name);
+  await page.getByLabel("Telefon").fill("050 123 45 67");
+  await page.getByLabel("Materialın növü").selectOption("Video");
+  await page.getByLabel("Material haqqında").fill("Kənd toyu.");
+  await page.getByLabel("Fayl seçin").setInputFiles({ name: "toy.mp4", mimeType: "video/mp4", buffer: video });
+  await expect(page.getByText("✓ Yükləndi")).toBeVisible();
+  await page.getByRole("button", { name: "Materialı göndər" }).click();
+  await expect(page.getByRole("status")).toContainText("Materialınız göndərildi");
+
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await page.goto("/admin/muracietler/?status=yeni");
+  await page.getByRole("link", { name: new RegExp(name) }).click();
+  const src = (await page.locator("video").getAttribute("src"))!;
+  expect((await (await page.request.get(src)).body()).equals(video)).toBe(true);
+  const visitor = await browser.newContext();
+  expect((await visitor.request.get(src, { maxRedirects: 0 })).status()).toBe(307);
+  await visitor.close();
+
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Müraciəti sil" }).click();
+  await expect(page).toHaveURL(/\/admin\/muracietler\/(\?.*)?$/);
+  expect((await page.request.get(src)).status()).toBe(404);
 });

@@ -81,6 +81,25 @@ model Submission {
   status      String   @default("yeni")
   ip          String?
   createdAt   DateTime @default(now())
+  files       SubmissionFile[]
+}
+
+/// A file sent with a submission. Unattached until the form is sent; its bytes are kept by lib/file-store.ts under `id`.
+model SubmissionFile {
+  id           String      @id @default(uuid())
+  submission   Submission? @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  submissionId Int?
+  name         String
+  size         Int
+  /// Known once the first part has been checked.
+  type         String?
+  /// S3 multipart upload, and the tag of each stored part in order.
+  uploadId     String?
+  parts        String[]    @default([])
+  ready        Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+
+  @@index([submissionId])
 }
 
 /// How to reach the project. One row, id 1.

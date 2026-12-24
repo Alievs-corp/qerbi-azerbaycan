@@ -9,6 +9,7 @@ export const metadata: Metadata = staticMeta("/material-gonder/", "Material gön
 
 const WHAT = [
   ["Foto", "Kəndin, evlərin, insanların köhnə fotoşəkilləri"],
+  ["Video", "Kənd, toy, bayram və səfər çəkilişləri"],
   ["Sənəd", "Arxiv sənədləri, məktublar, şəhadətnamələr"],
   ["Xatirə", "Nənə və babalarınızın danışdıqları"],
   ["Araşdırma", "Məqalə, kitab və ya elmi iş"],

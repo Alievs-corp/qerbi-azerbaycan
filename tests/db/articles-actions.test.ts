@@ -58,6 +58,11 @@ describe("createArticle", () => {
     const many = Array.from({ length: 21 }, (_, i) => `/uploads/${i}.jpg`);
     expect((await createArticle({}, valid({ images: many }))).errors).toEqual({ images: "Ən çox 20 əlavə şəkil ola bilər" });
   });
+  it("stores a photo inside the text, and refuses one with a bad address", async () => {
+    await createArticle({}, valid({ body: "Bir.\n\n![Göl](/uploads/a.jpg)" })).catch(() => {});
+    expect((await prisma.article.findFirstOrThrow()).body).toEqual([{ type: "p", text: "Bir." }, { type: "img", src: "/uploads/a.jpg", text: "Göl" }]);
+    expect((await createArticle({}, valid({ body: "![Göl](javascript:alert(1))" }))).errors).toEqual({ body: "Mətndəki şəklin ünvanı düzgün deyil" });
+  });
   it("gives a repeated title the next free slug", async () => {
     await createArticle({}, valid()).catch(() => {});
     await createArticle({}, valid()).catch(() => {});
