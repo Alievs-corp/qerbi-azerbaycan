@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
+import { GalleryField } from "@/components/admin/GalleryField";
 import { ImageField } from "@/components/admin/ImageField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
 import { typedValues, useEarlyInput } from "@/lib/early-input";
@@ -9,11 +10,11 @@ import { azSlug } from "@/lib/slug";
 import type { FormState } from "@/lib/validation";
 
 export type ArticleFormValues = {
-  title: string; slug: string; date: string; categories: string[]; image: string; author: string; body: string; published: boolean;
+  title: string; slug: string; date: string; categories: string[]; image: string; images: string[]; author: string; body: string; published: boolean;
 };
 
 const EMPTY: ArticleFormValues = {
-  title: "", slug: "", date: new Date().toISOString().slice(0, 10), categories: ["tarix"], image: "", author: "", body: "", published: true,
+  title: "", slug: "", date: new Date().toISOString().slice(0, 10), categories: ["tarix"], image: "", images: [], author: "", body: "", published: true,
 };
 
 type Props = { action: (state: FormState, fd: FormData) => Promise<FormState>; initial?: ArticleFormValues; submitLabel: string };
@@ -22,6 +23,7 @@ type Props = { action: (state: FormState, fd: FormData) => Promise<FormState>; i
 export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
   const [uploading, setUploading] = useState(false);
+  const [uploadingMore, setUploadingMore] = useState(false);
   const [v, setV] = useState(initial);
   const set = <K extends keyof ArticleFormValues>(k: K, val: ArticleFormValues[K]) => setV((x) => ({ ...x, [k]: val }));
   const form = useEarlyInput<HTMLFormElement>((el) => {
@@ -75,8 +77,13 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       </fieldset>
 
       <div>
-        <ImageField name="image" defaultValue={v.image} onPending={setUploading} />
+        <ImageField name="image" label="Əsas şəkil" defaultValue={v.image} onPending={setUploading} />
         {e.image && <p role="alert" className="mt-1 text-sm text-red-800">{e.image}</p>}
+      </div>
+
+      <div>
+        <GalleryField name="images" defaultValue={v.images} onPending={setUploadingMore} />
+        {e.images && <p role="alert" className="mt-1 text-sm text-red-800">{e.images}</p>}
       </div>
 
       <Field id="body" label="Mətn" error={e.body}
@@ -91,8 +98,8 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       </label>
 
       <div className="flex flex-wrap items-center gap-4 border-t border-ink/15 pt-6">
-        <button disabled={pending || uploading} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
-          {uploading ? "Şəkil yüklənir…" : pending ? "Saxlanılır…" : submitLabel}
+        <button disabled={pending || uploading || uploadingMore} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
+          {uploading || uploadingMore ? "Şəkil yüklənir…" : pending ? "Saxlanılır…" : submitLabel}
         </button>
         <Link href="/admin/meqaleler/" className="underline hover:text-teal">Ləğv et</Link>
       </div>

@@ -32,7 +32,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         submitLabel="Dəyişiklikləri saxla"
         initial={{
           title: a.title, slug: a.slug, date: a.date.toISOString().slice(0, 10), categories: a.categories,
-          image: a.image ?? "", author: a.author ?? "", body: blocksToText(a.body as Block[]), published: a.published,
+          image: a.image ?? "", images: a.images, author: a.author ?? "", body: blocksToText(a.body as Block[]), published: a.published,
         }}
       />
     </>

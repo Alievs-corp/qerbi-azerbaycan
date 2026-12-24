@@ -46,6 +46,18 @@ describe("createArticle", () => {
     expect(a.published).toBe(true);
     expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
   });
+  it("stores the extra photos in order, and an edit without them removes them", async () => {
+    await createArticle({}, valid({ images: ["/uploads/a.jpg", "/uploads/b.jpg"] })).catch(() => {});
+    const a = await prisma.article.findUniqueOrThrow({ where: { slug: "goyce-mahali" } });
+    expect(a.images).toEqual(["/uploads/a.jpg", "/uploads/b.jpg"]);
+    await updateArticle(a.id, {}, valid()).catch(() => {});
+    expect((await prisma.article.findUniqueOrThrow({ where: { id: a.id } })).images).toEqual([]);
+  });
+  it("refuses an extra photo with a bad address, and more than 20", async () => {
+    expect((await createArticle({}, valid({ images: ["javascript:alert(1)"] }))).errors).toEqual({ images: "Şəkil ünvanı düzgün deyil" });
+    const many = Array.from({ length: 21 }, (_, i) => `/uploads/${i}.jpg`);
+    expect((await createArticle({}, valid({ images: many }))).errors).toEqual({ images: "Ən çox 20 əlavə şəkil ola bilər" });
+  });
   it("gives a repeated title the next free slug", async () => {
     await createArticle({}, valid()).catch(() => {});
     await createArticle({}, valid()).catch(() => {});

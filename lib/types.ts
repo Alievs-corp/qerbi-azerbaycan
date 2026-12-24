@@ -9,8 +9,11 @@ export type Article = {
   date: string;
   categories: Category[];
   image?: string;
+  /** extra photos, shown under the text */
+  images?: string[];
   body: Block[];
   author?: string;
+  views?: number;
   sourceUrl: string;
 };
 
