@@ -44,12 +44,27 @@ test("an article written in the panel appears on the site and disappears when de
   await expect(visitor.getByText("1 baxış")).toBeVisible();
   await visitor.context().close();
 
+  await page.goto("/admin/");
+  await expect(page.getByRole("listitem").filter({ hasText: "Test məqaləsi" })).toContainText("1 baxış");
+
   await page.goto("/admin/meqaleler/?q=Test%20m%C9%99qal%C9%99si");
   await page.getByRole("link", { name: "Test məqaləsi", exact: true }).click();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Məqaləni sil" }).click();
   await expect(page).toHaveURL(/\/admin\/meqaleler\/(\?.*)?$/);
   expect((await page.request.get("/meqaleler/test-meqalesi/")).status()).toBe(404);
+});
+
+test("the article list fits a phone and a tablet, with the views in sight", async ({ page }) => {
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  for (const width of [360, 768]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/admin/meqaleler/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 360, height: 740 });
+  await expect(page.locator("tbody tr").first().getByText(/\d+ baxış/)).toBeInViewport({ ratio: 1 });
 });
 
 test("material sent from the site reaches the inbox as new", async ({ page }) => {

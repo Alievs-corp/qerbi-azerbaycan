@@ -30,18 +30,24 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
         <p className="mt-8 text-ink/70">{q ? `"${q}" üzrə məqalə tapılmadı.` : "Hələ məqalə yoxdur."}</p>
       ) : (
         <div className="mt-8 overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left">
-            <thead className="border-b-2 border-ink text-sm text-ink/70">
+          <table className="w-full text-left md:min-w-[40rem]">
+            <thead className="hidden border-b-2 border-ink text-sm text-ink/70 md:table-header-group">
               <tr><th className="py-2 pr-4 font-medium">Başlıq</th><th className="py-2 pr-4 font-medium">Tarix</th><th className="py-2 pr-4 font-medium">Bölmə</th><th className="py-2 pr-4 text-right font-medium">Baxış</th><th className="py-2 font-medium">Status</th></tr>
             </thead>
             <tbody className="divide-y divide-ink/10">
               {articles.map((a) => (
                 <tr key={a.id}>
-                  <td className="py-3 pr-4"><Link href={`/admin/meqaleler/${a.id}/`} className="font-display text-lg hover:text-teal hover:underline">{a.title}</Link></td>
-                  <td className="whitespace-nowrap py-3 pr-4 text-sm">{formatDate(a.date.toISOString().slice(0, 10))}</td>
-                  <td className="py-3 pr-4 text-sm">{a.categories.map((c) => CATEGORY[c] ?? c).join(", ")}</td>
-                  <td className="py-3 pr-4 text-right text-sm tabular-nums">{a.views}</td>
-                  <td className="py-3 text-sm">{a.published ? "Dərc olunub" : <span className="text-red-800">Gizli</span>}</td>
+                  <td className="py-3 md:pr-4">
+                    <Link href={`/admin/meqaleler/${a.id}/`} className="font-display text-lg hover:text-teal hover:underline">{a.title}</Link>
+                    {/* On a phone the other columns do not fit, so they sit under the title. */}
+                    <p className="mt-1 text-sm text-ink/70 md:hidden">
+                      {formatDate(a.date.toISOString().slice(0, 10))} · {`${a.views} baxış`}{!a.published && <> · <span className="text-red-800">Gizli</span></>}
+                    </p>
+                  </td>
+                  <td className="hidden whitespace-nowrap py-3 pr-4 text-sm md:table-cell">{formatDate(a.date.toISOString().slice(0, 10))}</td>
+                  <td className="hidden py-3 pr-4 text-sm md:table-cell">{a.categories.map((c) => CATEGORY[c] ?? c).join(", ")}</td>
+                  <td className="hidden py-3 pr-4 text-right text-sm tabular-nums md:table-cell">{a.views}</td>
+                  <td className="hidden py-3 text-sm md:table-cell">{a.published ? "Dərc olunub" : <span className="text-red-800">Gizli</span>}</td>
                 </tr>
               ))}
             </tbody>
