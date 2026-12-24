@@ -55,6 +55,18 @@ test("an article written in the panel appears on the site and disappears when de
   expect((await page.request.get("/meqaleler/test-meqalesi/")).status()).toBe(404);
 });
 
+test("the article list fits a phone and a tablet, with the views in sight", async ({ page }) => {
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  for (const width of [360, 768]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/admin/meqaleler/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await page.setViewportSize({ width: 360, height: 740 });
+  await expect(page.locator("tbody tr").first().getByText(/\d+ baxış/)).toBeInViewport({ ratio: 1 });
+});
+
 test("material sent from the site reaches the inbox as new", async ({ page }) => {
   const name = `E2E göndərən ${Date.now()}`;
   await page.goto("/material-gonder/");
