@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 
 
 export default async function Dashboard() {
-  const [articles, people, regions, settlements, newSubs, latest] = await Promise.all([
-    prisma.article.count(), prisma.person.count(), prisma.region.count(), prisma.settlement.count(),
+  const [articles, people, regions, settlements, videos, newSubs, latest] = await Promise.all([
+    prisma.article.count(), prisma.person.count(), prisma.region.count(), prisma.settlement.count(), prisma.video.count(),
     prisma.submission.count({ where: { status: "yeni" } }),
     prisma.submission.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
   ]);
@@ -16,12 +16,13 @@ export default async function Dashboard() {
     { label: "Şəxsiyyət", value: people, href: "/admin/sexsiyyetler/" },
     { label: "Mahal", value: regions, href: "/admin/mahallar/" },
     { label: "Kənd", value: settlements, href: "/admin/mahallar/" },
+    { label: "Video", value: videos, href: "/admin/videolar/" },
     { label: "Yeni müraciət", value: newSubs, href: "/admin/muracietler/" },
   ];
   return (
     <>
       <h1 className="font-display text-4xl">Panel</h1>
-      <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-5">
+      <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-6">
         {stats.map((s) => (
           <Link key={s.label} href={s.href} className="border-t-2 border-ink pt-3 hover:border-teal">
             <dd className="font-display text-4xl">{s.value}</dd>

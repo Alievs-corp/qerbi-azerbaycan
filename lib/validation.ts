@@ -2,6 +2,7 @@ import { z } from "zod";
 import { textToBlocks } from "./blocks";
 import { type Network, NETWORK_KEYS, NETWORKS, socialUrl } from "./social";
 import { KINDS } from "./submission-rules";
+import { youtubeId } from "./youtube";
 import { MAX_GALLERY_IMAGES, UPLOAD_MESSAGES } from "./upload-rules";
 
 export type FieldErrors = Record<string, string>;
@@ -9,6 +10,7 @@ export type FormState = { errors?: FieldErrors };
 
 export const MESSAGES = {
   slugTaken: "Bu slug artıq var",
+  videoTaken: "Bu video artıq əlavə olunub",
   slugFormat: "Slug yalnız kiçik latın hərfləri, rəqəm və tire ola bilər",
 } as const;
 
@@ -76,10 +78,25 @@ const settlementSchema = z
   .transform((d) => ({ ...d, body: d.body.length ? d.body : [{ type: "p" as const, text: d.summary }] }));
 export type SettlementInput = z.infer<typeof settlementSchema>;
 
+/** The link becomes the video code kept in the database. */
+const videoSchema = z.object({
+  link: z.string().transform((s, ctx) => {
+    const id = youtubeId(s);
+    if (id) return id;
+    ctx.addIssue({ code: "custom", message: "YouTube linki düzgün deyil" });
+    return z.NEVER;
+  }),
+  title: z.string().trim().min(1, "Başlıq tələb olunur").max(300, "Başlıq çox uzundur"),
+  description: optional(600, "Qısa təsvir çox uzundur"),
+  place: optional(200, "Yer adı çox uzundur"),
+});
+export type VideoInput = z.infer<typeof videoSchema>;
+
 const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, str(fd, k)]));
 
 export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body"]));
 export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source", "image"]));
+export const parseVideoForm = (fd: FormData) => videoSchema.safeParse(pick(fd, ["link", "title", "description", "place"]));
 export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status", "image"]));
 
 const PHONE_CHARS = /^[+\d\s()-]+$/;

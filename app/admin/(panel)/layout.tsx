@@ -13,6 +13,7 @@ const LINKS = [
   { href: "/admin/meqaleler/", label: "Məqalələr" },
   { href: "/admin/sexsiyyetler/", label: "Şəxsiyyətlər" },
   { href: "/admin/mahallar/", label: "Mahallar və kəndlər" },
+  { href: "/admin/videolar/", label: "Videolar" },
   { href: "/admin/muracietler/", label: "Müraciətlər" },
   { href: "/admin/elaqe/", label: "Əlaqə məlumatları" },
 ];
