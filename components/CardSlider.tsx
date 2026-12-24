@@ -4,7 +4,7 @@ import { Children, useCallback, useEffect, useRef, useState, type CSSProperties,
 
 type Props = { label: string; children: ReactNode; interval?: number };
 
-const arrow = "grid size-11 place-items-center rounded-full border border-ink/30 transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-coal active:bg-amber";
+const arrow = "grid size-11 place-items-center rounded-full border border-ink/30 transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-coal active:bg-amber aria-disabled:pointer-events-none aria-disabled:opacity-30";
 
 /**
  * A row of cards shown a screenful at a time: arrows, dots and swiping instead of a scrollbar. It moves on by itself while in
@@ -15,6 +15,7 @@ export function CardSlider({ label, children, interval = 5000 }: Props) {
   const list = useRef<HTMLUListElement>(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
+  const [atStart, setAtStart] = useState(true);
   const [used, setUsed] = useState(false);
   const [held, setHeld] = useState(false);
 
@@ -28,12 +29,16 @@ export function CardSlider({ label, children, interval = 5000 }: Props) {
     return { el, step, max, pages: max > 4 ? Math.ceil((max - 4) / step) + 1 : 1 };
   }, []);
 
+  const slide = useCallback((m: NonNullable<ReturnType<typeof measure>>, left: number) => {
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    m.el.scrollTo({ left: Math.max(0, Math.min(left, m.max)), behavior: calm ? "auto" : "smooth" });
+  }, []);
+
+  // Dots and the timer: to a page, going round after the last one.
   const go = useCallback((to: number) => {
     const m = measure();
-    if (!m) return;
-    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    m.el.scrollTo({ left: Math.min(((to + m.pages) % m.pages) * m.step, m.max), behavior: calm ? "auto" : "smooth" });
-  }, [measure]);
+    if (m) slide(m, (to % m.pages) * m.step);
+  }, [measure, slide]);
 
   useEffect(() => {
     const el = list.current;
@@ -42,6 +47,7 @@ export function CardSlider({ label, children, interval = 5000 }: Props) {
       const m = measure();
       if (!m) return;
       setPages(m.pages);
+      setAtStart(el.scrollLeft <= 4);
       setPage(el.scrollLeft >= m.max - 4 ? m.pages - 1 : Math.min(Math.round(el.scrollLeft / m.step), m.pages - 1));
     };
     sync();
@@ -60,6 +66,12 @@ export function CardSlider({ label, children, interval = 5000 }: Props) {
   }, [used, held, pages, page, interval, go]);
 
   const move = (to: number) => { setUsed(true); go(to); };
+  // Arrows: a screenful from where the row is now, never round the ends, so each only ever moves its own way.
+  const turn = (way: 1 | -1) => {
+    setUsed(true);
+    const m = measure();
+    if (m) slide(m, m.el.scrollLeft + way * m.step);
+  };
   return (
     <div role="group" aria-label={label} className="mx-auto mt-14 max-w-[90rem]"
       onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
@@ -78,8 +90,8 @@ export function CardSlider({ label, children, interval = 5000 }: Props) {
           ))}
         </div>
         <div className="flex gap-2">
-          <button type="button" aria-label="Əvvəlki" onClick={() => move(page - 1)} className={arrow}><span aria-hidden="true">←</span></button>
-          <button type="button" aria-label="Növbəti" onClick={() => move(page + 1)} className={arrow}><span aria-hidden="true">→</span></button>
+          <button type="button" aria-label="Əvvəlki" aria-disabled={atStart} onClick={() => turn(-1)} className={arrow}><span aria-hidden="true">←</span></button>
+          <button type="button" aria-label="Növbəti" aria-disabled={page === pages - 1} onClick={() => turn(1)} className={arrow}><span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>

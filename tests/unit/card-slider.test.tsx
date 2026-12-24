@@ -22,15 +22,53 @@ const current = () => screen.getAllByRole("button", { name: /^Slayd/ }).findInde
 const wait = (ms: number) => act(() => { vi.advanceTimersByTime(ms); });
 
 describe("CardSlider", () => {
-  it("moves a screenful with the arrows and dots, and goes round at the ends", () => {
+  it("moves a screenful with the arrows and dots", () => {
     expect(screen.getAllByRole("button", { name: /^Slayd/ })).toHaveLength(3);
     fireEvent.click(screen.getByRole("button", { name: "Növbəti" }));
     expect([current(), screen.getByRole("list").scrollLeft]).toEqual([1, 300]);
     fireEvent.click(screen.getByRole("button", { name: "Slayd 3" }));
-    fireEvent.click(screen.getByRole("button", { name: "Növbəti" }));
-    expect(current()).toBe(0);
-    fireEvent.click(screen.getByRole("button", { name: "Əvvəlki" }));
     expect(current()).toBe(2);
+    fireEvent.click(screen.getByRole("button", { name: "Əvvəlki" }));
+    expect([current(), screen.getByRole("list").scrollLeft]).toEqual([1, 300]);
+  });
+
+  it("never moves against the arrow: each one stops at its own end", () => {
+    const [prev, next] = ["Əvvəlki", "Növbəti"].map((name) => screen.getByRole("button", { name }));
+    const off = () => [prev, next].map((b) => b.getAttribute("aria-disabled"));
+    expect(off()).toEqual(["true", "false"]);
+    fireEvent.click(prev);
+    expect(screen.getByRole("list").scrollLeft).toBe(0);
+    fireEvent.click(screen.getByRole("button", { name: "Slayd 3" }));
+    expect(off()).toEqual(["false", "true"]);
+    fireEvent.click(next);
+    expect(screen.getByRole("list").scrollLeft).toBe(600);
+  });
+
+  it("goes back a whole screenful from a short last page", () => {
+    vi.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(640);
+    fireEvent(window, new Event("resize"));
+    fireEvent.click(screen.getByRole("button", { name: "Slayd 3" }));
+    expect(screen.getByRole("list").scrollLeft).toBe(340);
+    fireEvent.click(screen.getByRole("button", { name: "Əvvəlki" }));
+    expect(screen.getByRole("list").scrollLeft).toBe(40);
+  });
+
+  it("lets the left arrow finish a small swipe", () => {
+    const row = screen.getByRole("list");
+    row.scrollLeft = 100;
+    fireEvent.scroll(row);
+    const prev = screen.getByRole("button", { name: "Əvvəlki" });
+    expect([current(), prev.getAttribute("aria-disabled")]).toEqual([0, "false"]);
+    fireEvent.click(prev);
+    expect([row.scrollLeft, prev.getAttribute("aria-disabled")]).toEqual([0, "true"]);
+  });
+
+  it("still goes round by itself", () => {
+    wait(5000);
+    wait(5000);
+    expect(current()).toBe(2);
+    wait(5000);
+    expect(current()).toBe(0);
   });
 
   it("moves by itself, waits under the mouse, and stops once used", () => {
