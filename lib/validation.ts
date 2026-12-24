@@ -26,8 +26,11 @@ const str = (fd: FormData, k: string) => String(fd.get(k) ?? "");
 
 const slugField = z.string().trim().refine((s) => s === "" || SLUG.test(s), MESSAGES.slugFormat);
 /** Stored images are site paths (/media, /uploads) or https URLs (Vercel Blob). */
-const imageField = z.string().trim().refine((s) => s === "" || /^\/(media|uploads)\/[\w./-]+$/.test(s) || /^https:\/\/[^\s"'<>]+$/.test(s), "Şəkil ünvanı düzgün deyil");
-const bodyField = z.string().transform(textToBlocks).refine((b) => b.length > 0, "Mətn tələb olunur");
+const isImageUrl = (s: string) => /^\/(media|uploads)\/[\w./-]+$/.test(s) || /^https:\/\/[^\s"'<>]+$/.test(s);
+const imageField = z.string().trim().refine((s) => s === "" || isImageUrl(s), "Şəkil ünvanı düzgün deyil");
+const optionalBody = z.string().transform(textToBlocks)
+  .refine((b) => b.every((x) => x.type !== "img" || isImageUrl(x.src)), "Mətndəki şəklin ünvanı düzgün deyil");
+const bodyField = optionalBody.refine((b) => b.length > 0, "Mətn tələb olunur");
 
 const articleSchema = z.object({
   title: z.string().trim().min(1, "Başlıq tələb olunur").max(300, "Başlıq çox uzundur"),
@@ -74,7 +77,7 @@ export type RegionInput = z.infer<typeof regionSchema>;
 
 /** A village body may be left empty: the page then shows the summary. */
 const settlementSchema = z
-  .object({ name: nameField, slug: slugField, summary: summaryField, body: z.string().transform(textToBlocks), status: optional(50, "Status çox uzundur"), image: imageField })
+  .object({ name: nameField, slug: slugField, summary: summaryField, body: optionalBody, status: optional(50, "Status çox uzundur"), image: imageField })
   .transform((d) => ({ ...d, body: d.body.length ? d.body : [{ type: "p" as const, text: d.summary }] }));
 export type SettlementInput = z.infer<typeof settlementSchema>;
 

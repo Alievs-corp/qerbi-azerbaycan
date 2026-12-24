@@ -1,5 +1,5 @@
 import { parse, type HTMLElement, NodeType, type Node } from "node-html-parser";
-import type { Block, StaticPage } from "../../lib/types";
+import type { Block, StaticPage, TextBlock } from "../../lib/types";
 
 const DATE_RE = /(\d{2})\.(\d{2})\.(\d{4})/;
 
@@ -118,7 +118,7 @@ export function parseSettlementDetail(html: string): { body: Block[]; status?: s
   return { body: paragraphs(box?.querySelector("p") ?? null), status };
 }
 
-const BLOCK_TAGS: Record<string, Block["type"]> = { p: "p", h2: "h2", h3: "h3", li: "li" };
+const BLOCK_TAGS: Record<string, TextBlock["type"]> = { p: "p", h2: "h2", h3: "h3", li: "li" };
 
 export function parseStaticPage(html: string): Omit<StaticPage, "slug"> {
   const doc = root(html);

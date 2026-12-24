@@ -26,6 +26,9 @@ test("an article written in the panel appears on the site and disappears when de
   await page.locator("#title").fill("Test məqaləsi");
   await page.getByLabel("Tariximiz").check();
   await page.locator("#body").fill("Sınaq üçün yazılmış qısa mətn.");
+  await page.getByLabel("Mətnə şəkil yüklə").setInputFiles("app/opengraph-image.jpg");
+  await expect(page.locator("#body")).toHaveValue(/^Sınaq üçün yazılmış qısa mətn\.\n\n!\[\]\(\S+\)$/);
+  await page.keyboard.type("Göyçə gölü");
   await page.getByLabel("Əlavə şəkillər yüklə").setInputFiles(["app/apple-icon.png", "app/opengraph-image.jpg"]);
   await expect(page.locator("input[name=images]")).toHaveCount(2);
   await page.getByRole("button", { name: "Məqaləni yarat" }).click();
@@ -34,6 +37,10 @@ test("an article written in the panel appears on the site and disappears when de
   await page.goto("/meqaleler/test-meqalesi/");
   await expect(page.locator("h1")).toHaveText("Test məqaləsi");
   await expect(page.getByText("Sınaq üçün yazılmış qısa mətn.")).toBeVisible();
+  const photo = page.locator(".prose-az figure");
+  await expect(photo).toHaveText("Göyçə gölü");
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
   await expect(page.getByRole("list", { name: "Məqalənin şəkilləri" }).getByRole("link")).toHaveCount(2);
   // The signed-in admin is not counted; a visitor is, once.
   await expect(page.getByText("0 baxış")).toBeVisible();
