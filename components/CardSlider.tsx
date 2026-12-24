@@ -4,7 +4,14 @@ import { Children, useCallback, useEffect, useRef, useState, type CSSProperties,
 
 type Props = { label: string; children: ReactNode; interval?: number };
 
-const arrow = "grid size-11 place-items-center rounded-full border border-ink/30 transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-coal active:bg-amber aria-disabled:pointer-events-none aria-disabled:opacity-30";
+const arrow = "grid size-11 place-items-center rounded-full border border-ink/30 transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-coal active:bg-amber aria-disabled:pointer-events-none aria-disabled:opacity-55";
+
+/** Drawn, not typed: phones take the characters ← and → from fonts where the two can differ in size. */
+const ArrowIcon = ({ back = false }: { back?: boolean }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`size-5 ${back ? "-scale-x-100" : ""}`}>
+    <path d="M4 12h16m-6-6 6 6-6 6" />
+  </svg>
+);
 
 /**
  * A row of cards shown a screenful at a time: arrows, dots and swiping instead of a scrollbar. It moves on by itself while in
@@ -90,8 +97,8 @@ export function CardSlider({ label, children, interval = 5000 }: Props) {
           ))}
         </div>
         <div className="flex gap-2">
-          <button type="button" aria-label="Əvvəlki" aria-disabled={atStart} onClick={() => turn(-1)} className={arrow}><span aria-hidden="true">←</span></button>
-          <button type="button" aria-label="Növbəti" aria-disabled={page === pages - 1} onClick={() => turn(1)} className={arrow}><span aria-hidden="true">→</span></button>
+          <button type="button" aria-label="Əvvəlki" aria-disabled={atStart} onClick={() => turn(-1)} className={arrow}><ArrowIcon back /></button>
+          <button type="button" aria-label="Növbəti" aria-disabled={page === pages - 1} onClick={() => turn(1)} className={arrow}><ArrowIcon /></button>
         </div>
       </div>
     </div>

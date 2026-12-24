@@ -27,6 +27,14 @@ const pinned = () => document.querySelector(".scenes")!.hasAttribute("data-pinne
 const scroll = (y: number) => { top = -y; fireEvent.scroll(window); };
 
 describe("ScrollScenes", () => {
+  it("ignores a scroll that comes while the page is being left", () => {
+    const listen = vi.spyOn(window, "addEventListener");
+    const { unmount } = show();
+    const follow = listen.mock.calls.find(([type]) => type === "scroll")![1] as () => void;
+    unmount();
+    expect(follow).not.toThrow();
+  });
+
   it("changes the scene as the page scrolls, both ways", () => {
     show();
     expect([pinned(), live()]).toEqual([true, "Bir"]);
