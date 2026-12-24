@@ -119,6 +119,12 @@ model Contact {
   updatedAt DateTime @updatedAt
 }
 
+/// How many browsers opened the site on a day (Baku time). Only the number is kept, nothing about the visitor.
+model VisitDay {
+  day      DateTime @id @db.Date
+  visitors Int      @default(0)
+}
+
 model Video {
   id          Int      @id @default(autoincrement())
   /// The 11-character code from the YouTube link
