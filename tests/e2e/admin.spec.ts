@@ -62,6 +62,30 @@ test("an article written in the panel appears on the site and disappears when de
   expect((await page.request.get("/meqaleler/test-meqalesi/")).status()).toBe(404);
 });
 
+test("a visitor to any page is counted once a day, the admin is not", async ({ page, browser }) => {
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  const today = async () => {
+    await page.goto("/admin/");
+    return Number(await page.getByRole("region", { name: "Saytın ziyarətçiləri" }).locator("dd").first().textContent());
+  };
+  const open = async (p: Page, path: string) => {
+    const counted = p.waitForResponse((r) => r.url().endsWith("/api/visit/"));
+    await p.goto(path);
+    expect((await counted).status()).toBe(204);
+  };
+  const before = await today();
+  await open(page, "/");
+  expect(await today()).toBe(before);
+  const visitor = await (await browser.newContext()).newPage();
+  await open(visitor, "/mahallar/");
+  await open(visitor, "/foto-video/");
+  await visitor.context().close();
+  expect(await today()).toBe(before + 1);
+  await page.setViewportSize({ width: 320, height: 740 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
 test("the article list fits a phone and a tablet, with the views in sight", async ({ page }) => {
   await login(page);
   await expect(page).toHaveURL(/\/admin\/$/);

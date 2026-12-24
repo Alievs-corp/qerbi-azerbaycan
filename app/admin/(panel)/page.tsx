@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
 import { STATUSES } from "@/lib/submission-rules";
+import { visitorCounts } from "@/lib/visits";
 
 export const dynamic = "force-dynamic";
 
 
 export default async function Dashboard() {
-  const [articles, people, regions, settlements, videos, newSubs, latest, viewSum, mostRead] = await Promise.all([
+  const [articles, people, regions, settlements, videos, newSubs, latest, viewSum, mostRead, visitors] = await Promise.all([
     prisma.article.count(), prisma.person.count(), prisma.region.count(), prisma.settlement.count(), prisma.video.count(),
     prisma.submission.count({ where: { status: "yeni" } }),
     prisma.submission.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
@@ -15,6 +16,7 @@ export default async function Dashboard() {
       where: { views: { gt: 0 } }, orderBy: [{ views: "desc" }, { id: "desc" }], take: 5,
       select: { id: true, title: true, views: true },
     }),
+    visitorCounts(),
   ]);
   const totalViews = viewSum._sum.views ?? 0;
   const stats = [
@@ -28,6 +30,18 @@ export default async function Dashboard() {
   return (
     <>
       <h1 className="font-display text-4xl">Panel</h1>
+      <section aria-labelledby="visitors" className="mt-8 bg-pine p-5 text-paper">
+        <h2 id="visitors" className="font-display text-2xl">Saytın ziyarətçiləri</h2>
+        <dl className="mt-4 grid grid-cols-3 gap-4">
+          {[["Bu gün", visitors.today], ["Son 30 gün", visitors.month], ["Cəmi", visitors.total]].map(([label, value]) => (
+            <div key={label} className="flex flex-col">
+              <dd className="font-display text-3xl tabular-nums md:text-4xl">{value}</dd>
+              <dt className="text-sm text-paper/80">{label}</dt>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-sm text-paper/80">Eyni brauzer gündə bir dəfə sayılır. Admin kimi daxil olanda sayılmırsınız.</p>
+      </section>
       <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-6">
         {stats.map((s) => (
           <Link key={s.label} href={s.href} className="border-t-2 border-ink pt-3 hover:border-teal">
