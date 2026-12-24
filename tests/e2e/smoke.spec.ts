@@ -72,4 +72,22 @@ test.describe("on a 360 px phone", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
   });
+
+  test("the menu leads into a group, marks the page there, and closes on the way back", async ({ page }) => {
+    const dialog = page.getByRole("dialog", { name: "Menyu" });
+    const open = () => page.getByRole("button", { name: "Menyu" }).click();
+    await page.goto("/");
+    await open();
+    await expect(dialog.getByRole("link", { name: "Material göndər" })).toBeInViewport();
+    await dialog.getByRole("button", { name: "Arxiv" }).click();
+    await expect(dialog.getByRole("link", { name: "Xatirələr" })).toBeInViewport();
+    await dialog.getByRole("link", { name: "Foto və video" }).click();
+    await expect(page).toHaveURL(/\/foto-video\/$/);
+    await expect(dialog).toBeHidden();
+    await open();
+    await expect(dialog.getByRole("link", { name: "Foto və video" })).toHaveAttribute("aria-current", "page");
+    await page.goBack();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(dialog).toBeHidden();
+  });
 });
