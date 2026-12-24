@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { textToBlocks } from "./blocks";
-import { type Network, NETWORK_KEYS, NETWORKS, socialUrl } from "./social";
+import { type Network, SOCIAL_KEYS, NETWORKS, socialUrl } from "./social";
 import { KINDS } from "./submission-rules";
 import { youtubeId } from "./youtube";
 import { MAX_GALLERY_IMAGES, UPLOAD_MESSAGES } from "./upload-rules";
@@ -128,7 +128,7 @@ const contactSchema = z.object({
   instagram: socialField("instagram"), facebook: socialField("facebook"), youtube: socialField("youtube"),
   tiktok: socialField("tiktok"), telegram: socialField("telegram"), otherSocial: socialField(),
 });
-export const parseContactForm = (fd: FormData) => contactSchema.safeParse(pick(fd, ["phone", "whatsapp", "email", "address", ...NETWORK_KEYS, "otherSocial"]));
+export const parseContactForm = (fd: FormData) => contactSchema.safeParse(pick(fd, ["phone", "whatsapp", "email", "address", ...SOCIAL_KEYS]));
 
 const submissionSchema = z.object({
   name: z.string().trim().min(1, "Adınızı yazın").max(200, "Ad çox uzundur"),
