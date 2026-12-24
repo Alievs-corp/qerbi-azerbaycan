@@ -4,7 +4,7 @@ const ROUTES = [
   "/", "/tariximiz/", "/medeni-irs/", "/mahallar/", "/mahallar/goyce/", "/sexsiyyetler/",
   "/xeriteler/", "/senedler/", "/arasdirmalar/", "/foto-video/", "/xatireler/",
   "/layihe-haqqinda/", "/haqqimizda/", "/meqsed/", "/menbeler/", "/foto-menbeleri/",
-  "/elaqe/", "/material-gonder/", "/meqaleler/irevan-xanligi/",
+  "/elaqe/", "/material-gonder/", "/mexfilik/", "/meqaleler/irevan-xanligi/",
 ];
 
 async function brokenImages(page: Page) {
@@ -57,7 +57,7 @@ test("both fonts have every Azerbaijani letter", async ({ page }) => {
 test.describe("on a 360 px phone", () => {
   test.use({ viewport: { width: 360, height: 780 } });
 
-  for (const route of ["/", "/meqaleler/irevan-xanligi/", "/material-gonder/", "/mahallar/", "/sexsiyyetler/", "/foto-menbeleri/"]) {
+  for (const route of ["/", "/meqaleler/irevan-xanligi/", "/material-gonder/", "/mahallar/", "/sexsiyyetler/", "/foto-menbeleri/", "/mexfilik/"]) {
     test(`${route} does not scroll sideways`, async ({ page }) => {
       await page.goto(route);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

@@ -2,6 +2,7 @@
 
 import { type ReactNode, useActionState, useState } from "react";
 import { FilesField } from "@/components/FilesField";
+import { withBase } from "@/lib/base";
 import type { ContactInfo } from "@/lib/contact";
 import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { type Kind, KINDS } from "@/lib/submission-rules";
@@ -80,6 +81,11 @@ export function SubmitForm({ action, kind, contact }: Props) {
       </div>
 
       {err.form && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 font-medium text-red-800">{err.form}</p>}
+      {/* In a new tab, so nothing typed or uploaded is lost. */}
+      <p className="text-sm text-ink/70">
+        Məlumatlarınızı yalnız materialı yoxlamaq və sizinlə əlaqə saxlamaq üçün istifadə edirik.{" "}
+        <a href={withBase("/mexfilik/")} target="_blank" rel="noopener" aria-label="Məxfilik haqqında ətraflı (yeni pəncərədə açılır)" className="font-semibold underline underline-offset-4">Ətraflı</a>
+      </p>
       <div className="flex flex-wrap items-center gap-4">
         <button disabled={pending || uploading} className="caps rounded-full bg-ink px-8 py-4 text-bone transition-colors hover:bg-coal disabled:opacity-60">
           {pending ? "Göndərilir…" : uploading ? "Fayl yüklənir…" : "Materialı göndər"}
