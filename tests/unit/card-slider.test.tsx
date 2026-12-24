@@ -32,6 +32,13 @@ describe("CardSlider", () => {
     expect([current(), screen.getByRole("list").scrollLeft]).toEqual([1, 300]);
   });
 
+  it("draws both arrows alike, one the mirror of the other", () => {
+    const [prev, next] = ["Əvvəlki", "Növbəti"].map((name) => screen.getByRole("button", { name }).querySelector("svg")!);
+    expect(prev.innerHTML).toBe(next.innerHTML);
+    expect([prev, next].map((s) => s.classList.contains("size-5"))).toEqual([true, true]);
+    expect([prev, next].map((s) => s.classList.contains("-scale-x-100"))).toEqual([true, false]);
+  });
+
   it("never moves against the arrow: each one stops at its own end", () => {
     const [prev, next] = ["Əvvəlki", "Növbəti"].map((name) => screen.getByRole("button", { name }));
     const off = () => [prev, next].map((b) => b.getAttribute("aria-disabled"));

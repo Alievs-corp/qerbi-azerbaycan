@@ -25,7 +25,8 @@ export function ScrollScenes({ scenes }: { scenes: Scene[] }) {
     if (!el || typeof ResizeObserver === "undefined") return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const check = () => {
-      const room = screen.current!.offsetHeight - (window.innerWidth < 768 ? 120 : 150);
+      if (!screen.current) return;
+      const room = screen.current.offsetHeight - (window.innerWidth < 768 ? 120 : 150);
       setPinned(!calm.matches && [...el.querySelectorAll<HTMLElement>(".scene-text")].every((t) => t.offsetHeight <= room));
     };
     const ro = new ResizeObserver(check);
@@ -39,7 +40,9 @@ export function ScrollScenes({ scenes }: { scenes: Scene[] }) {
     const el = box.current;
     if (!pinned || !el) return;
     const follow = () => {
-      const at = Math.min(Math.max(-el.getBoundingClientRect().top / (el.offsetHeight - screen.current!.offsetHeight), 0), 1) * count;
+      // Leaving the page scrolls it once more, when the parts are already gone.
+      if (!screen.current) return;
+      const at = Math.min(Math.max(-el.getBoundingClientRect().top / (el.offsetHeight - screen.current.offsetHeight), 0), 1) * count;
       setActive(Math.min(Math.floor(at), count - 1));
     };
     follow();
