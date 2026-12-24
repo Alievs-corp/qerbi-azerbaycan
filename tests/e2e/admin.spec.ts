@@ -73,6 +73,9 @@ test("a social link saved in the panel appears on the site and goes away when em
   await login(page);
   await expect(page).toHaveURL(/\/admin\/$/);
   await page.goto("/admin/elaqe/");
+  await expect(page.locator("#instagram")).toHaveCount(0);
+  await page.getByRole("button", { name: "Sosial şəbəkə linki əlavə et" }).click();
+  await page.getByRole("button", { name: "Instagram", exact: true }).click();
   await page.locator("#instagram").fill("instagram.com/qerbi_test");
   await page.getByRole("button", { name: "Dəyişiklikləri saxla" }).click();
   await expect(page).toHaveURL(/saxlandi=/);
@@ -83,7 +86,7 @@ test("a social link saved in the panel appears on the site and goes away when em
   await expect(page.locator("main").getByRole("link", { name: "Instagram" })).toBeVisible();
 
   await page.goto("/admin/elaqe/");
-  await page.locator("#instagram").fill("");
+  await page.getByRole("button", { name: "Instagram linkini sil" }).click();
   await page.getByRole("button", { name: "Dəyişiklikləri saxla" }).click();
   await expect(page).toHaveURL(/saxlandi=/);
   await page.goto("/");

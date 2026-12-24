@@ -11,7 +11,9 @@ export type Network = keyof typeof NETWORKS;
 export const NETWORK_KEYS = Object.keys(NETWORKS) as Network[];
 
 /** `otherSocial` is a link to any network that is not in the list. */
-export type Socials = Record<Network | "otherSocial", string>;
+export type SocialKey = Network | "otherSocial";
+export const SOCIAL_KEYS: SocialKey[] = [...NETWORK_KEYS, "otherSocial"];
+export type Socials = Record<SocialKey, string>;
 export const NO_SOCIALS: Socials = { instagram: "", facebook: "", youtube: "", tiktok: "", telegram: "", otherSocial: "" };
 
 export type SocialLink = { network: Network | "other"; label: string; url: string };

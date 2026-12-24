@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { NETWORK_KEYS, NETWORKS } from "@/lib/social";
 
 export type FieldDef = {
   name: string;
   label: string;
-  kind?: "text" | "textarea" | "image" | "slug";
+  /** "socials" stands for all the social network links together (SOCIAL_KEYS) */
+  kind?: "text" | "textarea" | "image" | "slug" | "socials";
   hint?: ReactNode;
   rows?: number;
   /** for kind "slug": the field it is derived from, and the public path shown in the hint */
@@ -55,6 +55,5 @@ export const CONTACT_FIELDS: FieldDef[] = [
   { name: "whatsapp", label: "WhatsApp nömrəsi (istəyə görə)", hint: "Boş qalsa telefon nömrəsi işlədilir." },
   { name: "email", label: "E-poçt (istəyə görə)", hint: "Boş qalsa saytda göstərilmir." },
   { name: "address", label: "Ünvan (istəyə görə)", kind: "textarea", rows: 2, hint: "Boş qalsa saytda göstərilmir." },
-  ...NETWORK_KEYS.map((k): FieldDef => ({ name: k, label: `${NETWORKS[k].label} linki (istəyə görə)`, hint: `Məsələn: ${NETWORKS[k].example}. Boş qalsa saytda göstərilmir.` })),
-  { name: "otherSocial", label: "Başqa sosial şəbəkə linki (istəyə görə)", hint: "Yuxarıda olmayan şəbəkə üçün. Saytda ünvanın adı ilə görünür, məsələn: linkedin.com" },
+  { name: "socials", label: "Sosial şəbəkə linkləri", kind: "socials" },
 ];
