@@ -10,7 +10,7 @@ export default function Page() {
     <>
       <h1 className="font-display text-4xl">Yeni video</h1>
       <AdminForm fields={VIDEO_FIELDS} action={createVideo} submitLabel="Videonu əlavə et" cancelHref="/admin/videolar/"
-        initial={{ link: "", title: "", place: "", description: "" }} />
+        initial={{ source: "fayl", title: "", place: "", description: "" }} />
     </>
   );
 }

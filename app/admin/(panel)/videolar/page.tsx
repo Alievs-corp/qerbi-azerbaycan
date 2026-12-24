@@ -7,7 +7,7 @@ import { youtubeThumb } from "@/lib/youtube";
 export const metadata: Metadata = { title: "Foto və video" };
 export const dynamic = "force-dynamic";
 
-type Row = { href: string; thumb: string; title: string; place?: string };
+type Row = { href: string; thumb?: string; title: string; place?: string };
 
 function List({ heading, rows, empty }: { heading: string; rows: Row[]; empty: string }) {
   return (
@@ -20,7 +20,11 @@ function List({ heading, rows, empty }: { heading: string; rows: Row[]; empty: s
           {rows.map((r) => (
             <li key={r.href}>
               <Link href={r.href} className="flex items-center gap-4 py-3 hover:bg-white/60">
-                <img src={r.thumb} alt="" loading="lazy" className="aspect-video w-24 shrink-0 bg-teal/20 object-cover" />
+                {r.thumb ? (
+                  <img src={r.thumb} alt="" loading="lazy" className="aspect-video w-24 shrink-0 bg-teal/20 object-cover" />
+                ) : (
+                  <span aria-hidden="true" className="aspect-video w-24 shrink-0 bg-teal/20" />
+                )}
                 <span className="min-w-0 break-words font-display text-lg">{r.title}</span>
                 {r.place && <span className="text-sm text-ink/60">{r.place}</span>}
               </Link>
@@ -48,7 +52,7 @@ export default async function Page() {
       <List heading="Fotolar" empty="Hələ foto yoxdur. İlk fotonu əlavə edəndə o, «Foto və video» səhifəsində görünəcək."
         rows={photos.map((p) => ({ href: `/admin/videolar/foto/${p.id}/`, thumb: withBase(p.image), title: p.title, place: p.place }))} />
       <List heading="Videolar" empty="Hələ video yoxdur. İlk videonu əlavə edəndə o, «Foto və video» səhifəsində və ana səhifədə görünəcək."
-        rows={videos.map((v) => ({ href: `/admin/videolar/${v.id}/`, thumb: youtubeThumb(v.youtubeId), title: v.title, place: v.place }))} />
+        rows={videos.map((v) => ({ href: `/admin/videolar/${v.id}/`, thumb: v.youtubeId ? youtubeThumb(v.youtubeId) : v.poster && withBase(v.poster), title: v.title, place: v.place }))} />
     </>
   );
 }

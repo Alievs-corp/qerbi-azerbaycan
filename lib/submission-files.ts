@@ -13,6 +13,9 @@ const USABLE = 23 * HOUR;
 const MAX_WAITING_BYTES = 20 * 1024 ** 3;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
+/** Belongs to neither a submission nor a published video. */
+const UNATTACHED = { submissionId: null, video: null };
+
 /** An answer meant for the visitor. */
 export class FileError extends Error {
   constructor(message: string, readonly status = 400) {
@@ -21,10 +24,10 @@ export class FileError extends Error {
 }
 
 export async function cleanUpExpired(now = Date.now()): Promise<void> {
-  const old = await prisma.submissionFile.findMany({ where: { submissionId: null, createdAt: { lt: new Date(now - EXPIRES) } }, take: 50 });
+  const old = await prisma.submissionFile.findMany({ where: { ...UNATTACHED, createdAt: { lt: new Date(now - EXPIRES) } }, take: 50 });
   for (const f of old) {
     await removeStored(f);
-    await prisma.submissionFile.deleteMany({ where: { id: f.id, submissionId: null } });
+    await prisma.submissionFile.deleteMany({ where: { id: f.id, ...UNATTACHED } });
   }
 }
 
@@ -33,7 +36,7 @@ export async function startFile(name: string, size: number): Promise<string> {
   if (!type) throw new FileError(FILE_MESSAGES.badType);
   const problem = checkSize(type, size);
   if (problem) throw new FileError(problem);
-  const waiting = await prisma.submissionFile.aggregate({ where: { submissionId: null }, _sum: { size: true } });
+  const waiting = await prisma.submissionFile.aggregate({ where: UNATTACHED, _sum: { size: true } });
   if ((waiting._sum.size ?? 0) + size > MAX_WAITING_BYTES) throw new FileError(FILE_MESSAGES.full, 503);
   return (await prisma.submissionFile.create({ data: { name: name.slice(-200), size } })).id;
 }
@@ -87,7 +90,19 @@ export async function storePart(id: string, n: number, body: Uint8Array): Promis
 export async function attachable(ids: string[]) {
   if (!ids.every((id) => UUID.test(id))) return null;
   const files = await prisma.submissionFile.findMany({
-    where: { id: { in: ids }, ready: true, submissionId: null, createdAt: { gt: new Date(Date.now() - USABLE) } },
+    where: { id: { in: ids }, ready: true, ...UNATTACHED, createdAt: { gt: new Date(Date.now() - USABLE) } },
   });
   return files.length === ids.length ? files : null;
+}
+
+/** Removes a file its video no longer uses. If the storage is out of reach, the daily clean-up tries again. */
+export async function dropFile(id: string): Promise<void> {
+  const file = await findFile(id);
+  if (!file) return;
+  try {
+    await removeStored(file);
+    await prisma.submissionFile.deleteMany({ where: { id, ...UNATTACHED } });
+  } catch (e) {
+    console.error("video file removal failed", e);
+  }
 }

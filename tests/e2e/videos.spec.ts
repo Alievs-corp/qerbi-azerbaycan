@@ -19,6 +19,7 @@ test("a video added in the panel plays on the site and disappears when deleted",
 
   await page.goto("/admin/videolar/yeni/");
   await page.locator("#title").fill("Göyçə gölündən görüntülər");
+  await page.getByRole("button", { name: "YouTube linki" }).click();
   await page.locator("#link").fill("https://vimeo.com/12345");
   await page.getByRole("button", { name: "Videonu əlavə et" }).click();
   await expect(page.locator("#link-error")).toHaveText("YouTube linki düzgün deyil");
@@ -39,6 +40,38 @@ test("a video added in the panel plays on the site and disappears when deleted",
 
   await page.goto("/admin/videolar/");
   await page.getByRole("link", { name: /Göyçə gölündən görüntülər/ }).click();
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Videonu sil" }).click();
+  await expect(page).toHaveURL(/\/admin\/videolar\/(\?.*)?$/);
+  await page.goto("/foto-video/");
+  await expect(page.getByText("Bu bölmə sizin materiallarınızla dolacaq.")).toBeVisible();
+});
+
+test("a video file uploaded in the panel plays on the site and disappears when deleted", async ({ page }) => {
+  await page.goto("/admin/giris/");
+  await page.locator("input[name=username]").fill(E2E_ADMIN.username);
+  await page.locator("input[name=password]").fill(E2E_ADMIN.password);
+  await page.getByRole("button", { name: "Daxil ol" }).click();
+  await expect(page).toHaveURL(/\/admin\/$/);
+
+  await page.goto("/admin/videolar/yeni/");
+  await page.locator("#title").fill("Kənd toyu");
+  await page.getByRole("button", { name: "Videonu əlavə et" }).click();
+  await expect(page.getByText("Video seçin", { exact: true })).toBeVisible();
+  await page.getByLabel("Video faylı seç").setInputFiles("tests/e2e/fixtures/toy.webm");
+  await expect(page.getByText("✓ Yükləndi")).toBeVisible();
+  await expect(page.locator("input[name=poster]")).toHaveValue(/^\/uploads\/.+\.jpg$/);
+  await page.getByRole("button", { name: "Videonu əlavə et" }).click();
+  await expect(page).toHaveURL(/\/admin\/videolar\/(\?.*)?$/);
+
+  await page.goto("/foto-video/");
+  await expect(page.locator("video")).toHaveCount(0);
+  await page.getByRole("button", { name: "Videonu oynat: Kənd toyu" }).click();
+  await expect.poll(() => page.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+
+  await page.goto("/admin/videolar/");
+  await page.getByRole("link", { name: /Kənd toyu/ }).click();
+  await expect(page.locator("video")).toBeVisible();
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Videonu sil" }).click();
   await expect(page).toHaveURL(/\/admin\/videolar\/(\?.*)?$/);

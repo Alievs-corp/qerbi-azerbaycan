@@ -26,7 +26,10 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <DeleteButton action={deleteVideo.bind(null, v.id)} label="Videonu sil" confirmText={`"${v.title}" silinsin? Bunu geri qaytarmaq olmur.`} />
       </div>
       <AdminForm fields={VIDEO_FIELDS} action={updateVideo.bind(null, v.id)} submitLabel="Dəyişiklikləri saxla" cancelHref="/admin/videolar/"
-        initial={{ link: youtubeLink(v.youtubeId), title: v.title, place: v.place ?? "", description: v.description ?? "" }} />
+        initial={{
+          source: v.youtubeId ? "youtube" : "fayl", link: v.youtubeId ? youtubeLink(v.youtubeId) : "", file: v.fileId ?? "", poster: v.poster ?? "",
+          title: v.title, place: v.place ?? "", description: v.description ?? "",
+        }} />
     </>
   );
 }

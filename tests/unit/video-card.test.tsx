@@ -18,6 +18,18 @@ describe("VideoCard", () => {
     expect(document.activeElement).toBe(player);
   });
 
+  it("plays an uploaded file in the page, and offers it for download when the browser cannot play it", () => {
+    const { container } = render(<VideoCard video={{ id: 2, src: "/videos/x/", poster: "/uploads/a.jpg", title: "Kənd toyu" }} />);
+    expect(container.querySelector("img")!.getAttribute("src")).toBe("/uploads/a.jpg");
+    expect(container.querySelector("video")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Videonu oynat: Kənd toyu" }));
+    const player = container.querySelector("video")!;
+    expect(player.getAttribute("src")).toBe("/videos/x/");
+    expect(document.activeElement).toBe(player);
+    fireEvent.error(player);
+    expect(screen.getByRole("link", { name: "Videonu yüklə" }).getAttribute("href")).toBe("/videos/x/?download");
+  });
+
   it("shows the place and description only when there are any", () => {
     const { container, rerender } = render(<VideoCard video={video} />);
     expect(container.textContent).toContain("Sahildən görüntülər.");
