@@ -91,3 +91,16 @@ test.describe("on a 360 px phone", () => {
     await expect(dialog).toBeHidden();
   });
 });
+
+// Playwright calls an element with opacity 0 visible, so the opacity is checked here.
+for (const height of [720, 1080]) {
+  test(`the last row of the footer shows at the end of the page, ${height} px high window`, async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height });
+    await page.goto("/");
+    const link = page.locator("footer").getByRole("link", { name: "Məxfilik" });
+    await expect.poll(async () => {
+      await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+      return link.evaluate((el) => el.checkVisibility({ opacityProperty: true }));
+    }).toBe(true);
+  });
+}
