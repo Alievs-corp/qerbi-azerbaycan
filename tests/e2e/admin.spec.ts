@@ -19,6 +19,17 @@ test("a wrong password is refused", async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/giris\/$/);
 });
 
+test("the eye shows the password and hides it again", async ({ page }) => {
+  await page.goto("/admin/giris/");
+  const password = page.getByLabel("Şifrə", { exact: true });
+  await password.fill("gizli-parol");
+  await page.getByRole("button", { name: "Şifrəni göstər" }).click();
+  await expect(password).toHaveAttribute("type", "text");
+  await expect(password).toHaveValue("gizli-parol");
+  await page.getByRole("button", { name: "Şifrəni gizlət" }).click();
+  await expect(password).toHaveAttribute("type", "password");
+});
+
 test("signing out asks first", async ({ page }) => {
   await login(page);
   await expect(page).toHaveURL(/\/admin\/$/);
