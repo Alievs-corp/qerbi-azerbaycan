@@ -61,6 +61,14 @@ test("a video file uploaded in the panel plays on the site and disappears when d
   await page.getByLabel("Video faylı seç").setInputFiles("tests/e2e/fixtures/toy.webm");
   await expect(page.getByText("✓ Yükləndi")).toBeVisible();
   await expect(page.locator("input[name=poster]")).toHaveValue(/^\/uploads\/.+\.jpg$/);
+  const brightest = await page.locator("video").evaluate(async (v: HTMLVideoElement) => {
+    const still = await createImageBitmap(await (await fetch(v.poster)).blob());
+    const canvas = new OffscreenCanvas(still.width, still.height);
+    const x = canvas.getContext("2d")!;
+    x.drawImage(still, 0, 0);
+    return x.getImageData(0, 0, still.width, still.height).data.reduce((max, b, i) => (i % 4 < 3 ? Math.max(max, b) : max), 0);
+  });
+  expect(brightest).toBeGreaterThan(100);
   await page.getByRole("button", { name: "Videonu əlavə et" }).click();
   await expect(page).toHaveURL(/\/admin\/videolar\/(\?.*)?$/);
 

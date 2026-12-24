@@ -11,7 +11,7 @@ vi.mock("@/app/actions/upload", () => ({ uploadImage: vi.fn(async () => ({ url: 
 
 beforeEach(() => {
   uploadFile.mockReset().mockResolvedValue("id-1");
-  capturePoster.mockReset().mockResolvedValue(new Blob(["x"]));
+  capturePoster.mockReset().mockResolvedValue({ still: new Blob(["x"]), playable: true });
 });
 afterEach(cleanup);
 
@@ -40,12 +40,20 @@ describe("VideoField", () => {
   });
 
   it("warns about a video this browser cannot play, but takes it", async () => {
-    capturePoster.mockResolvedValue(null);
+    capturePoster.mockResolvedValue({ still: null, playable: false });
     const { container } = show();
     choose("iphone.mov");
     await screen.findByText("✓ Yükləndi");
     expect(screen.getByText(/brauzer bu videonu oynada bilmir/i)).toBeTruthy();
     expect([value(container, "file"), value(container, "poster")]).toEqual(["id-1", ""]);
+  });
+
+  it("does not blame the format when only the still is missing", async () => {
+    capturePoster.mockResolvedValue({ still: null, playable: true });
+    show();
+    choose("toy.mp4");
+    await screen.findByText("✓ Yükləndi");
+    expect(screen.queryByText(/oynada bilmir/i)).toBeNull();
   });
 
   it("starts on the YouTube link when that is what the video has", () => {
