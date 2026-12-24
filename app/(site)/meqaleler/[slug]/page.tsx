@@ -7,7 +7,7 @@ import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
 import { ViewCount } from "@/components/ViewCount";
-import { withBase } from "@/lib/base";
+import { photo } from "@/lib/photo";
 import { getArticle, getArticles } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { bodyDescription, pageMeta } from "@/lib/seo";
@@ -48,7 +48,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${article.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
         {article.image && (
           <StickyPhoto title={article.title} note={formatDate(article.date)}>
-            <img src={withBase(article.image)} alt="" className="h-auto max-h-[70vh] w-full rounded object-contain md:max-h-[calc(100dvh-14rem)]" />
+            <img {...photo(article.image, "(min-width: 1024px) 26rem, (min-width: 768px) 18rem, 100vw")} alt="" className="h-auto max-h-[70vh] w-full rounded object-contain md:max-h-[calc(100dvh-14rem)]" />
           </StickyPhoto>
         )}
         <div>

@@ -5,7 +5,7 @@ import { initials } from "@/components/PersonCard";
 import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
-import { withBase } from "@/lib/base";
+import { photo } from "@/lib/photo";
 import { getPerson } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { bodyDescription, pageMeta } from "@/lib/seo";
@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16 md:px-10 md:py-20">
         <StickyPhoto title={person.name} note={person.years}>
           {person.image ? (
-            <img src={withBase(person.image)} alt={person.name} className="h-auto max-h-[70vh] w-full rounded object-contain grayscale md:max-h-[calc(100dvh-14rem)]" />
+            <img {...photo(person.image, "(min-width: 1024px) 22rem, (min-width: 768px) 18rem, 100vw")} alt={person.name} className="h-auto max-h-[70vh] w-full rounded object-contain grayscale md:max-h-[calc(100dvh-14rem)]" />
           ) : (
             <div aria-hidden="true" className="flex aspect-[4/5] items-center justify-center rounded bg-smoke text-8xl font-medium text-bone/30">
               {initials(person.name)}

@@ -1,5 +1,5 @@
 import type { Block } from "@/lib/types";
-import { withBase } from "@/lib/base";
+import { photo } from "@/lib/photo";
 import { Letters } from "./Letters";
 
 /** Renders scraped content blocks; consecutive list items are grouped into one list. Each paragraph comes in as it is reached. */
@@ -16,7 +16,7 @@ export function Prose({ blocks, className = "" }: { blocks: Block[]; className?:
     else if (b.type === "h3") out.push(<h3 key={i} data-reveal="letters" aria-label={b.text}><Letters text={b.text} /></h3>);
     else if (b.type === "img") out.push(
       <figure key={i} data-reveal="rise">
-        <img src={withBase(b.src)} alt="" loading="lazy" />
+        <img {...photo(b.src, "(min-width: 768px) 65vw, 100vw")} alt="" loading="lazy" />
         {b.text && <figcaption>{b.text}</figcaption>}
       </figure>,
     );

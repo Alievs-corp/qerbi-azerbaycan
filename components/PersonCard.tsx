@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { withBase } from "@/lib/base";
+import { photo } from "@/lib/photo";
 import type { Person } from "@/lib/types";
 
 export function initials(name: string): string {
@@ -11,7 +11,7 @@ export function PersonCard({ person }: { person: Person }) {
     <Link href={`/sexsiyyetler/${person.slug}/`} className="group block">
       <div className="photo-in portrait aspect-[3/4] overflow-hidden rounded-md bg-smoke">
         {person.image ? (
-          <img src={withBase(person.image)} alt="" loading="lazy"
+          <img {...photo(person.image, "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw")} alt="" loading="lazy"
             className="h-full w-full object-cover object-top transition duration-700" />
         ) : (
           <div aria-hidden="true" className="flex h-full items-center bg-smoke justify-center text-7xl font-medium text-bone/30">

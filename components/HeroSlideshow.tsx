@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { withBase } from "@/lib/base";
+import { FULL_WIDTH, photo } from "@/lib/photo";
 import { focusStyle } from "@/lib/focus";
 
 type Props = { images: string[]; interval?: number; className?: string; numbered?: boolean };
@@ -26,7 +26,7 @@ export function HeroSlideshow({ images, interval = 7000, className = "", numbere
       {/* content-visibility stops the zoom while the cover is off screen. */}
       <div aria-hidden="true" className={`absolute inset-0 overflow-hidden [content-visibility:auto] ${className || "-z-10"}`}>
         {images.map((src, i) => (
-          <img key={src} src={withBase(src)} alt="" data-active={i === active}
+          <img key={src} {...photo(src, FULL_WIDTH)} alt="" data-active={i === active}
             loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"}
             className={`kenburns graded absolute inset-0 h-full w-full object-cover transition-opacity duration-[2000ms] ease-in-out ${i === active ? "opacity-100" : "opacity-0"}`}
             style={{ animationDelay: `${-i * 5}s`, ...focusStyle(src) }} />

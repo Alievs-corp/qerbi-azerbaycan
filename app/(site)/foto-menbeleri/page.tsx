@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { withBase } from "@/lib/base";
+import { photo } from "@/lib/photo";
 import { getCredits } from "@/lib/content";
 import { staticMeta } from "@/lib/seo";
 
@@ -15,7 +15,7 @@ export default function Page() {
         <ul className="grid grid-cols-1 gap-10 md:grid-cols-2">
           {getCredits().map((c) => (
             <li key={c.file} data-reveal="rise" className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 break-words md:grid-cols-[8rem_minmax(0,1fr)] md:gap-5">
-              <img src={withBase(c.file)} alt="" loading="lazy" className="h-auto w-full" />
+              <img {...photo(c.file, "8rem")} alt="" loading="lazy" className="h-auto w-full" />
               <div>
                 <p className="font-display text-xl">{c.author}</p>
                 <p className="text-sm text-bone/70">{c.license}</p>
