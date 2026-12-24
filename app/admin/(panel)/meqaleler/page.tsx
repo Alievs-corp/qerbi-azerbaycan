@@ -13,7 +13,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const q = ((await searchParams).q ?? "").trim();
   const articles = (await prisma.article.findMany({
     orderBy: [{ date: "desc" }, { id: "desc" }],
-    select: { id: true, slug: true, title: true, date: true, categories: true, published: true },
+    select: { id: true, slug: true, title: true, date: true, categories: true, published: true, views: true },
   })).filter((a) => azIncludes(a.title, q));
   return (
     <>
@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
         <div className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[40rem] text-left">
             <thead className="border-b-2 border-ink text-sm text-ink/70">
-              <tr><th className="py-2 pr-4 font-medium">Başlıq</th><th className="py-2 pr-4 font-medium">Tarix</th><th className="py-2 pr-4 font-medium">Bölmə</th><th className="py-2 font-medium">Status</th></tr>
+              <tr><th className="py-2 pr-4 font-medium">Başlıq</th><th className="py-2 pr-4 font-medium">Tarix</th><th className="py-2 pr-4 font-medium">Bölmə</th><th className="py-2 pr-4 text-right font-medium">Baxış</th><th className="py-2 font-medium">Status</th></tr>
             </thead>
             <tbody className="divide-y divide-ink/10">
               {articles.map((a) => (
@@ -40,6 +40,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
                   <td className="py-3 pr-4"><Link href={`/admin/meqaleler/${a.id}/`} className="font-display text-lg hover:text-teal hover:underline">{a.title}</Link></td>
                   <td className="whitespace-nowrap py-3 pr-4 text-sm">{formatDate(a.date.toISOString().slice(0, 10))}</td>
                   <td className="py-3 pr-4 text-sm">{a.categories.map((c) => CATEGORY[c] ?? c).join(", ")}</td>
+                  <td className="py-3 pr-4 text-right text-sm tabular-nums">{a.views}</td>
                   <td className="py-3 text-sm">{a.published ? "Dərc olunub" : <span className="text-red-800">Gizli</span>}</td>
                 </tr>
               ))}

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { textToBlocks } from "./blocks";
 import { KINDS } from "./submission-rules";
+import { MAX_GALLERY_IMAGES, UPLOAD_MESSAGES } from "./upload-rules";
 
 export type FieldErrors = Record<string, string>;
 export type FormState = { errors?: FieldErrors };
@@ -31,6 +32,7 @@ const articleSchema = z.object({
   date: z.string().trim().refine(isIsoDate, "Tarix düzgün deyil"),
   categories: z.array(z.enum(["tarix", "medeni-irs"], { message: "Kateqoriya düzgün deyil" })).min(1, "Ən azı bir kateqoriya seçin"),
   image: imageField,
+  images: z.array(imageField).max(MAX_GALLERY_IMAGES, UPLOAD_MESSAGES.tooMany).transform((xs) => [...new Set(xs.filter(Boolean))]),
   author: z.string().trim().max(200, "Müəllif adı çox uzundur"),
   body: bodyField,
   published: z.boolean(),
@@ -49,7 +51,7 @@ export function fieldErrors(error: z.ZodError): FieldErrors {
 export function parseArticleForm(fd: FormData) {
   return articleSchema.safeParse({
     title: str(fd, "title"), slug: str(fd, "slug"), date: str(fd, "date"),
-    categories: fd.getAll("categories").map(String), image: str(fd, "image"), author: str(fd, "author"),
+    categories: fd.getAll("categories").map(String), image: str(fd, "image"), images: fd.getAll("images").map(String), author: str(fd, "author"),
     body: str(fd, "body"), published: fd.get("published") === "on",
   });
 }
