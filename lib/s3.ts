@@ -1,11 +1,11 @@
 import "server-only";
 import { GetObjectCommand, NoSuchKey, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 
-/** Admin uploads go to a private S3 bucket (Hetzner Object Storage) when S3_BUCKET is set. */
+/** Admin uploads and submission files go to a private S3 bucket (Hetzner Object Storage) when S3_BUCKET is set. */
 export const s3Bucket = () => process.env.S3_BUCKET || "";
 
 let client: S3Client | undefined;
-const s3 = () =>
+export const s3 = () =>
   (client ??= new S3Client({
     endpoint: process.env.S3_ENDPOINT,
     region: process.env.S3_REGION,

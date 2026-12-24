@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useActionState, useState } from "react";
+import { FilesField } from "@/components/FilesField";
 import type { ContactInfo } from "@/lib/contact";
 import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { type Kind, KINDS } from "@/lib/submission-rules";
@@ -14,11 +15,12 @@ const input =
   "w-full rounded-md border border-ink/15 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-night focus:ring-4 focus:ring-night/15 aria-[invalid=true]:border-red-700";
 
 /**
- * Public "send us material" form. Text and a link only: files go through Google Drive or Dropbox.
+ * Public "send us material" form. Files upload while the form is being filled in; anything bigger goes as a link.
  * Inputs are controlled so a rejected submission keeps what was typed; WhatsApp is offered with the same text.
  */
 export function SubmitForm({ action, kind, contact }: Props) {
   const [v, setV] = useState({ ...EMPTY, kind: kind ?? EMPTY.kind });
+  const [uploading, setUploading] = useState(false);
   const [state, formAction, pending] = useActionState(action, {});
   const form = useEarlyInput<HTMLFormElement>((el) => setV((s) => ({ ...s, ...typedValues(el, Object.keys(EMPTY)) })));
   const err = state.errors ?? {};
@@ -67,8 +69,9 @@ export function SubmitForm({ action, kind, contact }: Props) {
       </div>
       {!kind && field("place", "Hansı kənd və ya mahal (istəyə görə)", (a) => <input {...a} value={v.place} onChange={set("place")} placeholder="Məsələn: Göyçə, Ağkilsə" className={input} />)}
       {field("description", kind ? "Müraciətiniz" : "Material haqqında", (a) => <textarea {...a} value={v.description} onChange={set("description")} rows={6} required className={input} />)}
+      {!kind && <FilesField kind={v.kind} error={err.files} onPending={setUploading} />}
       {!kind && field("link", "Link (istəyə görə)", (a) => <input {...a} value={v.link} onChange={set("link")} type="url" inputMode="url" placeholder="https://drive.google.com/…" className={input} />,
-        "Fayl yükləmək olmur: fotoları və sənədləri Google Drive və ya Dropbox-a qoyub linkini bura yazın.")}
+        "Faylınız daha böyükdürsə, onu Google Drive və ya Dropbox-a qoyub linkini bura yazın.")}
 
       {/* Left empty by people; bots fill it in. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -78,8 +81,8 @@ export function SubmitForm({ action, kind, contact }: Props) {
 
       {err.form && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 font-medium text-red-800">{err.form}</p>}
       <div className="flex flex-wrap items-center gap-4">
-        <button disabled={pending} className="caps rounded-full bg-ink px-8 py-4 text-bone transition-colors hover:bg-coal disabled:opacity-60">
-          {pending ? "Göndərilir…" : "Materialı göndər"}
+        <button disabled={pending || uploading} className="caps rounded-full bg-ink px-8 py-4 text-bone transition-colors hover:bg-coal disabled:opacity-60">
+          {pending ? "Göndərilir…" : uploading ? "Fayl yüklənir…" : "Materialı göndər"}
         </button>
         <a href={buildWhatsAppUrl(v, contact.whatsappUrl)} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink/80 underline-offset-4 hover:underline">
           və ya WhatsApp ilə göndərin

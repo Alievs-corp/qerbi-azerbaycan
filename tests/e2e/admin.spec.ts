@@ -104,3 +104,33 @@ test("a social link saved in the panel appears on the site and goes away when em
   await page.goto("/");
   await expect(page.locator("footer").getByRole("link", { name: "Instagram" })).toHaveCount(0);
 });
+
+test("a video of several parts sent from the site can be watched in the inbox, but not without signing in", async ({ page, browser }) => {
+  const name = `E2E video ${Date.now()}`;
+  const video = Buffer.alloc(9 * 1024 * 1024, 7);
+  video.write("\0\0\0\x18ftypisom", 0, "latin1");
+  await page.goto("/material-gonder/");
+  await page.getByLabel("Adınız").fill(name);
+  await page.getByLabel("Telefon").fill("050 123 45 67");
+  await page.getByLabel("Materialın növü").selectOption("Video");
+  await page.getByLabel("Material haqqında").fill("Kənd toyu.");
+  await page.getByLabel("Fayl seçin").setInputFiles({ name: "toy.mp4", mimeType: "video/mp4", buffer: video });
+  await expect(page.getByText("✓ Yükləndi")).toBeVisible();
+  await page.getByRole("button", { name: "Materialı göndər" }).click();
+  await expect(page.getByRole("status")).toContainText("Materialınız göndərildi");
+
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await page.goto("/admin/muracietler/?status=yeni");
+  await page.getByRole("link", { name: new RegExp(name) }).click();
+  const src = (await page.locator("video").getAttribute("src"))!;
+  expect((await (await page.request.get(src)).body()).equals(video)).toBe(true);
+  const visitor = await browser.newContext();
+  expect((await visitor.request.get(src, { maxRedirects: 0 })).status()).toBe(307);
+  await visitor.close();
+
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Müraciəti sil" }).click();
+  await expect(page).toHaveURL(/\/admin\/muracietler\/(\?.*)?$/);
+  expect((await page.request.get(src)).status()).toBe(404);
+});

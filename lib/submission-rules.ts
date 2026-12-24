@@ -1,5 +1,5 @@
 // Shared by the public form, its validation and the admin inbox.
-export const KINDS = ["Foto", "Sənəd", "Xatirə", "Araşdırma", "Xəritə", "Digər"] as const;
+export const KINDS = ["Foto", "Video", "Sənəd", "Xatirə", "Araşdırma", "Xəritə", "Digər"] as const;
 export type Kind = (typeof KINDS)[number];
 
 export const STATUSES = { yeni: "Yeni", oxundu: "Oxundu", derc_edildi: "Dərc edildi", redd_edildi: "Rədd edildi" } as const;
