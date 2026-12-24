@@ -44,6 +44,9 @@ test("an article written in the panel appears on the site and disappears when de
   await expect(visitor.getByText("1 baxış")).toBeVisible();
   await visitor.context().close();
 
+  await page.goto("/admin/");
+  await expect(page.getByRole("listitem").filter({ hasText: "Test məqaləsi" })).toContainText("1 baxış");
+
   await page.goto("/admin/meqaleler/?q=Test%20m%C9%99qal%C9%99si");
   await page.getByRole("link", { name: "Test məqaləsi", exact: true }).click();
   page.once("dialog", (d) => d.accept());
