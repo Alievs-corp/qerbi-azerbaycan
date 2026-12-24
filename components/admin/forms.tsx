@@ -50,6 +50,11 @@ export const VIDEO_FIELDS: FieldDef[] = [
   { name: "description", label: "Qısa təsvir (istəyə görə)", kind: "textarea", rows: 3 },
 ];
 
+export const PHOTO_FIELDS: FieldDef[] = [
+  { name: "image", label: "Şəkil", kind: "image" },
+  ...VIDEO_FIELDS.filter((f) => f.name !== "link"),
+];
+
 export const CONTACT_FIELDS: FieldDef[] = [
   { name: "phone", label: "Telefon", large: true, hint: "Saytda yazdığınız kimi görünür. Məsələn: 050 123 45 67" },
   { name: "whatsapp", label: "WhatsApp nömrəsi (istəyə görə)", hint: "Boş qalsa telefon nömrəsi işlədilir." },
