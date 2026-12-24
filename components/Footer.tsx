@@ -36,7 +36,10 @@ export async function Footer() {
       <div data-reveal="up">
         <div className="mx-auto flex max-w-[95rem] flex-wrap justify-between gap-4 border-t border-bone/25 px-5 py-5 text-[0.8rem] text-bone/80 md:px-10">
           <a href="https://alievsspace.com/" target="_blank" rel="noopener noreferrer" className="group"><span className="nav-link draw-underline">© <CurrentYear built={new Date().getFullYear()} /> Alievs Space MMC. Bütün hüquqlar qorunur.</span></a>
-          <Link href="/foto-menbeleri/" className="group"><span className="nav-link draw-underline">Foto mənbələri</span></Link>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/mexfilik/" className="group"><span className="nav-link draw-underline">Məxfilik</span></Link>
+            <Link href="/foto-menbeleri/" className="group"><span className="nav-link draw-underline">Foto mənbələri</span></Link>
+          </div>
         </div>
       </div>
     </footer>

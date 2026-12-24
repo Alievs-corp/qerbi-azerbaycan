@@ -25,6 +25,7 @@ export const DESCRIPTIONS = {
   "/elaqe/": "Tarixi məlumat, fotoşəkil, sənəd, xəritə və xatirələrinizi bölüşmək və layihə ilə bağlı müraciət etmək üçün əlaqə səhifəsi.",
   "/material-gonder/": "Öz kəndinizin tarixini, köhnə fotoşəkilləri, ailə xatirələrini və tarixi sənədləri bizimlə paylaşmaq üçün müraciət forması.",
   "/foto-menbeleri/": "Saytdakı mənzərə fotoşəkillərinin mənbələri: Wikimedia Commons müəllifləri və açıq lisenziyalar.",
+  "/mexfilik/": "Material göndərəndə və sayta baxanda hansı məlumatların saxlanıldığı, onları kimin gördüyü və necə sildirmək olar.",
 } as const;
 
 export type PagePath = keyof typeof DESCRIPTIONS;
@@ -35,6 +36,7 @@ export const PUBLIC_PAGES: (NavLink & { href: PagePath })[] = [
   ...NAV.flatMap((i) => (isGroup(i) ? i.children : [i])),
   CTA,
   { label: "Foto mənbələri", href: "/foto-menbeleri/" },
+  { label: "Məxfilik", href: "/mexfilik/" },
 ] as (NavLink & { href: PagePath })[];
 
 /** Metadata of one page with its own canonical address. */

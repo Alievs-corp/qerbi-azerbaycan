@@ -43,6 +43,12 @@ describe("SubmitForm", () => {
     expect(decodeURIComponent(href)).toContain("Ad: Aysel");
   });
 
+  it("says what the details are for and links to the privacy page without leaving the form", () => {
+    render(<SubmitForm contact={contact} action={vi.fn()} />);
+    const link = screen.getByRole("link", { name: /Məxfilik/ });
+    expect([link.getAttribute("href"), link.getAttribute("target")]).toEqual(["/mexfilik/", "_blank"]);
+  });
+
   it("can be fixed to one kind, without the kind menu", async () => {
     const action = vi.fn(async () => ({ ok: true }));
     render(<SubmitForm contact={contact} action={action} kind="Digər" />);
