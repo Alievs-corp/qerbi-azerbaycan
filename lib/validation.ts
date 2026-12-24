@@ -92,11 +92,16 @@ const videoSchema = z.object({
 });
 export type VideoInput = z.infer<typeof videoSchema>;
 
+const { title, description, place } = videoSchema.shape;
+const photoSchema = z.object({ image: imageField.refine((s) => s !== "", "Şəkil seçin"), title, description, place });
+export type PhotoInput = z.infer<typeof photoSchema>;
+
 const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, str(fd, k)]));
 
 export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body"]));
 export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source", "image"]));
 export const parseVideoForm = (fd: FormData) => videoSchema.safeParse(pick(fd, ["link", "title", "description", "place"]));
+export const parsePhotoForm = (fd: FormData) => photoSchema.safeParse(pick(fd, ["image", "title", "description", "place"]));
 export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status", "image"]));
 
 const PHONE_CHARS = /^[+\d\s()-]+$/;
