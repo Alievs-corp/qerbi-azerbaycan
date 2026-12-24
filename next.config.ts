@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SECURITY_HEADERS } from "./lib/security-headers";
 
 // Server mode (Vercel): pages are prerendered and revalidated after admin edits.
 const nextConfig: NextConfig = {
@@ -7,6 +8,8 @@ const nextConfig: NextConfig = {
   // No floating Next.js badge in dev; it covered page text. Errors still show.
   devIndicators: false,
   trailingSlash: true,
+  poweredByHeader: false,
+  headers: async () => [{ source: "/:path*", headers: SECURITY_HEADERS }],
   // Admin image uploads go through a Server Action: 4 MB image + multipart overhead.
   experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   redirects: async () => [
