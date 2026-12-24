@@ -14,7 +14,7 @@ import { cache } from "react";
 import { type ContactInfo, contactInfo, DEFAULT_CONTACT } from "./contact";
 import { prisma } from "./db";
 import type { Article as ArticleRow, Person as PersonRow, Region as RegionRow, Settlement as SettlementRow } from "./generated/prisma/client";
-import type { Article, Block, Category, Credit, Person, Region, Settlement, StaticPage } from "./types";
+import type { Article, Block, Category, Credit, Person, Region, Settlement, StaticPage, Video } from "./types";
 
 export type TimelinePoint = { year: string; label: string; /** missing when the article is hidden or deleted */ articleSlug?: string };
 
@@ -77,6 +77,13 @@ export async function getRegion(slug: string): Promise<Region | undefined> {
 export async function getSettlement(regionSlug: string, slug: string): Promise<Settlement | undefined> {
   const r = await prisma.settlement.findFirst({ where: { slug, region: { slug: regionSlug } } });
   return r ? toSettlement(r) : undefined;
+}
+
+// ---- videos ----
+/** Newest first; all of them, or the first `n`. */
+export async function getVideos(n?: number): Promise<Video[]> {
+  const rows = await prisma.video.findMany({ orderBy: { id: "desc" }, take: n });
+  return rows.map((r) => ({ id: r.id, youtubeId: r.youtubeId, title: r.title, description: opt(r.description), place: opt(r.place) }));
 }
 
 // ---- contact details ----

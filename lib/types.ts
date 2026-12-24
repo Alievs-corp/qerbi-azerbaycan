@@ -44,6 +44,8 @@ export type Region = {
   sourceUrl: string;
 };
 
+export type Video = { id: number; youtubeId: string; title: string; description?: string; place?: string };
+
 export type StaticPage = { slug: string; eyebrow?: string; title: string; blocks: Block[] };
 
 export type Credit = { file: string; author: string; source: string; license: string };

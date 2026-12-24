@@ -12,8 +12,9 @@ import { Scramble } from "@/components/Scramble";
 import { ScrollScenes } from "@/components/ScrollScenes";
 import { SectionCard } from "@/components/SectionCard";
 import { Timeline } from "@/components/Timeline";
+import { VideoGrid } from "@/components/VideoGrid";
 import { withBase } from "@/lib/base";
-import { getLatestArticles, getPeople, getRegions, getTimeline } from "@/lib/content";
+import { getLatestArticles, getPeople, getRegions, getTimeline, getVideos } from "@/lib/content";
 import { showcaseRegions } from "@/lib/showcase";
 import { Letters } from "@/components/Letters";
 import { staticMeta } from "@/lib/seo";
@@ -35,7 +36,7 @@ const SECTIONS = [
 export const metadata: Metadata = staticMeta("/");
 
 export default async function Home() {
-  const [latest, people, regions] = await Promise.all([getLatestArticles(8), getPeople(), getRegions()]);
+  const [latest, people, regions, videos] = await Promise.all([getLatestArticles(8), getPeople(), getRegions(), getVideos(3)]);
   // One entry per name: the figure on the cover and the list further down always agree.
   const mahals = showcaseRegions(regions);
   const timeline = await getTimeline();
@@ -129,6 +130,19 @@ export default async function Home() {
           <PillButton href="/material-gonder/" className="mt-8">Öz tarixini paylaş →</PillButton>
         </div>
       </section>
+
+      {/* Videos: only once there are some */}
+      {videos.length > 0 && (
+        <section className="px-5 py-24 md:px-10 md:py-32">
+          <div className="mx-auto max-w-[95rem]">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <DisplayTitle text="Videolar" />
+              <PillButton href="/foto-video/">Bütün videolar →</PillButton>
+            </div>
+            <VideoGrid videos={videos} className="mt-14" />
+          </div>
+        </section>
+      )}
 
       {/* Latest, on white */}
       <section className="light">

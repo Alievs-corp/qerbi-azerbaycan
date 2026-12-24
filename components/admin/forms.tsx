@@ -42,6 +42,13 @@ export const villageFields = (regionSlug: string): FieldDef[] => [
   { name: "status", label: "Məlumatın statusu (istəyə görə)", hint: "Məsələn: Yoxlanılıb" },
 ];
 
+export const VIDEO_FIELDS: FieldDef[] = [
+  { name: "link", label: "YouTube linki", hint: "Videonun YouTube ünvanını yapışdırın. Məsələn: https://youtu.be/…" },
+  { name: "title", label: "Başlıq", large: true },
+  { name: "place", label: "Yer (istəyə görə)", hint: "Məsələn: Göyçə mahalı" },
+  { name: "description", label: "Qısa təsvir (istəyə görə)", kind: "textarea", rows: 3 },
+];
+
 export const CONTACT_FIELDS: FieldDef[] = [
   { name: "phone", label: "Telefon", large: true, hint: "Saytda yazdığınız kimi görünür. Məsələn: 050 123 45 67" },
   { name: "whatsapp", label: "WhatsApp nömrəsi (istəyə görə)", hint: "Boş qalsa telefon nömrəsi işlədilir." },
