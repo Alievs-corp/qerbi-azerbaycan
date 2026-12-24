@@ -9,7 +9,7 @@ export function SectionCard({ title, href, image, index }: Props) {
     <Link href={href} className="group block">
       <div className="photo-in relative aspect-[3/2] overflow-hidden rounded-md">
         {image && (
-          <FramedPhoto src={image} />
+          <FramedPhoto src={image} sizes="(min-width: 640px) 16rem, 60vw" />
         )}
       </div>
       <div className="caps mt-3 flex items-start justify-between gap-4 border-t border-current/20 pt-3">

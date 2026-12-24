@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { withBase } from "@/lib/base";
+import { photo } from "@/lib/photo";
 import type { Person } from "@/lib/types";
 
 export const stripPeople = (people: Person[]) => people.filter((p) => p.image);
@@ -16,7 +16,7 @@ export function PeopleStrip({ people }: { people: Person[] }) {
         <li key={p.slug} className="w-44 shrink-0 md:w-56">
           <Link href={`/sexsiyyetler/${p.slug}/`} tabIndex={copy ? -1 : undefined} className="group block">
             <div className="portrait aspect-[3/4] overflow-hidden rounded-md bg-ink/10">
-              <img src={withBase(p.image!)} alt="" loading="lazy"
+              <img {...photo(p.image!, "(min-width: 768px) 14rem, 11rem")} alt="" loading="lazy"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
             </div>
             <p className="card-title caps mt-3">{p.name}</p>

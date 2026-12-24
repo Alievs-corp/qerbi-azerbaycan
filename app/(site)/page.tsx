@@ -13,7 +13,7 @@ import { ScrollScenes } from "@/components/ScrollScenes";
 import { SectionCard } from "@/components/SectionCard";
 import { Timeline } from "@/components/Timeline";
 import { VideoGrid } from "@/components/VideoGrid";
-import { withBase } from "@/lib/base";
+import { FULL_WIDTH, photo } from "@/lib/photo";
 import { getLatestArticles, getPeople, getRegions, getTimeline, getVideos } from "@/lib/content";
 import { showcaseRegions } from "@/lib/showcase";
 import { Letters } from "@/components/Letters";
@@ -119,7 +119,7 @@ export default async function Home() {
 
       {/* Share your village */}
       <section className="grid content-center md:min-h-[95svh] relative isolate overflow-clip px-5 py-14 md:px-10 md:py-40">
-        <img src={withBase("/media/landscapes/dilican.jpg")} alt="" loading="lazy" className="graded parallax absolute inset-0 -z-20 h-full w-full object-cover" />
+        <img {...photo("/media/landscapes/dilican.jpg", FULL_WIDTH)} alt="" loading="lazy" className="graded parallax absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="photo-shade absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-[90rem]">
           <p data-reveal="rise" className="eyebrow">Ortaq tariximizi qoruyaq</p>

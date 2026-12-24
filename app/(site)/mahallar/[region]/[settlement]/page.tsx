@@ -5,7 +5,7 @@ import { Prose } from "@/components/Prose";
 import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { PillButton } from "@/components/PillButton";
 import { StickyPhoto } from "@/components/StickyPhoto";
-import { withBase } from "@/lib/base";
+import { photo } from "@/lib/photo";
 import { getRegion, getSettlement } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { indexing, pageMeta, settlementDescription } from "@/lib/seo";
@@ -45,7 +45,7 @@ export default async function Page({ params }: Params) {
       <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${s.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
         {s.image && (
           <StickyPhoto title={s.name} note={region.name}>
-            <img src={withBase(s.image)} alt={s.name} className="h-auto max-h-[70vh] w-full rounded object-contain md:max-h-[calc(100dvh-14rem)]" />
+            <img {...photo(s.image, "(min-width: 1024px) 26rem, (min-width: 768px) 18rem, 100vw")} alt={s.name} className="h-auto max-h-[70vh] w-full rounded object-contain md:max-h-[calc(100dvh-14rem)]" />
           </StickyPhoto>
         )}
         <div className="max-w-[68ch]">

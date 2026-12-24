@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { withBase } from "@/lib/base";
+import { FULL_WIDTH, photo } from "@/lib/photo";
 import { focusStyle } from "@/lib/focus";
 import type { ShowcaseRegion } from "@/lib/showcase";
 import { Letters } from "./Letters";
@@ -19,7 +19,7 @@ export function RegionShowcase({ regions }: { regions: ShowcaseRegion[] }) {
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="parallax absolute inset-0 h-full w-full">
         {regions.map((r, i) => (warm || i === active) && (
-          <img key={r.slug} src={withBase(r.image)} alt="" loading="lazy" data-active={i === active} style={focusStyle(r.image)}
+          <img key={r.slug} {...photo(r.image, FULL_WIDTH)} alt="" loading="lazy" data-active={i === active} style={focusStyle(r.image)}
             className={`graded absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${i === active ? "opacity-85" : "opacity-0"}`} />
         ))}
         </div>
