@@ -6,8 +6,10 @@ import { ImageField } from "@/components/admin/ImageField";
 import { VideoField } from "@/components/admin/VideoField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
 import type { FieldDef } from "@/components/admin/forms";
+import { SocialFields } from "@/components/admin/SocialFields";
 import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { azSlug } from "@/lib/slug";
+import { SOCIAL_KEYS } from "@/lib/social";
 import type { FormState } from "@/lib/validation";
 
 type Props = {
@@ -24,7 +26,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
   const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
   const form = useEarlyInput<HTMLFormElement>((el) =>
-    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image" && f.kind !== "video").map((f) => f.name)) })));
+    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image" && f.kind !== "video").flatMap((f) => (f.kind === "socials" ? SOCIAL_KEYS : f.name))) })));
   const e = state.errors ?? {};
   const set = (k: string, val: string) => setV((x) => ({ ...x, [k]: val }));
 
@@ -42,6 +44,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
             </div>
           );
         }
+        if (f.kind === "socials") return <SocialFields key={f.name} values={v} errors={e} onChange={set} />;
         const auto = f.kind === "slug" && f.from ? azSlug(v[f.from] ?? "") : "";
         const hint = f.kind === "slug" ? <>Boş qalsa addan yaranır: <code>{f.path}{v[f.name] || auto || "…"}/</code></> : f.hint;
         const common = {
