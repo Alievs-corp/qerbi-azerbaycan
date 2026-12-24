@@ -24,7 +24,7 @@ const opt = <T,>(v: T | null) => v ?? undefined;
 
 const toArticle = (r: ArticleRow): Article => ({
   slug: r.slug, title: r.title, date: iso(r.date), categories: r.categories as Category[],
-  image: opt(r.image), body: r.body as Block[], author: opt(r.author), sourceUrl: r.sourceUrl ?? "",
+  image: opt(r.image), images: r.images, body: r.body as Block[], author: opt(r.author), views: r.views, sourceUrl: r.sourceUrl ?? "",
 });
 const toPerson = (r: PersonRow): Person => ({
   slug: r.slug, name: r.name, years: opt(r.years), image: opt(r.image), excerpt: opt(r.excerpt),

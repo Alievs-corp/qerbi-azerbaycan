@@ -11,7 +11,7 @@ import { type ArticleInput, type FormState, fieldErrors, MESSAGES, parseArticleF
 const LIST = "/admin/meqaleler/";
 
 const toData = (d: ArticleInput) => ({
-  title: d.title, date: new Date(`${d.date}T00:00:00Z`), categories: d.categories, image: d.image || null,
+  title: d.title, date: new Date(`${d.date}T00:00:00Z`), categories: d.categories, image: d.image || null, images: d.images,
   author: d.author || null, body: d.body, published: d.published,
 });
 

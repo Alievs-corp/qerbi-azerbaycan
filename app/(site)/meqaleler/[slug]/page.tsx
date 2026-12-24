@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard, formatDate } from "@/components/ArticleCard";
+import { ArticleGallery } from "@/components/ArticleGallery";
 import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
+import { ViewCount } from "@/components/ViewCount";
 import { withBase } from "@/lib/base";
 import { getArticle, getArticles } from "@/lib/content";
 import { shareImage } from "@/lib/site";
@@ -37,6 +39,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <Link key={c} href={CATEGORY[c].href} className="chip transition-colors duration-300 hover:border-amber hover:bg-amber hover:text-coal">{CATEGORY[c].label}</Link>
             ))}
             <time dateTime={article.date} className="chip">{formatDate(article.date)}</time>
+            <ViewCount key={article.slug} slug={article.slug} initial={article.views ?? 0} />
           </p>
           <h1 data-reveal="letters" aria-label={article.title} data-shown="" className="hero-title mt-8 max-w-6xl text-[clamp(1.7rem,3.4vw,3.2rem)]"><Letters text={article.title} /></h1>
         </div>
@@ -50,6 +53,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         )}
         <div>
           <Prose blocks={article.body} className="text-[1.1rem] leading-[1.8]" />
+          <ArticleGallery images={article.images ?? []} title={article.title} />
           {article.author && <p data-reveal="rise" className="caps mt-10 border-t border-bone/20 pt-6 text-bone/70">{article.author}</p>}
         </div>
       </div>

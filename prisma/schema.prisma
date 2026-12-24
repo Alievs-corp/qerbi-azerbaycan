@@ -14,10 +14,13 @@ model Article {
   date       DateTime @db.Date
   categories String[]
   image      String?
+  /// extra photos, shown under the text
+  images     String[] @default([])
   body       Json
   author     String?
   sourceUrl  String?
   published  Boolean  @default(true)
+  views      Int      @default(0)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }

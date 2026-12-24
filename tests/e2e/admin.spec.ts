@@ -19,19 +19,30 @@ test("a wrong password is refused", async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/giris\/$/);
 });
 
-test("an article written in the panel appears on the site and disappears when deleted", async ({ page }) => {
+test("an article written in the panel appears on the site and disappears when deleted", async ({ page, browser }) => {
   await login(page);
   await expect(page).toHaveURL(/\/admin\/$/);
   await page.goto("/admin/meqaleler/yeni/");
   await page.locator("#title").fill("Test məqaləsi");
   await page.getByLabel("Tariximiz").check();
   await page.locator("#body").fill("Sınaq üçün yazılmış qısa mətn.");
+  await page.getByLabel("Əlavə şəkillər yüklə").setInputFiles(["app/apple-icon.png", "app/opengraph-image.jpg"]);
+  await expect(page.locator("input[name=images]")).toHaveCount(2);
   await page.getByRole("button", { name: "Məqaləni yarat" }).click();
   await expect(page).toHaveURL(/\/admin\/meqaleler\/(\?.*)?$/);
 
   await page.goto("/meqaleler/test-meqalesi/");
   await expect(page.locator("h1")).toHaveText("Test məqaləsi");
   await expect(page.getByText("Sınaq üçün yazılmış qısa mətn.")).toBeVisible();
+  await expect(page.getByRole("list", { name: "Məqalənin şəkilləri" }).getByRole("link")).toHaveCount(2);
+  // The signed-in admin is not counted; a visitor is, once.
+  await expect(page.getByText("0 baxış")).toBeVisible();
+  const visitor = await (await browser.newContext()).newPage();
+  await visitor.goto("/meqaleler/test-meqalesi/");
+  await expect(visitor.getByText("1 baxış")).toBeVisible();
+  await visitor.reload();
+  await expect(visitor.getByText("1 baxış")).toBeVisible();
+  await visitor.context().close();
 
   await page.goto("/admin/meqaleler/?q=Test%20m%C9%99qal%C9%99si");
   await page.getByRole("link", { name: "Test məqaləsi", exact: true }).click();
