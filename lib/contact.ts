@@ -1,9 +1,11 @@
+import { NO_SOCIALS, type SocialLink, socialLinks, type Socials } from "./social";
+
 /** How to reach the project. Edited in the admin panel (/admin/elaqe/); these values apply until something is saved there. */
-export type Contact = { phone: string; whatsapp: string; email: string; address: string };
-export const DEFAULT_CONTACT: Contact = { phone: "050 228 29 31", whatsapp: "", email: "", address: "" };
+export type Contact = { phone: string; whatsapp: string; email: string; address: string } & Socials;
+export const DEFAULT_CONTACT: Contact = { phone: "050 228 29 31", whatsapp: "", email: "", address: "", ...NO_SOCIALS };
 
 /** What pages need: the text to show and ready links. */
-export type ContactInfo = { phone: string; tel: string; whatsappUrl: string; email: string; address: string };
+export type ContactInfo = { phone: string; tel: string; whatsappUrl: string; email: string; address: string; socials: SocialLink[] };
 
 /** 050 228 29 31 → +994502282931. Numbers without a country code are taken as Azerbaijani. */
 export function toInternational(phone: string): string {
@@ -21,4 +23,5 @@ export const contactInfo = (c: Contact): ContactInfo => ({
   whatsappUrl: `https://wa.me/${toInternational(c.whatsapp || c.phone).slice(1)}`,
   email: c.email,
   address: c.address,
+  socials: socialLinks(c),
 });

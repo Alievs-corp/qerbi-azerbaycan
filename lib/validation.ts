@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { textToBlocks } from "./blocks";
+import { type Network, NETWORK_KEYS, NETWORKS, socialUrl } from "./social";
 import { KINDS } from "./submission-rules";
 import { MAX_GALLERY_IMAGES, UPLOAD_MESSAGES } from "./upload-rules";
 
@@ -85,13 +86,24 @@ const PHONE_CHARS = /^[+\d\s()-]+$/;
 const isPhone = (s: string) => PHONE_CHARS.test(s) && s.replace(/\D/g, "").length >= 7 && s.replace(/\D/g, "").length <= 15;
 const emailField = z.string().trim().refine((s) => s === "" || z.email().safeParse(s).success, "E-poçt ünvanı düzgün deyil");
 
+/** Empty, or a link that is stored in its full https:// form. */
+const socialField = (network?: Network) => z.string().trim().max(300, "Link çox uzundur").transform((s, ctx) => {
+  if (s === "") return "";
+  const url = socialUrl(s, network);
+  if (url) return url;
+  ctx.addIssue({ code: "custom", message: network ? `${NETWORKS[network].label} linki düzgün deyil` : "Link düzgün deyil" });
+  return z.NEVER;
+});
+
 const contactSchema = z.object({
   phone: z.string().trim().refine(isPhone, "Telefon nömrəsi düzgün deyil"),
   whatsapp: z.string().trim().refine((s) => s === "" || isPhone(s), "WhatsApp nömrəsi düzgün deyil"),
   email: emailField,
   address: optional(300, "Ünvan çox uzundur"),
+  instagram: socialField("instagram"), facebook: socialField("facebook"), youtube: socialField("youtube"),
+  tiktok: socialField("tiktok"), telegram: socialField("telegram"), otherSocial: socialField(),
 });
-export const parseContactForm = (fd: FormData) => contactSchema.safeParse(pick(fd, ["phone", "whatsapp", "email", "address"]));
+export const parseContactForm = (fd: FormData) => contactSchema.safeParse(pick(fd, ["phone", "whatsapp", "email", "address", ...NETWORK_KEYS, "otherSocial"]));
 
 const submissionSchema = z.object({
   name: z.string().trim().min(1, "Adınızı yazın").max(200, "Ad çox uzundur"),

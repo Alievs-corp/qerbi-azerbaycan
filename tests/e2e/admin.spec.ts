@@ -68,3 +68,24 @@ test("material sent from the site reaches the inbox as new", async ({ page }) =>
   await expect(row).toBeVisible();
   await expect(row).toContainText("Yeni");
 });
+
+test("a social link saved in the panel appears on the site and goes away when emptied", async ({ page }) => {
+  await login(page);
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await page.goto("/admin/elaqe/");
+  await page.locator("#instagram").fill("instagram.com/qerbi_test");
+  await page.getByRole("button", { name: "Dəyişiklikləri saxla" }).click();
+  await expect(page).toHaveURL(/saxlandi=/);
+
+  await page.goto("/");
+  await expect(page.locator("footer").getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://instagram.com/qerbi_test");
+  await page.goto("/elaqe/");
+  await expect(page.locator("main").getByRole("link", { name: "Instagram" })).toBeVisible();
+
+  await page.goto("/admin/elaqe/");
+  await page.locator("#instagram").fill("");
+  await page.getByRole("button", { name: "Dəyişiklikləri saxla" }).click();
+  await expect(page).toHaveURL(/saxlandi=/);
+  await page.goto("/");
+  await expect(page.locator("footer").getByRole("link", { name: "Instagram" })).toHaveCount(0);
+});
