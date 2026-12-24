@@ -33,13 +33,12 @@ export async function Footer() {
         <FooterList title="Portal" links={top.map((i) => i as { label: string; href: string })} delay={120} />
         {groups.map((g, i) => <FooterList key={g.label} title={g.label} links={g.children} delay={240 + i * 120} />)}
       </div>
-      <div data-reveal="up">
-        <div className="mx-auto flex max-w-[95rem] flex-wrap justify-between gap-4 border-t border-bone/25 px-5 py-5 text-[0.8rem] text-bone/80 md:px-10">
-          <a href="https://alievsspace.com/" target="_blank" rel="noopener noreferrer" className="group"><span className="nav-link draw-underline">© <CurrentYear built={new Date().getFullYear()} /> Alievs Space MMC. Bütün hüquqlar qorunur.</span></a>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link href="/mexfilik/" className="group"><span className="nav-link draw-underline">Məxfilik</span></Link>
-            <Link href="/foto-menbeleri/" className="group"><span className="nav-link draw-underline">Foto mənbələri</span></Link>
-          </div>
+      {/* No data-reveal: at the very end of the page this row stays in the strip RevealObserver ignores, so it would never show. */}
+      <div className="mx-auto flex max-w-[95rem] flex-wrap justify-between gap-4 border-t border-bone/25 px-5 py-5 text-[0.8rem] text-bone/80 md:px-10">
+        <a href="https://alievsspace.com/" target="_blank" rel="noopener noreferrer" className="group"><span className="nav-link draw-underline">© <CurrentYear built={new Date().getFullYear()} /> Alievs Space MMC. Bütün hüquqlar qorunur.</span></a>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/mexfilik/" className="group"><span className="nav-link draw-underline">Məxfilik</span></Link>
+          <Link href="/foto-menbeleri/" className="group"><span className="nav-link draw-underline">Foto mənbələri</span></Link>
         </div>
       </div>
     </footer>
