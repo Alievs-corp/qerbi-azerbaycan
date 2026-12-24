@@ -55,8 +55,9 @@ export function excerpt(text: string, max = 160): string {
   return `${cut.slice(0, space > 0 ? space : max - 1).replace(/[\s,;:.—–-]+$/, "")}…`;
 }
 
-/** Description from a body, skipping opening lines too short to describe anything (a repeated name, a rank, "1-ci hissə"). */
-export function bodyDescription(blocks: Block[]): string {
+/** Description from a body, skipping photo captions and opening lines too short to describe anything (a repeated name, a rank, "1-ci hissə"). */
+export function bodyDescription(body: Block[]): string {
+  const blocks = body.filter((b) => b.type !== "img");
   const start = blocks.findIndex((b) => b.text.trim().length >= 60);
   return excerpt(blocks.slice(Math.max(start, 0)).map((b) => b.text).join(" "));
 }

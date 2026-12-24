@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useState } from "react";
+import { useActionState, useLayoutEffect, useRef, useState } from "react";
+import { BodyImageButton } from "@/components/admin/BodyImageButton";
 import { GalleryField } from "@/components/admin/GalleryField";
 import { ImageField } from "@/components/admin/ImageField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
 import { typedValues, useEarlyInput } from "@/lib/early-input";
+import { insertImage } from "@/lib/blocks";
 import { azSlug } from "@/lib/slug";
 import type { FormState } from "@/lib/validation";
 
@@ -24,6 +26,7 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
   const [uploading, setUploading] = useState(false);
   const [uploadingMore, setUploadingMore] = useState(false);
+  const [uploadingToBody, setUploadingToBody] = useState(false);
   const [v, setV] = useState(initial);
   const set = <K extends keyof ArticleFormValues>(k: K, val: ArticleFormValues[K]) => setV((x) => ({ ...x, [k]: val }));
   const form = useEarlyInput<HTMLFormElement>((el) => {
@@ -33,6 +36,24 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       categories: data.getAll("categories").map(String), published: data.has("published"),
     }));
   });
+  const body = useRef<HTMLTextAreaElement>(null);
+  const bodyTouched = useRef(false);
+  const caret = useRef<number | null>(null);
+  function putInBody(url: string) {
+    const el = body.current;
+    if (!el) return;
+    const next = insertImage(el.value, bodyTouched.current ? el.selectionStart : el.value.length, url);
+    caret.current = next.caret;
+    set("body", next.text);
+  }
+  // Once the new text is in the box, the cursor goes to the photo's caption.
+  useLayoutEffect(() => {
+    if (caret.current === null) return;
+    body.current?.focus();
+    body.current?.setSelectionRange(caret.current, caret.current);
+    caret.current = null;
+  }, [v.body]);
+  const busy = uploading || uploadingMore || uploadingToBody;
   const e = state.errors ?? {};
   const toggleCategory = (c: string) =>
     set("categories", v.categories.includes(c) ? v.categories.filter((x) => x !== c) : [...v.categories, c]);
@@ -87,8 +108,9 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       </div>
 
       <Field id="body" label="Mətn" error={e.body}
-        hint={<>Paraqraflar arasında boş sətir qoyun. <code>## </code> ilə başlayan sətir başlıq, <code>### </code> kiçik başlıq, <code>- </code> ilə başlayan sətirlər siyahı olur.</>}>
-        <textarea id="body" name="body" value={v.body} onChange={(x) => set("body", x.target.value)} rows={18}
+        hint={<>Paraqraflar arasında boş sətir qoyun. <code>## </code> ilə başlayan sətir başlıq, <code>### </code> kiçik başlıq, <code>- </code> ilə başlayan sətirlər siyahı olur. Şəkil <code>![izah](ünvan)</code> sətridir: izahı kvadrat mötərizədə yazın, yerini dəyişmək üçün sətri köçürün.</>}>
+        <BodyImageButton onImage={putInBody} onPending={setUploadingToBody} />
+        <textarea ref={body} onFocus={() => { bodyTouched.current = true; }} id="body" name="body" value={v.body} onChange={(x) => set("body", x.target.value)} rows={18}
           aria-invalid={!!e.body} aria-describedby={describedBy("body", e.body, true)} className={`${inputClass} font-sans leading-relaxed`} />
       </Field>
 
@@ -98,8 +120,8 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       </label>
 
       <div className="flex flex-wrap items-center gap-4 border-t border-ink/15 pt-6">
-        <button disabled={pending || uploading || uploadingMore} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
-          {uploading || uploadingMore ? "Şəkil yüklənir…" : pending ? "Saxlanılır…" : submitLabel}
+        <button disabled={pending || busy} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
+          {busy ? "Şəkil yüklənir…" : pending ? "Saxlanılır…" : submitLabel}
         </button>
         <Link href="/admin/meqaleler/" className="underline hover:text-teal">Ləğv et</Link>
       </div>

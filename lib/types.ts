@@ -1,4 +1,7 @@
-export type Block = { type: "p" | "h2" | "h3" | "li"; text: string };
+export type TextBlock = { type: "p" | "h2" | "h3" | "li"; text: string };
+/** A photo between paragraphs; its text is the caption, which may be empty. */
+export type ImageBlock = { type: "img"; src: string; text: string };
+export type Block = TextBlock | ImageBlock;
 
 export type Category = "tarix" | "medeni-irs";
 

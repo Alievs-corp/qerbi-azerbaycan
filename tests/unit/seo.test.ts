@@ -26,6 +26,7 @@ describe("descriptions", () => {
     expect(excerpt("bir iki üç", 8)).toBe("bir iki…");
     const long = "Bu cümlə səhifənin nədən bəhs etdiyini kifayət qədər aydın şəkildə izah edir.";
     expect(bodyDescription([{ type: "p", text: "Ad Soyad" }, { type: "p", text: long }])).toBe(long);
+    expect(bodyDescription([{ type: "img", src: "/uploads/a.jpg", text: long }, { type: "p", text: "Mətn" }])).toBe("Mətn");
   });
 });
 
