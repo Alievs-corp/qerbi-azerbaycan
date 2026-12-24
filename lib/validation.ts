@@ -81,29 +81,34 @@ const settlementSchema = z
   .transform((d) => ({ ...d, body: d.body.length ? d.body : [{ type: "p" as const, text: d.summary }] }));
 export type SettlementInput = z.infer<typeof settlementSchema>;
 
+const mediaText = {
+  title: z.string().trim().min(1, "Başlıq tələb olunur").max(300, "Başlıq çox uzundur"),
+  description: optional(600, "Qısa təsvir çox uzundur").transform((s) => s || null),
+  place: optional(200, "Yer adı çox uzundur").transform((s) => s || null),
+};
+
 /** The link becomes the video code kept in the database. */
-const videoSchema = z.object({
+const youtubeVideoSchema = z.object({
   link: z.string().transform((s, ctx) => {
     const id = youtubeId(s);
     if (id) return id;
     ctx.addIssue({ code: "custom", message: "YouTube linki düzgün deyil" });
     return z.NEVER;
   }),
-  title: z.string().trim().min(1, "Başlıq tələb olunur").max(300, "Başlıq çox uzundur"),
-  description: optional(600, "Qısa təsvir çox uzundur"),
-  place: optional(200, "Yer adı çox uzundur"),
-});
-export type VideoInput = z.infer<typeof videoSchema>;
+  ...mediaText,
+}).transform(({ link, ...text }) => ({ ...text, youtubeId: link as string | null, fileId: null as string | null, poster: null as string | null }));
+const fileVideoSchema = z.object({ file: z.uuid("Video seçin"), poster: imageField, ...mediaText })
+  .transform(({ file, poster, ...text }) => ({ ...text, youtubeId: null as string | null, fileId: file as string | null, poster: poster || null }));
+export type VideoInput = z.infer<typeof youtubeVideoSchema>;
 
-const { title, description, place } = videoSchema.shape;
-const photoSchema = z.object({ image: imageField.refine((s) => s !== "", "Şəkil seçin"), title, description, place });
-export type PhotoInput = z.infer<typeof photoSchema>;
+const photoSchema = z.object({ image: imageField.refine((s) => s !== "", "Şəkil seçin"), ...mediaText });
 
 const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, str(fd, k)]));
 
 export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body"]));
 export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source", "image"]));
-export const parseVideoForm = (fd: FormData) => videoSchema.safeParse(pick(fd, ["link", "title", "description", "place"]));
+export const parseVideoForm = (fd: FormData) => (str(fd, "source") === "fayl" ? fileVideoSchema : youtubeVideoSchema)
+  .safeParse(pick(fd, ["link", "file", "poster", "title", "description", "place"]));
 export const parsePhotoForm = (fd: FormData) => photoSchema.safeParse(pick(fd, ["image", "title", "description", "place"]));
 export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status", "image"]));
 

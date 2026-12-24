@@ -4,7 +4,7 @@ export type FieldDef = {
   name: string;
   label: string;
   /** "socials" stands for all the social network links together (SOCIAL_KEYS) */
-  kind?: "text" | "textarea" | "image" | "slug" | "socials";
+  kind?: "text" | "textarea" | "image" | "slug" | "socials" | "video";
   hint?: ReactNode;
   rows?: number;
   /** for kind "slug": the field it is derived from, and the public path shown in the hint */
@@ -44,7 +44,7 @@ export const villageFields = (regionSlug: string): FieldDef[] => [
 ];
 
 export const VIDEO_FIELDS: FieldDef[] = [
-  { name: "link", label: "YouTube linki", hint: "Videonun YouTube ünvanını yapışdırın. Məsələn: https://youtu.be/…" },
+  { name: "video", label: "Video", kind: "video" },
   { name: "title", label: "Başlıq", large: true },
   { name: "place", label: "Yer (istəyə görə)", hint: "Məsələn: Göyçə mahalı" },
   { name: "description", label: "Qısa təsvir (istəyə görə)", kind: "textarea", rows: 3 },
@@ -52,7 +52,7 @@ export const VIDEO_FIELDS: FieldDef[] = [
 
 export const PHOTO_FIELDS: FieldDef[] = [
   { name: "image", label: "Şəkil", kind: "image" },
-  ...VIDEO_FIELDS.filter((f) => f.name !== "link"),
+  ...VIDEO_FIELDS.filter((f) => f.kind !== "video"),
 ];
 
 export const CONTACT_FIELDS: FieldDef[] = [

@@ -83,7 +83,10 @@ export async function getSettlement(regionSlug: string, slug: string): Promise<S
 /** Newest first; all of them, or the first `n`. */
 export async function getVideos(n?: number): Promise<Video[]> {
   const rows = await prisma.video.findMany({ orderBy: { id: "desc" }, take: n });
-  return rows.map((r) => ({ id: r.id, youtubeId: r.youtubeId, title: r.title, description: opt(r.description), place: opt(r.place) }));
+  return rows.map((r) => ({
+    id: r.id, youtubeId: opt(r.youtubeId), src: r.fileId ? `/videos/${r.fileId}/` : undefined, poster: opt(r.poster),
+    title: r.title, description: opt(r.description), place: opt(r.place),
+  }));
 }
 
 // ---- photos ----

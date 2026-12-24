@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { ImageField } from "@/components/admin/ImageField";
+import { VideoField } from "@/components/admin/VideoField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
 import type { FieldDef } from "@/components/admin/forms";
 import { SocialFields } from "@/components/admin/SocialFields";
@@ -25,7 +26,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
   const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
   const form = useEarlyInput<HTMLFormElement>((el) =>
-    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image").flatMap((f) => (f.kind === "socials" ? SOCIAL_KEYS : f.name))) })));
+    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image" && f.kind !== "video").flatMap((f) => (f.kind === "socials" ? SOCIAL_KEYS : f.name))) })));
   const e = state.errors ?? {};
   const set = (k: string, val: string) => setV((x) => ({ ...x, [k]: val }));
 
@@ -34,6 +35,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
       {e.form && <p role="alert" className="border-l-4 border-red-800 bg-red-50 px-4 py-3 text-red-900">{e.form}</p>}
       {fields.map((f) => {
         const err = e[f.name];
+        if (f.kind === "video") return <VideoField key={f.name} initial={initial} errors={e} onPending={setUploading} />;
         if (f.kind === "image") {
           return (
             <div key={f.name}>
@@ -62,7 +64,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
       })}
       <div className="flex flex-wrap items-center gap-4 border-t border-ink/15 pt-6">
         <button disabled={pending || uploading} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
-          {uploading ? "Şəkil yüklənir…" : pending ? "Saxlanılır…" : submitLabel}
+          {uploading ? (fields.some((f) => f.kind === "video") ? "Video yüklənir…" : "Şəkil yüklənir…") : pending ? "Saxlanılır…" : submitLabel}
         </button>
         <Link href={cancelHref} className="underline hover:text-teal">Ləğv et</Link>
       </div>
