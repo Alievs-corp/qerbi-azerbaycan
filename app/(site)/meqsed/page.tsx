@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { PageVideos } from "@/components/PageVideos";
 import { staticMeta } from "@/lib/seo";
 
 export const metadata: Metadata = staticMeta("/meqsed/", "Məqsəd və missiya");
@@ -31,6 +32,7 @@ export default function Page() {
           ))}
         </ol>
       </section>
+      <PageVideos page="/meqsed/" />
     </>
   );
 }

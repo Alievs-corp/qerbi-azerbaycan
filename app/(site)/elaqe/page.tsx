@@ -5,6 +5,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { SubmitForm } from "@/components/SubmitForm";
 import { getContact, getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { PageVideos } from "@/components/PageVideos";
 import { staticMeta } from "@/lib/seo";
 
 export const metadata: Metadata = staticMeta("/elaqe/", "Əlaqə");
@@ -50,6 +51,7 @@ export default async function Page() {
           <div className="mt-6"><SubmitForm action={submitMaterial} kind="Digər" contact={contact} /></div>
         </div>
       </section>
+      <PageVideos page="/elaqe/" />
     </>
   );
 }

@@ -16,7 +16,7 @@ const BLOCKS: Block[] = [
   h2("Formanı dolduranda"),
   p("«Material göndər» və «Əlaqə» formalarından bizə bunlar gəlir:"),
   li("adınız və telefonunuz, yazmısınızsa, e-poçtunuz"),
-  li("material haqqında yazdıqlarınız, kəndin və ya mahalın adı, link"),
+  li("material haqqında yazdıqlarınız, kəndin və ya mahalın adı, YouTube linki və ya başqa link"),
   li("əlavə etdiyiniz fayllar"),
   li("IP ünvanınız: formadan sui-istifadənin qarşısını almaq üçün"),
   p("Bu məlumatlardan materialı yoxlamaq və sizinlə əlaqə saxlamaq üçün istifadə edirik. Onları yalnız saytı idarə edənlər görür. Materialı dərc etməzdən əvvəl sizinlə əlaqə saxlayırıq."),
@@ -25,7 +25,7 @@ const BLOCKS: Block[] = [
   p("Məlumatlar və fayllar Hetzner şirkətinin serverlərində saxlanılır. Bazanın ehtiyat nüsxələri təxminən 14 gün qalır."),
   h2("Sayta baxanda"),
   p("Saytda reklam və kənar statistika xidməti yoxdur. Gündəlik ziyarətçiləri saymaq üçün brauzerinizdə bir günlük kuki saxlanılır. Orada yalnız son ziyarətin tarixi olur, bizdə isə yalnız ümumi say qalır."),
-  p("YouTube videosu olan səhifədə videonun şəkli, videonu başladanda isə pleyer YouTube-dan yüklənir. WhatsApp linkini açanda WhatsApp-ın öz qaydaları tətbiq olunur."),
+  p("Saytdakı YouTube və ya WhatsApp linkini açanda həmin xidmətin öz qaydaları tətbiq olunur."),
 ];
 
 export default async function Page() {

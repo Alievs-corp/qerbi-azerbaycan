@@ -11,7 +11,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 type State = { ok?: boolean; errors?: Record<string, string> };
 type Props = { action: (prev: State, fd: FormData) => Promise<State>; kind?: Kind; contact: ContactInfo };
 
-const EMPTY = { name: "", phone: "", email: "", kind: "Foto" as Kind, place: "", description: "", link: "" };
+const EMPTY = { name: "", phone: "", email: "", kind: "Foto" as Kind, place: "", description: "", link: "", youtube: "" };
 const input =
   "w-full rounded-md border border-ink/15 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-night focus:ring-4 focus:ring-night/15 aria-[invalid=true]:border-red-700";
 
@@ -71,7 +71,9 @@ export function SubmitForm({ action, kind, contact }: Props) {
       {!kind && field("place", "Hansı kənd və ya mahal (istəyə görə)", (a) => <input {...a} value={v.place} onChange={set("place")} placeholder="Məsələn: Göyçə, Ağkilsə" className={input} />)}
       {field("description", kind ? "Müraciətiniz" : "Material haqqında", (a) => <textarea {...a} value={v.description} onChange={set("description")} rows={6} required className={input} />)}
       {!kind && <FilesField kind={v.kind} error={err.files} onPending={setUploading} />}
-      {!kind && field("link", "Link (istəyə görə)", (a) => <input {...a} value={v.link} onChange={set("link")} type="url" inputMode="url" placeholder="https://drive.google.com/…" className={input} />,
+      {!kind && field("youtube", "YouTube linki (istəyə görə)", (a) => <input {...a} value={v.youtube} onChange={set("youtube")} type="url" inputMode="url" placeholder="https://youtu.be/…" className={input} />,
+        "Videonuz YouTube-dadırsa, linkini bura yapışdırın.")}
+      {!kind && field("link", "Başqa link (istəyə görə)", (a) => <input {...a} value={v.link} onChange={set("link")} type="url" inputMode="url" placeholder="https://drive.google.com/…" className={input} />,
         "Faylınız daha böyükdürsə, onu Google Drive və ya Dropbox-a qoyub linkini bura yazın.")}
 
       {/* Left empty by people; bots fill it in. */}

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { withBase } from "@/lib/base";
 import type { Video } from "@/lib/types";
-import { youtubePlayer, youtubeThumb } from "@/lib/youtube";
 
 /** The clicked button is gone once the player opens, so the player takes the keyboard focus. */
 const focusPlayer = (el: HTMLElement | null) => el?.focus();
@@ -25,21 +24,18 @@ function FilePlayer({ src, poster, title }: { src: string; poster?: string; titl
   );
 }
 
-/** A still from the video with a play button; the player itself is loaded only when it is pressed. */
+/** An uploaded video: its still with a play button; the player itself is loaded only when it is pressed. */
 export function VideoCard({ video }: { video: Video }) {
   const [playing, setPlaying] = useState(false);
-  const still = video.youtubeId ? youtubeThumb(video.youtubeId) : video.poster && withBase(video.poster);
+  const still = video.poster && withBase(video.poster);
   return (
     <article className="text-bone">
       <div className="photo-in relative aspect-video overflow-hidden rounded-md bg-smoke">
         {playing && video.src ? (
           <FilePlayer src={video.src} poster={video.poster} title={video.title} />
-        ) : playing && video.youtubeId ? (
-          <iframe ref={focusPlayer} src={youtubePlayer(video.youtubeId)} title={video.title} className="h-full w-full"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
         ) : (
           <button type="button" onClick={() => setPlaying(true)} aria-label={`Videonu oynat: ${video.title}`} className="group block h-full w-full cursor-pointer">
-            {still && <img src={still} alt="" loading="lazy" className={`h-full w-full ${video.youtubeId ? "object-cover" : "object-contain"}`} />}
+            {still && <img src={still} alt="" loading="lazy" className="h-full w-full object-contain" />}
             <span aria-hidden="true" className="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-coal/75 text-bone transition-colors duration-300 group-hover:bg-amber group-hover:text-coal group-focus-visible:bg-amber group-focus-visible:text-coal">
               <svg viewBox="0 0 24 24" className="ml-1 size-7 fill-current"><path d="M7 4.5v15l12-7.5z" /></svg>
             </span>

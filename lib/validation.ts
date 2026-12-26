@@ -2,7 +2,8 @@ import { z } from "zod";
 import { textToBlocks } from "./blocks";
 import { type Network, SOCIAL_KEYS, NETWORKS, socialUrl } from "./social";
 import { KINDS } from "./submission-rules";
-import { youtubeId } from "./youtube";
+import { isVideoPage } from "./video-pages";
+import { youtubeId, youtubeLink } from "./youtube";
 import { MAX_GALLERY_IMAGES, UPLOAD_MESSAGES } from "./upload-rules";
 
 export type FieldErrors = Record<string, string>;
@@ -10,6 +11,7 @@ export type FormState = { errors?: FieldErrors };
 
 export const MESSAGES = {
   slugTaken: "Bu slug artıq var",
+  youtube: "YouTube linki düzgün deyil",
   videoTaken: "Bu video artıq əlavə olunub",
   slugFormat: "Slug yalnız kiçik latın hərfləri, rəqəm və tire ola bilər",
 } as const;
@@ -32,6 +34,17 @@ const optionalBody = z.string().transform(textToBlocks)
   .refine((b) => b.every((x) => x.type !== "img" || isImageUrl(x.src)), "Mətndəki şəklin ünvanı düzgün deyil");
 const bodyField = optionalBody.refine((b) => b.length > 0, "Mətn tələb olunur");
 
+const MAX_VIDEOS = 20;
+/** YouTube links, one per line, become the video codes kept in the database. */
+const videosField = z.string().transform((s, ctx) => {
+  const links = s.split(/\s+/).filter(Boolean);
+  const wrong = links.find((l) => !youtubeId(l));
+  const ids = [...new Set(links.map((l) => youtubeId(l) ?? ""))];
+  if (!wrong && ids.length <= MAX_VIDEOS) return ids;
+  ctx.addIssue({ code: "custom", message: wrong ? `${MESSAGES.youtube}: ${wrong.slice(0, 200)}` : `Ən çox ${MAX_VIDEOS} video ola bilər` });
+  return z.NEVER;
+});
+
 const articleSchema = z.object({
   title: z.string().trim().min(1, "Başlıq tələb olunur").max(300, "Başlıq çox uzundur"),
   slug: slugField,
@@ -41,6 +54,7 @@ const articleSchema = z.object({
   images: z.array(imageField).max(MAX_GALLERY_IMAGES, UPLOAD_MESSAGES.tooMany).transform((xs) => [...new Set(xs.filter(Boolean))]),
   author: z.string().trim().max(200, "Müəllif adı çox uzundur"),
   body: bodyField,
+  videos: videosField,
   published: z.boolean(),
 });
 export type ArticleInput = z.infer<typeof articleSchema>;
@@ -58,7 +72,7 @@ export function parseArticleForm(fd: FormData) {
   return articleSchema.safeParse({
     title: str(fd, "title"), slug: str(fd, "slug"), date: str(fd, "date"),
     categories: fd.getAll("categories").map(String), image: str(fd, "image"), images: fd.getAll("images").map(String), author: str(fd, "author"),
-    body: str(fd, "body"), published: fd.get("published") === "on",
+    body: str(fd, "body"), videos: str(fd, "videos"), published: fd.get("published") === "on",
   });
 }
 
@@ -68,16 +82,16 @@ const summaryField = z.string().trim().min(1, "Qısa məlumat tələb olunur").m
 
 const personSchema = z.object({
   name: nameField, slug: slugField, years: optional(60, "İllər çox uzundur"), image: imageField,
-  excerpt: optional(600, "Qısa təsvir çox uzundur"), body: bodyField,
+  excerpt: optional(600, "Qısa təsvir çox uzundur"), body: bodyField, videos: videosField,
 });
 export type PersonInput = z.infer<typeof personSchema>;
 
-const regionSchema = z.object({ name: nameField, slug: slugField, summary: summaryField, source: optional(300, "Mənbə çox uzundur"), image: imageField });
+const regionSchema = z.object({ name: nameField, slug: slugField, summary: summaryField, source: optional(300, "Mənbə çox uzundur"), image: imageField, videos: videosField });
 export type RegionInput = z.infer<typeof regionSchema>;
 
 /** A village body may be left empty: the page then shows the summary. */
 const settlementSchema = z
-  .object({ name: nameField, slug: slugField, summary: summaryField, body: optionalBody, status: optional(50, "Status çox uzundur"), image: imageField })
+  .object({ name: nameField, slug: slugField, summary: summaryField, body: optionalBody, status: optional(50, "Status çox uzundur"), image: imageField, videos: videosField })
   .transform((d) => ({ ...d, body: d.body.length ? d.body : [{ type: "p" as const, text: d.summary }] }));
 export type SettlementInput = z.infer<typeof settlementSchema>;
 
@@ -87,17 +101,20 @@ const mediaText = {
   place: optional(200, "Yer adı çox uzundur").transform((s) => s || null),
 };
 
+const pagesField = z.array(z.string().refine(isVideoPage, "Səhifə düzgün deyil")).min(1, "Ən azı bir səhifə seçin").transform((xs) => [...new Set(xs)]);
+
 /** The link becomes the video code kept in the database. */
 const youtubeVideoSchema = z.object({
   link: z.string().transform((s, ctx) => {
     const id = youtubeId(s);
     if (id) return id;
-    ctx.addIssue({ code: "custom", message: "YouTube linki düzgün deyil" });
+    ctx.addIssue({ code: "custom", message: MESSAGES.youtube });
     return z.NEVER;
   }),
+  pages: pagesField,
   ...mediaText,
 }).transform(({ link, ...text }) => ({ ...text, youtubeId: link as string | null, fileId: null as string | null, poster: null as string | null }));
-const fileVideoSchema = z.object({ file: z.uuid("Video seçin"), poster: imageField, ...mediaText })
+const fileVideoSchema = z.object({ file: z.uuid("Video seçin"), poster: imageField, pages: pagesField, ...mediaText })
   .transform(({ file, poster, ...text }) => ({ ...text, youtubeId: null as string | null, fileId: file as string | null, poster: poster || null }));
 export type VideoInput = z.infer<typeof youtubeVideoSchema>;
 
@@ -105,12 +122,12 @@ const photoSchema = z.object({ image: imageField.refine((s) => s !== "", "Şəki
 
 const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, str(fd, k)]));
 
-export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body"]));
-export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source", "image"]));
+export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd, ["name", "slug", "years", "image", "excerpt", "body", "videos"]));
+export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source", "image", "videos"]));
 export const parseVideoForm = (fd: FormData) => (str(fd, "source") === "fayl" ? fileVideoSchema : youtubeVideoSchema)
-  .safeParse(pick(fd, ["link", "file", "poster", "title", "description", "place"]));
+  .safeParse({ ...pick(fd, ["link", "file", "poster", "title", "description", "place"]), pages: fd.getAll("pages").map(String) });
 export const parsePhotoForm = (fd: FormData) => photoSchema.safeParse(pick(fd, ["image", "title", "description", "place"]));
-export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status", "image"]));
+export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status", "image", "videos"]));
 
 const PHONE_CHARS = /^[+\d\s()-]+$/;
 const isPhone = (s: string) => PHONE_CHARS.test(s) && s.replace(/\D/g, "").length >= 7 && s.replace(/\D/g, "").length <= 15;
@@ -143,7 +160,8 @@ const submissionSchema = z.object({
   place: optional(200, "Yer adı çox uzundur"),
   description: z.string().trim().min(1, "Materialı qısaca təsvir edin").max(5000, "Təsvir çox uzundur (ən çox 5000 simvol)"),
   link: z.string().trim().refine((s) => s === "" || /^https:\/\/[^\s<>"]+$/.test(s), "Link https:// ilə başlamalıdır"),
+  youtube: z.string().trim().refine((s) => s === "" || youtubeId(s) !== null, MESSAGES.youtube).transform((s) => (s ? youtubeLink(youtubeId(s)!) : "")),
 });
 export type SubmissionInput = z.infer<typeof submissionSchema>;
 export const parseSubmissionForm = (fd: FormData) =>
-  submissionSchema.safeParse(pick(fd, ["name", "phone", "email", "kind", "place", "description", "link"]));
+  submissionSchema.safeParse(pick(fd, ["name", "phone", "email", "kind", "place", "description", "link", "youtube"]));

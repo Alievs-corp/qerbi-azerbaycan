@@ -36,7 +36,7 @@ const SECTIONS = [
 export const metadata: Metadata = staticMeta("/");
 
 export default async function Home() {
-  const [latest, people, regions, videos] = await Promise.all([getLatestArticles(8), getPeople(), getRegions(), getVideos(3)]);
+  const [latest, people, regions, videos] = await Promise.all([getLatestArticles(8), getPeople(), getRegions(), getVideos("/", 3)]);
   // One entry per name: the figure on the cover and the list further down always agree.
   const mahals = showcaseRegions(regions);
   const timeline = await getTimeline();

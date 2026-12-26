@@ -19,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <p className="text-sm"><Link href={`/admin/mahallar/${r.id}/`} className="underline hover:text-teal">{r.name}</Link> / Yeni kənd</p>
       <h1 className="mt-2 font-display text-4xl">Yeni kənd</h1>
       <AdminForm fields={villageFields(r.slug)} action={createSettlement.bind(null, r.id)} submitLabel="Kəndi yarat" cancelHref={`/admin/mahallar/${r.id}/`}
-        initial={{ name: "", slug: "", summary: "", body: "", status: "", image: "" }} />
+        initial={{ name: "", slug: "", summary: "", body: "", status: "", image: "", videos: "" }} />
     </>
   );
 }

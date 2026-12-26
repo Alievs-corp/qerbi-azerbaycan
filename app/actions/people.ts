@@ -11,7 +11,7 @@ import { type FormState, fieldErrors, MESSAGES, type PersonInput, parsePersonFor
 const LIST = "/admin/sexsiyyetler/";
 
 const toData = (d: PersonInput) => ({
-  name: d.name, years: d.years || null, image: d.image || null, excerpt: d.excerpt || null, body: d.body,
+  name: d.name, years: d.years || null, image: d.image || null, excerpt: d.excerpt || null, body: d.body, videos: d.videos,
 });
 const personSlugs = async (base: string) =>
   (await prisma.person.findMany({ where: { slug: { startsWith: base } }, select: { slug: true } })).map((p) => p.slug);

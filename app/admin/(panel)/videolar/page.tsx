@@ -51,7 +51,7 @@ export default async function Page() {
       </div>
       <List heading="Fotolar" empty="Hələ foto yoxdur. İlk fotonu əlavə edəndə o, «Foto və video» səhifəsində görünəcək."
         rows={photos.map((p) => ({ href: `/admin/videolar/foto/${p.id}/`, thumb: withBase(p.image), title: p.title, place: p.place }))} />
-      <List heading="Videolar" empty="Hələ video yoxdur. İlk videonu əlavə edəndə o, «Foto və video» səhifəsində və ana səhifədə görünəcək."
+      <List heading="Videolar" empty="Hələ video yoxdur. İlk videonu əlavə edəndə o, seçdiyiniz səhifələrdə görünəcək."
         rows={videos.map((v) => ({ href: `/admin/videolar/${v.id}/`, thumb: v.youtubeId ? youtubeThumb(v.youtubeId) : v.poster && withBase(v.poster), title: v.title, place: v.place }))} />
     </>
   );

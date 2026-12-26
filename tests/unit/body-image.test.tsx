@@ -10,7 +10,7 @@ const { MAX_IMAGE_BYTES } = await import("@/lib/upload-rules");
 
 afterEach(() => { cleanup(); uploadImage.mockReset(); });
 
-const initial = { title: "T", slug: "", date: "2026-12-24", categories: ["tarix"], image: "", images: [], author: "", body: "Bir.\n\nİki.", published: true };
+const initial = { title: "T", slug: "", date: "2026-12-24", categories: ["tarix"], image: "", images: [], author: "", body: "Bir.\n\nİki.", videos: "", published: true };
 const show = () => {
   const { container } = render(<ArticleForm action={vi.fn()} initial={initial} submitLabel="Saxla" />);
   return container.querySelector<HTMLTextAreaElement>("#body")!;

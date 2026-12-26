@@ -22,14 +22,15 @@ const { resetDb } = await import("./helpers");
 
 const link = (id: string) => `https://youtu.be/${id}`;
 const A = "aaaaaaaaaaa", B = "bbbbbbbbbbb", C = "ccccccccccc";
-const form = (over: Record<string, string> = {}) => {
+const form = (over: Record<string, string> = {}, pages = ["/", "/foto-video/"]) => {
   const fd = new FormData();
   for (const [k, v] of Object.entries({ link: link(A), title: "Göyçə gölü", description: "", place: "", ...over })) fd.append(k, v);
+  for (const p of pages) fd.append("pages", p);
   return fd;
 };
 const redirectTo = (path: string) => expect.objectContaining({ digest: expect.stringContaining(path) });
-const add = (over: Record<string, string> = {}) =>
-  expect(createVideo({}, form(over))).rejects.toEqual(redirectTo("/admin/videolar/?saxlandi="));
+const add = (over: Record<string, string> = {}, pages?: string[]) =>
+  expect(createVideo({}, form(over, pages))).rejects.toEqual(redirectTo("/admin/videolar/?saxlandi="));
 
 beforeEach(async () => {
   await resetDb();
@@ -43,7 +44,7 @@ describe("videos", () => {
     await add({ link: link(B), title: "Zəngəzur" });
     await add({ link: link(C), title: "Dərələyəz" });
     expect((await getVideos()).map((v) => v.youtubeId)).toEqual([C, B, A]);
-    expect((await getVideos(2)).map((v) => v.title)).toEqual(["Dərələyəz", "Zəngəzur"]);
+    expect((await getVideos("/", 2)).map((v) => v.title)).toEqual(["Dərələyəz", "Zəngəzur"]);
     expect((await getVideos())[2]).toMatchObject({ title: "Göyçə gölü", place: "Göyçə", description: "Sahil" });
   });
 
@@ -66,6 +67,27 @@ describe("videos", () => {
     await expect(deleteVideo(id)).rejects.toEqual(redirectTo("/admin/videolar/?silindi="));
     expect(await updateVideo(id, {}, form())).toEqual({ errors: { form: "Video tapılmadı. Ola bilər ki, artıq silinib." } });
     expect((await getVideos()).map((v) => v.youtubeId)).toEqual([B]);
+  });
+
+  it("shows a video only on the pages chosen for it", async () => {
+    await add({}, ["/tariximiz/", "/mahallar/", "/tariximiz/"]);
+    await add({ link: link(B), title: "Zəngəzur" }, ["/tariximiz/"]);
+    const on = async (page: string) => (await getVideos(page)).map((v) => v.youtubeId);
+    expect([await on("/tariximiz/"), await on("/mahallar/"), await on("/")]).toEqual([[B, A], [A], []]);
+    const { id, pages } = await prisma.video.findUniqueOrThrow({ where: { youtubeId: A } });
+    expect(pages).toEqual(["/tariximiz/", "/mahallar/"]);
+    await expect(updateVideo(id, {}, form({}, ["/xatireler/"]))).rejects.toEqual(redirectTo("/admin/videolar/"));
+    expect([await on("/tariximiz/"), await on("/xatireler/")]).toEqual([[B], [A]]);
+  });
+
+  it("needs at least one page, and only pages of the menu", async () => {
+    expect(await createVideo({}, form({}, []))).toEqual({ errors: { pages: "Ən azı bir səhifə seçin" } });
+    expect(await createVideo({}, form({}, ["/", "/admin/"]))).toEqual({ errors: { pages: "Səhifə düzgün deyil" } });
+  });
+
+  it("puts a video saved without pages on the home page and with the photos and videos, like those from before", async () => {
+    await prisma.video.create({ data: { youtubeId: A, title: "Köhnə" } });
+    expect([(await getVideos("/")).length, (await getVideos("/foto-video/")).length, (await getVideos("/tariximiz/")).length]).toEqual([1, 1, 0]);
   });
 
   it("is for the admin only", async () => {

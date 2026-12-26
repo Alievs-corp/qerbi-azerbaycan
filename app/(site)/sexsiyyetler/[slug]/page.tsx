@@ -10,6 +10,7 @@ import { getPerson } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { bodyDescription, pageMeta } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd, personJsonLd } from "@/lib/json-ld";
+import { ItemVideos } from "@/components/ItemVideos";
 import { Letters } from "@/components/Letters";
 
 
@@ -43,7 +44,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           )}
         </StickyPhoto>
-        <Prose blocks={person.body} className="text-[1.1rem] leading-[1.8]" />
+        <div>
+          <Prose blocks={person.body} className="text-[1.1rem] leading-[1.8]" />
+          <ItemVideos videos={person.videos} />
+        </div>
       </div>
     </article>
   );

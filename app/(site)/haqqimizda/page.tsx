@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { Prose } from "@/components/Prose";
 import { getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { PageVideos } from "@/components/PageVideos";
 import { staticMeta } from "@/lib/seo";
 
 export const metadata: Metadata = staticMeta("/haqqimizda/", "Haqqımızda");
@@ -43,6 +44,7 @@ export default function Page() {
           </aside>
         )}
       </section>
+      <PageVideos page="/haqqimizda/" />
     </>
   );
 }

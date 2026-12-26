@@ -10,8 +10,8 @@ describe("buildWhatsAppUrl", () => {
     expect(buildWhatsAppUrl(base, CHAT)).toMatch(/^https:\/\/wa\.me\/994502282931\?text=/);
   });
   it("lists the filled fields, one per line, keeping Azerbaijani letters", () => {
-    expect(text(buildWhatsAppUrl({ ...base, place: "Göyçə, Ağkilsə", link: "https://drive.google.com/x" }, CHAT))).toBe(
-      "Ad: Aysel Məmmədova\nTelefon: 050 123 45 67\nNöv: Foto\nYer: Göyçə, Ağkilsə\nTəsvir: Babamın Göyçədəki evinin fotosu.\nLink: https://drive.google.com/x",
+    expect(text(buildWhatsAppUrl({ ...base, place: "Göyçə, Ağkilsə", link: "https://drive.google.com/x", youtube: "https://youtu.be/aaaaaaaaaaa" }, CHAT))).toBe(
+      "Ad: Aysel Məmmədova\nTelefon: 050 123 45 67\nNöv: Foto\nYer: Göyçə, Ağkilsə\nTəsvir: Babamın Göyçədəki evinin fotosu.\nLink: https://drive.google.com/x\nYouTube: https://youtu.be/aaaaaaaaaaa",
     );
   });
   it("leaves out empty optional fields", () => {

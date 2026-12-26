@@ -1,5 +1,6 @@
 import type { StaticPage } from "@/lib/types";
 import { PageHero } from "./PageHero";
+import { PageVideos } from "./PageVideos";
 import { Prose } from "./Prose";
 import { PillButton } from "./PillButton";
 
@@ -16,6 +17,7 @@ export function EmptySection({ page, ctaLabel = "Material göndər", ctaHref = "
           <PillButton href={ctaHref} className="mt-6">{ctaLabel} →</PillButton>
         </aside>
       </section>
+      <PageVideos page={`/${page.slug}/`} />
     </>
   );
 }

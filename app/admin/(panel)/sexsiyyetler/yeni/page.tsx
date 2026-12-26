@@ -10,7 +10,7 @@ export default function Page() {
     <>
       <h1 className="font-display text-4xl">Yeni şəxsiyyət</h1>
       <AdminForm fields={PERSON_FIELDS} action={createPerson} submitLabel="Şəxsiyyəti yarat" cancelHref="/admin/sexsiyyetler/"
-        initial={{ name: "", slug: "", years: "", image: "", excerpt: "", body: "" }} />
+        initial={{ name: "", slug: "", years: "", image: "", excerpt: "", body: "", videos: "" }} />
     </>
   );
 }

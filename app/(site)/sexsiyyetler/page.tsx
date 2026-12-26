@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { PersonCard } from "@/components/PersonCard";
 import { getPeople } from "@/lib/content";
+import { PageVideos } from "@/components/PageVideos";
 import { staticMeta } from "@/lib/seo";
 
 export const metadata: Metadata = staticMeta("/sexsiyyetler/", "Şəxsiyyətlər");
@@ -16,6 +17,7 @@ export default async function Page() {
           {(await getPeople()).map((p) => <div key={p.slug} data-reveal="rise"><PersonCard person={p} /></div>)}
         </div>
       </section>
+      <PageVideos page="/sexsiyyetler/" />
     </>
   );
 }

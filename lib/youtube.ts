@@ -16,5 +16,6 @@ export function youtubeId(link: string): string | null {
 }
 
 export const youtubeLink = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+/** Video codes as the links the admin edits, one per line. */
+export const youtubeLines = (ids: string[]) => ids.map(youtubeLink).join("\n");
 export const youtubeThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-export const youtubePlayer = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
