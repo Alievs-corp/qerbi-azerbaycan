@@ -46,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </StickyPhoto>
         <div>
           <Prose blocks={person.body} className="text-[1.1rem] leading-[1.8]" />
-          <ItemVideos videos={person.videos} title={person.name} />
+          <ItemVideos videos={person.videos} />
         </div>
       </div>
     </article>

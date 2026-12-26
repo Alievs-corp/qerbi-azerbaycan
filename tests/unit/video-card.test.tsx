@@ -5,19 +5,9 @@ import { VideoCard } from "@/components/VideoCard";
 
 afterEach(cleanup);
 
-const video = { id: 1, youtubeId: "dQw4w9WgXcQ", title: "Göyçə gölü", description: "Sahildən görüntülər.", place: "Göyçə" };
+const video = { id: 1, src: "/videos/x/", title: "Göyçə gölü", description: "Sahildən görüntülər.", place: "Göyçə" };
 
 describe("VideoCard", () => {
-  it("loads the player only after a click", () => {
-    const { container } = render(<VideoCard video={video} />);
-    expect(container.querySelector("iframe")).toBeNull();
-    expect(container.querySelector("img")!.getAttribute("src")).toBe("https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg");
-    fireEvent.click(screen.getByRole("button", { name: "Videonu oynat: Göyçə gölü" }));
-    const player = screen.getByTitle("Göyçə gölü");
-    expect(player.getAttribute("src")).toBe("https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0");
-    expect(document.activeElement).toBe(player);
-  });
-
   it("plays an uploaded file in the page, and offers it for download when the browser cannot play it", () => {
     const { container } = render(<VideoCard video={{ id: 2, src: "/videos/x/", poster: "/uploads/a.jpg", title: "Kənd toyu" }} />);
     expect(container.querySelector("img")!.getAttribute("src")).toBe("/uploads/a.jpg");
@@ -34,7 +24,7 @@ describe("VideoCard", () => {
     const { container, rerender } = render(<VideoCard video={video} />);
     expect(container.textContent).toContain("Sahildən görüntülər.");
     expect(container.querySelectorAll("p")).toHaveLength(2);
-    rerender(<VideoCard video={{ id: 1, youtubeId: video.youtubeId, title: video.title }} />);
+    rerender(<VideoCard video={{ id: 1, src: video.src, title: video.title }} />);
     expect(container.querySelectorAll("p")).toHaveLength(0);
   });
 });

@@ -50,7 +50,7 @@ export default async function Page({ params }: Params) {
             <PillButton href="/material-gonder/" className="mt-6">Material göndər</PillButton>
           </div>
         )}
-        <ItemVideos videos={region.videos} title={region.name} />
+        <ItemVideos videos={region.videos} />
       </section>
     </>
   );

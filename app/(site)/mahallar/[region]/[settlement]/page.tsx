@@ -51,7 +51,7 @@ export default async function Page({ params }: Params) {
         )}
         <div className="max-w-[68ch]">
           {onlySummary ? <p data-reveal="rise" className="text-xl">{s.summary}</p> : <Prose blocks={s.body} className="text-[1.1rem] leading-[1.8]" />}
-          <ItemVideos videos={s.videos} title={s.name} />
+          <ItemVideos videos={s.videos} />
           <div className="mt-14 border-t border-bone/25 pt-8">
             <p data-reveal="rise" className="text-2xl font-medium uppercase">{s.name} haqqında məlumatınız var?</p>
             <p data-reveal="rise" className="mt-3 text-bone/80">Kəndin tarixi, köhnə fotoşəkillər, ailə xatirələri və sənədlər bu səhifəni tamamlayacaq.</p>

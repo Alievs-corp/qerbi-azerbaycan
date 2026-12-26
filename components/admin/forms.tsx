@@ -19,7 +19,7 @@ export const BODY_HINT = (
 
 export const VIDEOS_FIELD: FieldDef = {
   name: "videos", label: "YouTube linkləri (istəyə görə)", kind: "textarea", rows: 3,
-  hint: "Hər sətirdə bir link. Videolar bu səhifədə, mətnin altında görünür. Məsələn: https://youtu.be/…",
+  hint: "Hər sətirdə bir link. Linklər bu səhifədə, mətnin altında görünür, basanda YouTube açılır. Məsələn: https://youtu.be/…",
 };
 
 export const PERSON_FIELDS: FieldDef[] = [

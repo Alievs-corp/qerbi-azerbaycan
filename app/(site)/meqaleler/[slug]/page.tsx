@@ -55,7 +55,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div>
           <Prose blocks={article.body} className="text-[1.1rem] leading-[1.8]" />
           <ArticleGallery images={article.images ?? []} title={article.title} />
-          <ItemVideos videos={article.videos} title={article.title} />
+          <ItemVideos videos={article.videos} />
           {article.author && <p data-reveal="rise" className="caps mt-10 border-t border-bone/20 pt-6 text-bone/70">{article.author}</p>}
         </div>
       </div>

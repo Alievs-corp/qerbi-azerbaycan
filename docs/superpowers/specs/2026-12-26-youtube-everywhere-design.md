@@ -9,6 +9,7 @@
 - "Material göndər" gets its own optional "YouTube linki" field. A wrong link is refused with a message. The admin sees it in the submission; nothing is published by itself.
 
 - Added the same day at the user's request: the admin forms of an article, a person, a mahal and a village get "YouTube linkləri" (one per line, at most 20); the videos show on that page under the text.
+- Changed at the user's request: on the site a YouTube video is a link that opens YouTube in a new tab, not a picture with a player. Uploaded files still play in the page.
 
 **Not included.** Publishing a submitted link in one click.
 

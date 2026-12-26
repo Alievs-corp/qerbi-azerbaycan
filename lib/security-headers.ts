@@ -8,10 +8,10 @@ const CSP = {
   "default-src": "'self'",
   "script-src": `'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src": "'self' 'unsafe-inline'",
-  // YouTube stills, and uploads when they live in Vercel Blob. blob: is the still made from a chosen video file.
+  // YouTube stills in the admin list, and uploads when they live in Vercel Blob. blob: is the still made from a chosen video file.
   "img-src": "'self' data: blob: https://i.ytimg.com https://*.public.blob.vercel-storage.com",
   "media-src": "'self' blob:",
-  "frame-src": "https://www.youtube-nocookie.com",
+  "frame-src": "'none'",
   "object-src": "'none'",
   "base-uri": "'self'",
   "form-action": "'self'",

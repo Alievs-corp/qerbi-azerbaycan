@@ -26,7 +26,7 @@ export function PagesField({ initial, error }: { initial: string; error?: string
           </div>
         </div>
       ))}
-      <p className="text-xs text-ink/60">Video seçdiyiniz səhifələrin aşağısında görünür. Ana səhifədə ən yeni 3 video göstərilir.</p>
+      <p className="text-xs text-ink/60">Video seçdiyiniz səhifələrin aşağısında görünür. Ana səhifədə ən yeni 3 video göstərilir. YouTube videosu link kimi çıxır.</p>
       {error && <p id="pages-error" role="alert" className="text-sm text-red-800">{error}</p>}
     </fieldset>
   );

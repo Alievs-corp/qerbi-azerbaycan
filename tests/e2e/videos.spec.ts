@@ -5,10 +5,9 @@ import { E2E_ADMIN } from "../../playwright.config";
 
 const PIXEL = Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64");
 
-test("a video added in the panel plays on the site and disappears when deleted", async ({ page }) => {
+test("a video added in the panel links to YouTube on the site and disappears when deleted", async ({ page }) => {
   // YouTube itself is not part of the test.
   await page.route("https://i.ytimg.com/**", (r) => r.fulfill({ contentType: "image/gif", body: PIXEL }));
-  await page.route("https://www.youtube-nocookie.com/**", (r) => r.fulfill({ contentType: "text/html", body: "<p>pleyer</p>" }));
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Videolar" })).toHaveCount(0);
@@ -33,9 +32,14 @@ test("a video added in the panel plays on the site and disappears when deleted",
   await expect(page.getByRole("heading", { name: "Videolar" })).toBeVisible();
   await page.getByRole("link", { name: /Bütün videolar/ }).click();
   await expect(page).toHaveURL(/\/foto-video\/$/);
-  await expect(page.locator("iframe")).toHaveCount(0);
-  await page.getByRole("button", { name: "Videonu oynat: Göyçə gölündən görüntülər" }).click();
-  await expect(page.frameLocator("iframe").getByText("pleyer")).toBeVisible();
+  const link = page.getByRole("link", { name: /Göyçə gölündən görüntülər/ });
+  await expect(link).toHaveAttribute("href", "https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  await page.context().route("https://www.youtube.com/**", (r) => r.fulfill({ contentType: "text/html", body: "<p>YouTube</p>" }));
+  const opened = page.waitForEvent("popup");
+  await link.click();
+  const tab = await opened;
+  await expect(tab).toHaveURL("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  await tab.close();
 
   await page.setViewportSize({ width: 360, height: 780 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -70,13 +74,13 @@ test("a video shows at the bottom of every page ticked for it, and only there", 
   await page.getByRole("button", { name: "Videonu əlavə et" }).click();
   await expect(page).toHaveURL(/\/admin\/videolar\/(\?.*)?$/);
 
-  const play = page.getByRole("button", { name: "Videonu oynat: Hər yerdə" });
+  const shown = page.getByRole("link", { name: /Hər yerdə/ });
   for (const { href } of NAV.flatMap((i) => (isGroup(i) ? i.children : i))) {
     await page.goto(href);
-    await expect(play, href).toHaveCount(1);
+    await expect(shown, href).toHaveCount(1);
   }
   await page.goto("/");
-  await expect(play).toHaveCount(0);
+  await expect(shown).toHaveCount(0);
 
   await page.goto("/admin/videolar/");
   await page.getByRole("link", { name: /Hər yerdə/ }).click();
@@ -89,7 +93,7 @@ test("a video shows at the bottom of every page ticked for it, and only there", 
   await expect(page.getByRole("heading", { name: "Videolar" })).toHaveCount(0);
 });
 
-test("YouTube links given to an article, a person, a mahal and a village play on their own pages", async ({ page }) => {
+test("YouTube links given to an article, a person, a mahal and a village show on their own pages", async ({ page }) => {
   await page.route("https://i.ytimg.com/**", (r) => r.fulfill({ contentType: "image/gif", body: PIXEL }));
   await page.goto("/admin/giris/");
   await page.locator("input[name=username]").fill(E2E_ADMIN.username);
@@ -122,14 +126,14 @@ test("YouTube links given to an article, a person, a mahal and a village play on
     await page.getByRole("button", { name: "Dəyişiklikləri saxla" }).click();
     await expect(page).toHaveURL(/saxlandi/);
     await page.goto(site);
-    await expect(page.getByRole("button", { name: /^Videonu oynat: / }), site).toHaveCount(2);
+    await expect(page.getByRole("link", { name: /YouTube-da bax/ }), site).toHaveCount(2);
     await page.goto(edit);
     await expect(page.locator("#videos")).toHaveValue("https://www.youtube.com/watch?v=dQw4w9WgXcQ\nhttps://www.youtube.com/watch?v=aaaaaaaaaaa");
     await page.locator("#videos").fill("");
     await page.getByRole("button", { name: "Dəyişiklikləri saxla" }).click();
     await expect(page).toHaveURL(/saxlandi/);
     await page.goto(site);
-    await expect(page.getByRole("button", { name: /^Videonu oynat: / }), site).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /YouTube-da bax/ }), site).toHaveCount(0);
   }
 });
 
