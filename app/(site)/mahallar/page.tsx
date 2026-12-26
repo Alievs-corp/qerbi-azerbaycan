@@ -4,6 +4,7 @@ import { PageHero } from "@/components/PageHero";
 import { RegionSearch, type SearchItem } from "@/components/RegionSearch";
 import { getRegions } from "@/lib/content";
 import { Letters } from "@/components/Letters";
+import { PageVideos } from "@/components/PageVideos";
 import { staticMeta } from "@/lib/seo";
 
 export const metadata: Metadata = staticMeta("/mahallar/", "Mahallar və kəndlər");
@@ -34,6 +35,7 @@ export default async function Page() {
           ))}
         </ul>
       </section>
+      <PageVideos page="/mahallar/" />
     </>
   );
 }

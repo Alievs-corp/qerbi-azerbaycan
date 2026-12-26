@@ -16,7 +16,7 @@ const BLOCKS: Block[] = [
   h2("Formanı dolduranda"),
   p("«Material göndər» və «Əlaqə» formalarından bizə bunlar gəlir:"),
   li("adınız və telefonunuz, yazmısınızsa, e-poçtunuz"),
-  li("material haqqında yazdıqlarınız, kəndin və ya mahalın adı, link"),
+  li("material haqqında yazdıqlarınız, kəndin və ya mahalın adı, YouTube linki və ya başqa link"),
   li("əlavə etdiyiniz fayllar"),
   li("IP ünvanınız: formadan sui-istifadənin qarşısını almaq üçün"),
   p("Bu məlumatlardan materialı yoxlamaq və sizinlə əlaqə saxlamaq üçün istifadə edirik. Onları yalnız saytı idarə edənlər görür. Materialı dərc etməzdən əvvəl sizinlə əlaqə saxlayırıq."),

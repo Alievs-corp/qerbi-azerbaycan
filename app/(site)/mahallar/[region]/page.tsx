@@ -7,6 +7,7 @@ import { getRegion } from "@/lib/content";
 import { shareImage } from "@/lib/site";
 import { indexing, pageMeta, regionDescription } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
+import { ItemVideos } from "@/components/ItemVideos";
 import { Letters } from "@/components/Letters";
 
 
@@ -49,6 +50,7 @@ export default async function Page({ params }: Params) {
             <PillButton href="/material-gonder/" className="mt-6">Material göndər</PillButton>
           </div>
         )}
+        <ItemVideos videos={region.videos} title={region.name} />
       </section>
     </>
   );

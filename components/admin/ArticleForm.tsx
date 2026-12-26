@@ -6,17 +6,18 @@ import { BodyImageButton } from "@/components/admin/BodyImageButton";
 import { GalleryField } from "@/components/admin/GalleryField";
 import { ImageField } from "@/components/admin/ImageField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
+import { VIDEOS_FIELD } from "@/components/admin/forms";
 import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { insertImage } from "@/lib/blocks";
 import { azSlug } from "@/lib/slug";
 import type { FormState } from "@/lib/validation";
 
 export type ArticleFormValues = {
-  title: string; slug: string; date: string; categories: string[]; image: string; images: string[]; author: string; body: string; published: boolean;
+  title: string; slug: string; date: string; categories: string[]; image: string; images: string[]; author: string; body: string; videos: string; published: boolean;
 };
 
 const EMPTY: ArticleFormValues = {
-  title: "", slug: "", date: new Date().toISOString().slice(0, 10), categories: ["tarix"], image: "", images: [], author: "", body: "", published: true,
+  title: "", slug: "", date: new Date().toISOString().slice(0, 10), categories: ["tarix"], image: "", images: [], author: "", body: "", videos: "", published: true,
 };
 
 type Props = { action: (state: FormState, fd: FormData) => Promise<FormState>; initial?: ArticleFormValues; submitLabel: string };
@@ -32,7 +33,7 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
   const form = useEarlyInput<HTMLFormElement>((el) => {
     const data = new FormData(el);
     setV((x) => ({
-      ...x, ...typedValues(el, ["title", "slug", "date", "author", "body"]),
+      ...x, ...typedValues(el, ["title", "slug", "date", "author", "body", "videos"]),
       categories: data.getAll("categories").map(String), published: data.has("published"),
     }));
   });
@@ -112,6 +113,11 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
         <BodyImageButton onImage={putInBody} onPending={setUploadingToBody} />
         <textarea ref={body} onFocus={() => { bodyTouched.current = true; }} id="body" name="body" value={v.body} onChange={(x) => set("body", x.target.value)} rows={18}
           aria-invalid={!!e.body} aria-describedby={describedBy("body", e.body, true)} className={`${inputClass} font-sans leading-relaxed`} />
+      </Field>
+
+      <Field id="videos" label={VIDEOS_FIELD.label} error={e.videos} hint={VIDEOS_FIELD.hint}>
+        <textarea id="videos" name="videos" value={v.videos} onChange={(x) => set("videos", x.target.value)} rows={VIDEOS_FIELD.rows}
+          aria-invalid={!!e.videos} aria-describedby={describedBy("videos", e.videos, true)} className={`${inputClass} leading-relaxed`} />
       </Field>
 
       <label className="flex items-center gap-2">

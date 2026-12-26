@@ -18,7 +18,7 @@ const { prisma } = await import("@/lib/db");
 const { createSession } = await import("@/lib/auth/session");
 const { createPerson, updatePerson, deletePerson } = await import("@/app/actions/people");
 const { createRegion, updateRegion, deleteRegion, createSettlement, updateSettlement, deleteSettlement } = await import("@/app/actions/regions");
-const { getRegion, getSettlement } = await import("@/lib/content");
+const { getPerson, getRegion, getSettlement } = await import("@/lib/content");
 const { resetDb } = await import("./helpers");
 
 const form = (fields: Record<string, string>) => {
@@ -52,6 +52,11 @@ describe("people", () => {
     await expect(deletePerson(p.id)).rejects.toEqual(redirectTo("/admin/sexsiyyetler/"));
     expect(await prisma.person.count({ where: { id: p.id } })).toBe(0);
   });
+  it("keeps YouTube videos", async () => {
+    await swallow(createPerson({}, person({ videos: "https://youtu.be/aaaaaaaaaaa" })));
+    expect((await getPerson("hesen-seyidzade"))?.videos).toEqual(["aaaaaaaaaaa"]);
+    expect((await createPerson({}, person({ videos: "salam" }))).errors).toEqual({ videos: "YouTube linki düzgün deyil: salam" });
+  });
   it("validates the name and body", async () => {
     expect((await createPerson({}, person({ name: " ", body: "" }))).errors).toEqual({ name: "Ad tələb olunur", body: "Mətn tələb olunur" });
   });
@@ -78,6 +83,14 @@ describe("regions and settlements", () => {
     expect((await updateRegion(g.id, {}, regionForm({ slug: "zengibasar" }))).errors).toEqual({ slug: "Bu slug artıq var" });
     await expect(updateRegion(g.id, {}, regionForm({ name: "Göyçə mahalı", slug: "goyce" }))).rejects.toEqual(redirectTo(`/admin/mahallar/${g.id}/`));
     expect((await prisma.region.findUniqueOrThrow({ where: { id: g.id } })).name).toBe("Göyçə mahalı");
+  });
+
+  it("keeps YouTube videos of a region and a village", async () => {
+    const g = await region("Göyçə");
+    await swallow(updateRegion(g.id, {}, regionForm({ videos: "https://youtu.be/aaaaaaaaaaa" })));
+    await swallow(createSettlement(g.id, {}, villageForm({ videos: "https://youtu.be/bbbbbbbbbbb" })));
+    expect((await getRegion("goyce"))?.videos).toEqual(["aaaaaaaaaaa"]);
+    expect((await getSettlement("goyce", "agkilse"))?.videos).toEqual(["bbbbbbbbbbb"]);
   });
 
   it("saves, clears and checks the photo of a region and a village", async () => {

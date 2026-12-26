@@ -24,17 +24,17 @@ const opt = <T,>(v: T | null) => v ?? undefined;
 
 const toArticle = (r: ArticleRow): Article => ({
   slug: r.slug, title: r.title, date: iso(r.date), categories: r.categories as Category[],
-  image: opt(r.image), images: r.images, body: r.body as Block[], author: opt(r.author), views: r.views, sourceUrl: r.sourceUrl ?? "",
+  image: opt(r.image), images: r.images, videos: r.videos, body: r.body as Block[], author: opt(r.author), views: r.views, sourceUrl: r.sourceUrl ?? "",
 });
 const toPerson = (r: PersonRow): Person => ({
-  slug: r.slug, name: r.name, years: opt(r.years), image: opt(r.image), excerpt: opt(r.excerpt),
+  slug: r.slug, name: r.name, years: opt(r.years), image: opt(r.image), excerpt: opt(r.excerpt), videos: r.videos,
   body: r.body as Block[], sourceUrl: r.sourceUrl ?? "",
 });
 const toSettlement = (r: SettlementRow): Settlement => ({
-  slug: r.slug, name: r.name, summary: r.summary, body: r.body as Block[], status: opt(r.status), image: opt(r.image), sourceUrl: r.sourceUrl ?? "",
+  slug: r.slug, name: r.name, summary: r.summary, body: r.body as Block[], status: opt(r.status), videos: r.videos, image: opt(r.image), sourceUrl: r.sourceUrl ?? "",
 });
 const toRegion = (r: RegionRow & { settlements: SettlementRow[] }): Region => ({
-  slug: r.slug, name: r.name, summary: r.summary, source: opt(r.source), image: opt(r.image),
+  slug: r.slug, name: r.name, summary: r.summary, source: opt(r.source), videos: r.videos, image: opt(r.image),
   settlements: r.settlements.map(toSettlement), sourceUrl: "",
 });
 
@@ -80,9 +80,9 @@ export async function getSettlement(regionSlug: string, slug: string): Promise<S
 }
 
 // ---- videos ----
-/** Newest first; all of them, or the first `n`. */
-export async function getVideos(n?: number): Promise<Video[]> {
-  const rows = await prisma.video.findMany({ orderBy: { id: "desc" }, take: n });
+/** Newest first; all of them, or those chosen for a page, or the first `n` of those. */
+export async function getVideos(page?: string, n?: number): Promise<Video[]> {
+  const rows = await prisma.video.findMany({ where: page ? { pages: { has: page } } : undefined, orderBy: { id: "desc" }, take: n });
   return rows.map((r) => ({
     id: r.id, youtubeId: opt(r.youtubeId), src: r.fileId ? `/videos/${r.fileId}/` : undefined, poster: opt(r.poster),
     title: r.title, description: opt(r.description), place: opt(r.place),

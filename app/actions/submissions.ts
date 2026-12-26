@@ -34,7 +34,7 @@ export async function submitMaterial(_prev: SubmitState, fd: FormData): Promise<
   await prisma.submission.create({
     data: {
       name: d.name, phone: d.phone, email: d.email || null, kind: d.kind, place: d.place || null,
-      description: d.description, link: d.link || null, ip,
+      description: d.description, link: d.link || null, youtube: d.youtube || null, ip,
       files: { connect: files.map((f) => ({ id: f.id, submissionId: null })) },
     },
   });

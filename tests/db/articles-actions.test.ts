@@ -18,6 +18,7 @@ vi.stubEnv("ADMIN_USERNAME", "admin");
 const { prisma } = await import("@/lib/db");
 const { createSession } = await import("@/lib/auth/session");
 const { createArticle, updateArticle, deleteArticle } = await import("@/app/actions/articles");
+const { getArticle } = await import("@/lib/content");
 const { resetDb } = await import("./helpers");
 
 const form = (fields: Record<string, string | string[]>) => {
@@ -62,6 +63,20 @@ describe("createArticle", () => {
     await createArticle({}, valid({ body: "Bir.\n\n![Göl](/uploads/a.jpg)" })).catch(() => {});
     expect((await prisma.article.findFirstOrThrow()).body).toEqual([{ type: "p", text: "Bir." }, { type: "img", src: "/uploads/a.jpg", text: "Göl" }]);
     expect((await createArticle({}, valid({ body: "![Göl](javascript:alert(1))" }))).errors).toEqual({ body: "Mətndəki şəklin ünvanı düzgün deyil" });
+  });
+  it("keeps the codes of the YouTube links, one per line, once each; an edit without them removes them", async () => {
+    const videos = " https://youtu.be/aaaaaaaaaaa?si=x \n\nyoutube.com/watch?v=bbbbbbbbbbb\r\nhttps://youtu.be/aaaaaaaaaaa";
+    await expect(createArticle({}, valid({ videos }))).rejects.toEqual(redirectTo("/admin/meqaleler/"));
+    const a = await prisma.article.findFirstOrThrow();
+    expect(a.videos).toEqual(["aaaaaaaaaaa", "bbbbbbbbbbb"]);
+    expect((await getArticle(a.slug))?.videos).toEqual(a.videos);
+    await updateArticle(a.id, {}, valid({ videos: "" })).catch(() => {});
+    expect((await prisma.article.findFirstOrThrow()).videos).toEqual([]);
+  });
+  it("names the link that is not a YouTube video, and takes 20 at most", async () => {
+    expect((await createArticle({}, valid({ videos: "https://youtu.be/aaaaaaaaaaa\nhttps://vimeo.com/1" }))).errors).toEqual({ videos: "YouTube linki düzgün deyil: https://vimeo.com/1" });
+    const many = Array.from({ length: 21 }, (_, i) => `https://youtu.be/${String(i).padStart(11, "a")}`).join("\n");
+    expect((await createArticle({}, valid({ videos: many }))).errors).toEqual({ videos: "Ən çox 20 video ola bilər" });
   });
   it("gives a repeated title the next free slug", async () => {
     await createArticle({}, valid()).catch(() => {});

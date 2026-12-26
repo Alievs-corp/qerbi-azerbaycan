@@ -14,6 +14,8 @@ export type Article = {
   image?: string;
   /** extra photos, shown under the text */
   images?: string[];
+  /** codes of its YouTube videos */
+  videos?: string[];
   body: Block[];
   author?: string;
   views?: number;
@@ -26,6 +28,7 @@ export type Person = {
   years?: string;
   image?: string;
   excerpt?: string;
+  videos?: string[];
   body: Block[];
   sourceUrl: string;
 };
@@ -36,6 +39,7 @@ export type Settlement = {
   summary: string;
   body: Block[];
   status?: string;
+  videos?: string[];
   image?: string;
   sourceUrl: string;
 };
@@ -45,6 +49,7 @@ export type Region = {
   name: string;
   summary: string;
   source?: string;
+  videos?: string[];
   image?: string;
   settlements: Settlement[];
   sourceUrl: string;

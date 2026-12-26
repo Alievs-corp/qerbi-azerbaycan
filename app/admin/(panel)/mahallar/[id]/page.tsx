@@ -7,6 +7,7 @@ import { DeleteButton } from "@/components/admin/DeleteButton";
 import { REGION_FIELDS } from "@/components/admin/forms";
 import { prisma } from "@/lib/db";
 import { rowId } from "@/lib/row-id";
+import { youtubeLines } from "@/lib/youtube";
 
 export const metadata: Metadata = { title: "Mahal" };
 export const dynamic = "force-dynamic";
@@ -53,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <section className="mt-14 border-t border-ink/15 pt-8">
         <h2 className="font-display text-2xl">Mahal haqqında</h2>
         <AdminForm fields={REGION_FIELDS} action={updateRegion.bind(null, r.id)} submitLabel="Dəyişiklikləri saxla" cancelHref="/admin/mahallar/"
-          initial={{ name: r.name, slug: r.slug, summary: r.summary, source: r.source ?? "", image: r.image ?? "" }} />
+          initial={{ name: r.name, slug: r.slug, summary: r.summary, source: r.source ?? "", image: r.image ?? "", videos: youtubeLines(r.videos) }} />
       </section>
     </>
   );

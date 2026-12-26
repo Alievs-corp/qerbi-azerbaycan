@@ -21,14 +21,14 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl">{v.title}</h1>
-          <Link href="/foto-video/" className="mt-2 inline-block text-sm underline hover:text-teal">Saytda bax</Link>
+          <Link href={v.pages[0] ?? "/foto-video/"} className="mt-2 inline-block text-sm underline hover:text-teal">Saytda bax</Link>
         </div>
         <DeleteButton action={deleteVideo.bind(null, v.id)} label="Videonu sil" confirmText={`"${v.title}" silinsin? Bunu geri qaytarmaq olmur.`} />
       </div>
       <AdminForm fields={VIDEO_FIELDS} action={updateVideo.bind(null, v.id)} submitLabel="Dəyişiklikləri saxla" cancelHref="/admin/videolar/"
         initial={{
           source: v.youtubeId ? "youtube" : "fayl", link: v.youtubeId ? youtubeLink(v.youtubeId) : "", file: v.fileId ?? "", poster: v.poster ?? "",
-          title: v.title, place: v.place ?? "", description: v.description ?? "",
+          pages: v.pages.join(" "), title: v.title, place: v.place ?? "", description: v.description ?? "",
         }} />
     </>
   );

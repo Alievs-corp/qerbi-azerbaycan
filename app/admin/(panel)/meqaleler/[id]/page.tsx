@@ -7,6 +7,7 @@ import { DeleteButton } from "@/components/admin/DeleteButton";
 import { blocksToText } from "@/lib/blocks";
 import { prisma } from "@/lib/db";
 import { rowId } from "@/lib/row-id";
+import { youtubeLines } from "@/lib/youtube";
 import type { Block } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Məqaləni redaktə et" };
@@ -32,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         submitLabel="Dəyişiklikləri saxla"
         initial={{
           title: a.title, slug: a.slug, date: a.date.toISOString().slice(0, 10), categories: a.categories,
-          image: a.image ?? "", images: a.images, author: a.author ?? "", body: blocksToText(a.body as Block[]), published: a.published,
+          image: a.image ?? "", images: a.images, author: a.author ?? "", body: blocksToText(a.body as Block[]), videos: youtubeLines(a.videos), published: a.published,
         }}
       />
     </>

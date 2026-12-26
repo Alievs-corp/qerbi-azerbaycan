@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { ImageField } from "@/components/admin/ImageField";
+import { PagesField } from "@/components/admin/PagesField";
 import { VideoField } from "@/components/admin/VideoField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
 import type { FieldDef } from "@/components/admin/forms";
@@ -26,7 +27,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
   const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
   const form = useEarlyInput<HTMLFormElement>((el) =>
-    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image" && f.kind !== "video").flatMap((f) => (f.kind === "socials" ? SOCIAL_KEYS : f.name))) })));
+    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image" && f.kind !== "video" && f.kind !== "pages").flatMap((f) => (f.kind === "socials" ? SOCIAL_KEYS : f.name))) })));
   const e = state.errors ?? {};
   const set = (k: string, val: string) => setV((x) => ({ ...x, [k]: val }));
 
@@ -36,6 +37,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
       {fields.map((f) => {
         const err = e[f.name];
         if (f.kind === "video") return <VideoField key={f.name} initial={initial} errors={e} onPending={setUploading} />;
+        if (f.kind === "pages") return <PagesField key={f.name} initial={initial[f.name] ?? ""} error={err} />;
         if (f.kind === "image") {
           return (
             <div key={f.name}>

@@ -35,6 +35,16 @@ describe("SubmitForm", () => {
     expect(screen.getByLabelText(/^Telefon/).getAttribute("aria-invalid")).toBe("true");
   });
 
+  it("takes a YouTube link and keeps it when it is refused", async () => {
+    const action = vi.fn(async () => ({ errors: { youtube: "YouTube linki düzgün deyil" } }));
+    render(<SubmitForm contact={contact} action={action} />);
+    fill(/^YouTube linki/, "https://vimeo.com/1");
+    fireEvent.click(screen.getByRole("button", { name: "Materialı göndər" }));
+    await screen.findByText("YouTube linki düzgün deyil");
+    expect((action.mock.calls[0] as unknown as [unknown, FormData])[1].get("youtube")).toBe("https://vimeo.com/1");
+    expect((screen.getByLabelText(/^YouTube linki/) as HTMLInputElement).value).toBe("https://vimeo.com/1");
+  });
+
   it("offers WhatsApp with what has been typed so far", () => {
     render(<SubmitForm contact={contact} action={vi.fn()} />);
     fill(/^Adınız/, "Aysel");

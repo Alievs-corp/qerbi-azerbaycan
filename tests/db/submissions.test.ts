@@ -41,6 +41,18 @@ describe("submitMaterial", () => {
     const s = await prisma.submission.findFirstOrThrow();
     expect([s.name, s.kind, s.status, s.ip, s.link, s.email]).toEqual(["Aysel Məmmədova", "Foto", "yeni", ip, "https://drive.google.com/x", null]);
   });
+  it("keeps a YouTube link in its full form, next to the other link", async () => {
+    const link = "https://drive.google.com/x";
+    expect(await submitMaterial({}, form({ link, youtube: " youtu.be/dQw4w9WgXcQ?si=abc " }))).toEqual({ ok: true });
+    expect(await submitMaterial({}, form())).toEqual({ ok: true });
+    const rows = await prisma.submission.findMany({ orderBy: { id: "asc" } });
+    expect(rows.map((s) => [s.link, s.youtube])).toEqual([[link, "https://www.youtube.com/watch?v=dQw4w9WgXcQ"], [null, null]]);
+  });
+  it("refuses a link that is not a YouTube video", async () => {
+    for (const youtube of ["https://vimeo.com/1", "https://youtube.com.evil.az/watch?v=dQw4w9WgXcQ", "javascript:alert(1)"])
+      expect(await submitMaterial({}, form({ youtube }))).toEqual({ errors: { youtube: "YouTube linki düzgün deyil" } });
+    expect(await prisma.submission.count()).toBe(0);
+  });
   it("pretends success but stores nothing when the hidden field is filled (bots)", async () => {
     expect(await submitMaterial({}, form({ website: "http://spam.example" }))).toEqual({ ok: true });
     expect(await prisma.submission.count()).toBe(0);

@@ -8,6 +8,7 @@ import { PERSON_FIELDS } from "@/components/admin/forms";
 import { blocksToText } from "@/lib/blocks";
 import { prisma } from "@/lib/db";
 import { rowId } from "@/lib/row-id";
+import { youtubeLines } from "@/lib/youtube";
 import type { Block } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Şəxsiyyəti redaktə et" };
@@ -27,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <DeleteButton action={deletePerson.bind(null, p.id)} label="Şəxsiyyəti sil" confirmText={`"${p.name}" silinsin? Bunu geri qaytarmaq olmur.`} />
       </div>
       <AdminForm fields={PERSON_FIELDS} action={updatePerson.bind(null, p.id)} submitLabel="Dəyişiklikləri saxla" cancelHref="/admin/sexsiyyetler/"
-        initial={{ name: p.name, slug: p.slug, years: p.years ?? "", image: p.image ?? "", excerpt: p.excerpt ?? "", body: blocksToText(p.body as Block[]) }} />
+        initial={{ name: p.name, slug: p.slug, years: p.years ?? "", image: p.image ?? "", excerpt: p.excerpt ?? "", body: blocksToText(p.body as Block[]), videos: youtubeLines(p.videos) }} />
     </>
   );
 }

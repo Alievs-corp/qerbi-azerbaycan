@@ -7,5 +7,5 @@ export type Status = keyof typeof STATUSES;
 export const isStatus = (s: string): s is Status => Object.hasOwn(STATUSES, s);
 
 export type SubmitFormData = {
-  name: string; phone: string; email?: string; kind: Kind; place?: string; description: string; link?: string;
+  name: string; phone: string; email?: string; kind: Kind; place?: string; description: string; link?: string; youtube?: string;
 };

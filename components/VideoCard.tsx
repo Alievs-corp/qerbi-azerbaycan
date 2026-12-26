@@ -25,8 +25,8 @@ function FilePlayer({ src, poster, title }: { src: string; poster?: string; titl
   );
 }
 
-/** A still from the video with a play button; the player itself is loaded only when it is pressed. */
-export function VideoCard({ video }: { video: Video }) {
+/** A still from the video with a play button; the player itself is loaded only when it is pressed. `untitled` leaves the title to screen readers. */
+export function VideoCard({ video, untitled = false }: { video: Video; untitled?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const still = video.youtubeId ? youtubeThumb(video.youtubeId) : video.poster && withBase(video.poster);
   return (
@@ -46,7 +46,7 @@ export function VideoCard({ video }: { video: Video }) {
           </button>
         )}
       </div>
-      <h3 className="mt-3 break-words font-display text-xl leading-[1.18] md:text-[1.4rem]">{video.title}</h3>
+      {!untitled && <h3 className="mt-3 break-words font-display text-xl leading-[1.18] md:text-[1.4rem]">{video.title}</h3>}
       {video.place && <p className="caps mt-2 opacity-70">{video.place}</p>}
       {video.description && <p className="mt-2 whitespace-pre-line text-[0.95rem] text-bone/70">{video.description}</p>}
     </article>

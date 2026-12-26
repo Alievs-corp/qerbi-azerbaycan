@@ -48,6 +48,7 @@ const view = (id: string, range?: string) => GET(new Request(`http://x/videos/${
 const form = (over: Record<string, string>) => {
   const fd = new FormData();
   for (const [k, v] of Object.entries({ source: "fayl", file: "", poster: "", link: "", title: "Kənd toyu", description: "", place: "", ...over })) fd.append(k, v);
+  fd.append("pages", "/foto-video/");
   return fd;
 };
 const saved = expect.objectContaining({ digest: expect.stringContaining("/admin/videolar/?saxlandi=") });

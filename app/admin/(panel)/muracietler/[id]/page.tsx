@@ -21,6 +21,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     ["E-poçt", s.email && <a key="e" href={`mailto:${s.email}`} className="underline hover:text-teal">{s.email}</a>],
     ["Kənd / mahal", s.place],
     ["Link", s.link && <a key="l" href={s.link} target="_blank" rel="noopener noreferrer nofollow" className="break-all underline hover:text-teal">{s.link}</a>],
+    ["YouTube", s.youtube && <a key="y" href={s.youtube} target="_blank" rel="noopener noreferrer nofollow" className="break-all underline hover:text-teal">{s.youtube}</a>],
     ["Göndərilib", s.createdAt.toLocaleString("az-Latn-AZ", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Baku" })],
   ];
   return (

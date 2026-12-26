@@ -21,6 +21,8 @@ model Article {
   sourceUrl  String?
   published  Boolean  @default(true)
   views      Int      @default(0)
+  /// codes of its YouTube videos, shown under the text
+  videos     String[] @default([])
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }
@@ -35,6 +37,8 @@ model Person {
   body      Json
   sourceUrl String?
   sortOrder Int      @default(0)
+  /// codes of its YouTube videos, shown under the text
+  videos    String[] @default([])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -47,6 +51,8 @@ model Region {
   source      String?
   image       String?
   settlements Settlement[]
+  /// codes of its YouTube videos, shown under the text
+  videos      String[]     @default([])
   createdAt   DateTime     @default(now())
   updatedAt   DateTime     @updatedAt
 }
@@ -63,6 +69,8 @@ model Settlement {
   image     String?
   sourceUrl String?
   sortOrder Int      @default(0)
+  /// codes of its YouTube videos, shown under the text
+  videos    String[] @default([])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -70,7 +78,7 @@ model Settlement {
 }
 
 model Submission {
-  id          Int      @id @default(autoincrement())
+  id          Int              @id @default(autoincrement())
   name        String
   phone       String
   email       String?
@@ -78,9 +86,11 @@ model Submission {
   place       String?
   description String
   link        String?
-  status      String   @default("yeni")
+  /// YouTube video, in its full form
+  youtube     String?
+  status      String           @default("yeni")
   ip          String?
-  createdAt   DateTime @default(now())
+  createdAt   DateTime         @default(now())
   files       SubmissionFile[]
 }
 
@@ -106,19 +116,19 @@ model SubmissionFile {
 
 /// How to reach the project. One row, id 1.
 model Contact {
-  id        Int      @id @default(1)
-  phone     String
-  whatsapp  String   @default("")
-  email     String   @default("")
-  address   String   @default("")
-  instagram   String @default("")
-  facebook    String @default("")
-  youtube     String @default("")
-  tiktok      String @default("")
-  telegram    String @default("")
+  id          Int      @id @default(1)
+  phone       String
+  whatsapp    String   @default("")
+  email       String   @default("")
+  address     String   @default("")
+  instagram   String   @default("")
+  facebook    String   @default("")
+  youtube     String   @default("")
+  tiktok      String   @default("")
+  telegram    String   @default("")
   /// a network that has no field of its own
-  otherSocial String @default("")
-  updatedAt DateTime @updatedAt
+  otherSocial String   @default("")
+  updatedAt   DateTime @updatedAt
 }
 
 /// How many browsers opened the site on a day (Baku time). Only the number is kept, nothing about the visitor.
@@ -138,17 +148,19 @@ model Photo {
 }
 
 model Video {
-  id          Int      @id @default(autoincrement())
+  id          Int             @id @default(autoincrement())
   /// The 11-character code from the YouTube link
-  youtubeId   String?  @unique
+  youtubeId   String?         @unique
   /// Or an uploaded file. Exactly one of the two is set (checked by the database).
   file        SubmissionFile? @relation(fields: [fileId], references: [id], onDelete: Restrict)
-  fileId      String?  @unique
+  fileId      String?         @unique
   /// Still of an uploaded file
   poster      String?
+  /// Paths of the menu pages it shows on (lib/video-pages.ts)
+  pages       String[]        @default(["/", "/foto-video/"])
   title       String
   description String?
   place       String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 }

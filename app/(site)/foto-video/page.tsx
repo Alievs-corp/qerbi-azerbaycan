@@ -12,7 +12,7 @@ export const metadata: Metadata = staticMeta("/foto-video/", "Foto və video");
 
 export default async function Page() {
   const page = getPage("foto-video");
-  const [photos, videos] = await Promise.all([getPhotos(), getVideos()]);
+  const [photos, videos] = await Promise.all([getPhotos(), getVideos("/foto-video/")]);
   if (!photos.length && !videos.length) return <EmptySection page={page} />;
   return (
     <>

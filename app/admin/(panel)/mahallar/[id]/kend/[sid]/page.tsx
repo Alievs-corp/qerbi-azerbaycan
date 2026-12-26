@@ -8,6 +8,7 @@ import { villageFields } from "@/components/admin/forms";
 import { blocksToText } from "@/lib/blocks";
 import { prisma } from "@/lib/db";
 import { rowId } from "@/lib/row-id";
+import { youtubeLines } from "@/lib/youtube";
 import type { Block } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Kəndi redaktə et" };
@@ -36,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ id: string; s
       </div>
       <AdminForm fields={villageFields(s.region.slug)} action={updateSettlement.bind(null, s.id)} submitLabel="Dəyişiklikləri saxla"
         cancelHref={`/admin/mahallar/${s.regionId}/`}
-        initial={{ name: s.name, slug: s.slug, summary: s.summary, body: bodyText, status: s.status ?? "", image: s.image ?? "" }} />
+        initial={{ name: s.name, slug: s.slug, summary: s.summary, body: bodyText, status: s.status ?? "", image: s.image ?? "", videos: youtubeLines(s.videos) }} />
     </>
   );
 }
