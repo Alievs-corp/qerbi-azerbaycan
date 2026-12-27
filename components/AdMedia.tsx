@@ -40,7 +40,7 @@ function AdVideo({ src, poster, name }: { src: string; poster?: string; name: st
   return (
     <>
       <video ref={video} src={withBase(src)} poster={poster && withBase(poster)} aria-label={name} muted loop playsInline preload={poster ? "none" : "metadata"}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} className="h-full w-full object-contain" />
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} className="h-full w-full object-cover" />
       {!failed && (
         <button type="button" onClick={toggle} aria-label={playing ? "Reklam videosunu dayandır" : "Reklam videosunu oynat"}
           className="absolute bottom-2 right-2 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full bg-coal/75 text-bone transition-colors duration-300 hover:bg-amber hover:text-coal focus-visible:bg-amber focus-visible:text-coal">
@@ -51,14 +51,14 @@ function AdVideo({ src, poster, name }: { src: string; poster?: string; name: st
   );
 }
 
-/** One ad in a frame of its place's shape, marked "Reklam". The whole ad shows; one of another shape leaves empty edges. */
+/** One ad in a frame of its place's shape, marked "Reklam". It fills the frame; of an ad in another shape the middle shows. */
 export function AdMedia({ ad, shape }: { ad: AdView; shape: "wide" | "tall" }) {
   return (
     <div>
       <p className="caps mb-2 text-[0.7rem] opacity-70">Reklam</p>
       <div className={`relative overflow-hidden rounded-md bg-smoke ${shape === "wide" ? "aspect-[4/1]" : "aspect-[1/2]"}`}>
         {ad.src ? <AdVideo src={ad.src} poster={ad.poster} name={ad.name} />
-          : ad.image && <img src={withBase(ad.image)} alt={ad.name} loading="lazy" className="h-full w-full object-contain" />}
+          : ad.image && <img src={withBase(ad.image)} alt={ad.name} loading="lazy" className="h-full w-full object-cover" />}
         {ad.link && (
           <a href={ad.link} target="_blank" rel="noopener noreferrer sponsored" className="absolute inset-0 z-10">
             <span className="sr-only">{ad.name} (yeni pəncərədə açılır)</span>
