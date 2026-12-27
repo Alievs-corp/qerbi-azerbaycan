@@ -8,7 +8,7 @@ import { AdEmbed } from "./AdEmbed";
 import { PlayButton } from "./PlayButton";
 
 /** A silent, repeating video. It loads and plays only while it is on screen, and waits for the button if the visitor asks for less motion. */
-function AdVideo({ src, poster, name }: { src: string; poster?: string; name: string }) {
+function AdVideo({ src, poster, name, className }: { src: string; poster?: string; name: string; className: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -43,22 +43,23 @@ function AdVideo({ src, poster, name }: { src: string; poster?: string; name: st
   return (
     <>
       <video ref={video} src={withBase(src)} poster={poster && withBase(poster)} aria-label={name} muted loop playsInline preload={poster ? "none" : "metadata"}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} className="h-full w-full object-cover" />
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} className={className} />
       {!failed && <PlayButton playing={playing} onClick={toggle} />}
     </>
   );
 }
 
-/** One ad in a frame of its place's shape. It fills the frame; of an ad in another shape the middle shows. */
+/** One ad, whole and in its own shape: nothing is cut off and nothing is left empty around it. In a wide place an ad that is not wide is held to a sensible height. */
 export function AdMedia({ ad, shape }: { ad: AdView; shape: "wide" | "tall" }) {
   const embed = useMemo(() => (ad.embed ? parseEmbed(ad.embed) : null), [ad.embed]);
+  const fit = `block h-auto w-full object-contain ${shape === "wide" ? "max-h-[24rem]" : ""}`;
   const link = ad.link && { href: ad.link, target: "_blank", rel: "noopener noreferrer sponsored" };
   return (
     <div>
-      <div className={`relative overflow-hidden rounded-md bg-smoke ${shape === "wide" ? "aspect-[4/1]" : "aspect-[1/2]"}`}>
-        {ad.src ? <AdVideo src={ad.src} poster={ad.poster} name={ad.name} />
-          : ad.image ? <img src={withBase(ad.image)} alt={ad.name} loading="lazy" className="h-full w-full object-cover" />
-          : embed && <AdEmbed embed={embed} name={ad.name} frame={shape === "wide" ? 4 : 0.5} />}
+      <div className="relative overflow-hidden rounded-md">
+        {ad.src ? <AdVideo src={ad.src} poster={ad.poster} name={ad.name} className={fit} />
+          : ad.image ? <img src={withBase(ad.image)} alt={ad.name} loading="lazy" className={fit} />
+          : embed && <AdEmbed embed={embed} name={ad.name} wide={shape === "wide"} />}
         {link && !embed && <a {...link} className="absolute inset-0 z-10"><span className="sr-only">{ad.name} (yeni pəncərədə açılır)</span></a>}
       </div>
       {/* A network's player takes the clicks itself, so the link goes under it. */}

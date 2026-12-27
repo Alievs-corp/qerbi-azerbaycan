@@ -17,4 +17,4 @@
 
 **Approaches.** (1) A table of its own with a list of places, reusing the upload of video files: picked. (2) A flag on `Video`: mixes ads into the video lists. (3) An outside ad network: loses control over what is shown and needs outside scripts, which the site blocks.
 
-**Builder's calls.** Dates are Baku days, both ends included. A video starts only when it is on screen, and not by itself for people who ask for less motion. An ad fills its place (asked for by the user after seeing empty edges): of a wrong shape the middle shows and the edges are cut off. An ad's file must be spared by the daily clean-up of unsent files.
+**Builder's calls.** Dates are Baku days, both ends included. A video starts only when it is on screen, and not by itself for people who ask for less motion. An ad keeps its own shape (the user wanted neither empty edges nor cut ones): the frame follows the video, and only its height is limited in a wide place. An ad's file must be spared by the daily clean-up of unsent files.

@@ -152,7 +152,7 @@ export default async function Home() {
 
       {/* Latest, on white */}
       <section className="light">
-        <div className="mx-auto max-w-[95rem] px-5 py-24 in-[.wide-ad+section]:pt-6 md:px-10 md:py-32 md:in-[.wide-ad+section]:pt-8">
+        <div className="mx-auto max-w-[95rem] px-5 py-24 in-[.enli-yer+section]:pt-6 md:px-10 md:py-32 md:in-[.enli-yer+section]:pt-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <DisplayTitle text="Son yeniliklər" />
             <PillButton href="/tariximiz/" onLight>Bütün məqalələr →</PillButton>

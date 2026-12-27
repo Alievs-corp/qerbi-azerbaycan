@@ -45,8 +45,8 @@ test("an ad added in the panel plays in its places and disappears when switched 
     await expect.poll(() => ad.first().locator("video").evaluate((v: HTMLVideoElement) => v.currentTime), { message: path }).toBeGreaterThan(0);
     await expect(ad.first().getByRole("link", { name: /Çay evi/ })).toHaveAttribute("href", "https://example.com/cay");
     // The button is above the link, so it stops the video instead of opening the site.
-    await ad.first().getByRole("button", { name: "Reklam videosunu dayandır" }).click();
-    await expect(ad.first().getByRole("button", { name: "Reklam videosunu oynat" })).toBeVisible();
+    await ad.first().getByRole("button", { name: "Videonu dayandır" }).click();
+    await expect(ad.first().getByRole("button", { name: "Videonu oynat" })).toBeVisible();
   }
 
   // The column is beside the text on a wide screen and below it on a phone, and nothing sticks out.
@@ -54,7 +54,7 @@ test("an ad added in the panel plays in its places and disappears when switched 
     await page.goto(path);
     for (const [width, beside] of [[1440, true], [1024, false], [360, false]] as const) {
       await page.setViewportSize({ width, height: 800 });
-      const [content, column] = [await page.locator("div:has(+ aside[aria-label=Reklam])").boundingBox(), await ad.last().boundingBox()];
+      const [content, column] = [await page.locator("div:has(+ aside.xl\\:pl-0)").boundingBox(), await ad.last().boundingBox()];
       expect(column!.x >= content!.x + content!.width - 1, `${path} ${width}`).toBe(beside);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${path} ${width}`).toBe(true);
     }
@@ -100,7 +100,7 @@ test("an ad from a YouTube link plays in YouTube's player, which the site's poli
   const ad = page.getByRole("complementary", { name: "Reklam" });
   await ad.scrollIntoViewIfNeeded();
   await expect(ad.frameLocator("iframe").getByText("Pleyer")).toBeVisible();
-  await ad.getByRole("button", { name: "Reklam videosunu dayandır" }).click();
+  await ad.getByRole("button", { name: "Videonu dayandır" }).click();
   await expect(ad.locator("iframe")).toHaveCount(0);
 
   await page.goto("/admin/reklamlar/");

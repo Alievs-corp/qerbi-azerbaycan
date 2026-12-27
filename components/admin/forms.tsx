@@ -66,7 +66,7 @@ export const VIDEO_FIELDS: FieldDef[] = [
 export const AD_FIELDS: FieldDef[] = [
   { name: "name", label: "Reklamın adı", large: true, hint: "Siyahıda tanımaq üçündür. Saytda yazılmır, yalnız görmə məhdudiyyətli ziyarətçilərə oxunur." },
   { name: "ad", label: "Reklam", kind: "ad" },
-  { name: "places", label: "Harada görünsün?", kind: "pages", groups: AD_PLACE_GROUPS, hint: "Reklam sahəni tam doldurur: ölçüsü yerə uyğun deyilsə, kənarları kəsilir, ortası görünür. Enli və dik yerlər üçün ayrı reklam əlavə edin. Bir yerdə bir neçə reklam varsa, səhifə hər açılanda onlardan biri göstərilir." },
+  { name: "places", label: "Harada görünsün?", kind: "pages", groups: AD_PLACE_GROUPS, hint: "Reklam öz ölçüsündə, kəsilmədən görünür: dik yerdə enli reklam alçaq zolaq kimi çıxır. Yerin tam dolması üçün enli və dik yerlərə ayrı reklam əlavə edin. Bir yerdə bir neçə reklam varsa, səhifə hər açılanda onlardan biri göstərilir." },
   { name: "link", label: "Klik edəndə açılan sayt (istəyə görə)", hint: "Məsələn: https://example.com" },
   { name: "startsOn", label: "Başlama tarixi (istəyə görə)", kind: "date", hint: "Boş qalsa dərhal görünür." },
   { name: "endsOn", label: "Bitmə tarixi (istəyə görə)", kind: "date", hint: "Son gün də göstərilir. Boş qalsa müddətsizdir." },
