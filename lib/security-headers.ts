@@ -11,7 +11,8 @@ const CSP = {
   // YouTube stills in the admin list, and uploads when they live in Vercel Blob. blob: is the still made from a chosen video file.
   "img-src": "'self' data: blob: https://i.ytimg.com https://*.public.blob.vercel-storage.com",
   "media-src": "'self' blob:",
-  "frame-src": "'none'",
+  // Players of the ads that are videos on a social network (lib/embed.ts).
+  "frame-src": "https://www.youtube-nocookie.com https://www.tiktok.com https://www.instagram.com https://www.facebook.com",
   "object-src": "'none'",
   "base-uri": "'self'",
   "form-action": "'self'",

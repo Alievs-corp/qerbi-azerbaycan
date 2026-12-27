@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "./db";
-import { checkSize, FILE_MESSAGES, mimeOf, partCount, partLength, typeFromName } from "./file-rules";
+import { checkKind, checkSize, FILE_MESSAGES, type FileType, mimeOf, partCount, partLength, typeFromName } from "./file-rules";
 import { beginUpload, finishUpload, putPart, removeStored } from "./file-store";
 import { detectFileType } from "./file-type";
 
@@ -13,8 +13,8 @@ const USABLE = 23 * HOUR;
 const MAX_WAITING_BYTES = 20 * 1024 ** 3;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 
-/** Belongs to neither a submission nor a published video. */
-const UNATTACHED = { submissionId: null, video: null };
+/** Belongs to no submission, published video or ad. */
+const UNATTACHED = { submissionId: null, video: null, ad: null };
 
 /** An answer meant for the visitor. */
 export class FileError extends Error {
@@ -95,7 +95,13 @@ export async function attachable(ids: string[]) {
   return files.length === ids.length ? files : null;
 }
 
-/** Removes a file its video no longer uses. If the storage is out of reach, the daily clean-up tries again. */
+/** What is wrong with a newly uploaded video, or null. */
+export async function videoProblem(id: string): Promise<string | null> {
+  const file = (await attachable([id]))?.[0];
+  return file ? checkKind("Video", file.type as FileType) : FILE_MESSAGES.missing;
+}
+
+/** Removes a file its video or ad no longer uses. If the storage is out of reach, the daily clean-up tries again. */
 export async function dropFile(id: string): Promise<void> {
   const file = await findFile(id);
   if (!file) return;

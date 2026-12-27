@@ -11,7 +11,7 @@ import { capturePoster } from "@/lib/video-poster";
 const SOURCES = [["fayl", "Fayl yüklə"], ["youtube", "YouTube linki"]] as const;
 type Source = (typeof SOURCES)[number][0];
 type Uploading = { name: string; size: number; progress: number };
-type Props = { initial: Record<string, string>; errors: Record<string, string>; onPending: (pending: boolean) => void };
+type Props = { initial: Record<string, string>; errors: Record<string, string>; onPending: (pending: boolean) => void; /** no choice of YouTube, and no `source` in the form */ fileOnly?: boolean };
 
 /** Uploads the still; a video without one is still a good video, so any trouble only means no still. */
 async function savePoster(still: Blob): Promise<string> {
@@ -21,8 +21,8 @@ async function savePoster(still: Blob): Promise<string> {
 }
 
 /** Where a video comes from: a file, uploaded as soon as it is chosen, or a YouTube link. Travels with the form as `source`, `file`, `poster` and `link`. */
-export function VideoField({ initial, errors, onPending }: Props) {
-  const [source, setSource] = useState<Source>(initial.source === "youtube" ? "youtube" : "fayl");
+export function VideoField({ initial, errors, onPending, fileOnly = false }: Props) {
+  const [source, setSource] = useState<Source>(!fileOnly && initial.source === "youtube" ? "youtube" : "fayl");
   const [link, setLink] = useState(initial.link ?? "");
   const [saved, setSaved] = useState({ file: initial.file ?? "", poster: initial.poster ?? "" });
   const [uploading, setUploading] = useState<Uploading | null>(null);
@@ -68,17 +68,17 @@ export function VideoField({ initial, errors, onPending }: Props) {
   const fileError = problem || errors.file;
   return (
     <div className="grid gap-4">
-      <input type="hidden" name="source" value={source} />
+      {!fileOnly && <input type="hidden" name="source" value={source} />}
       <input type="hidden" name="file" value={saved.file} />
       <input type="hidden" name="poster" value={saved.poster} />
-      <div role="group" aria-label="Video haradandır?" className="flex flex-wrap gap-2">
+      {!fileOnly && <div role="group" aria-label="Video haradandır?" className="flex flex-wrap gap-2">
         {SOURCES.map(([key, label]) => (
           <button key={key} type="button" aria-pressed={source === key} onClick={() => setSource(key)}
             className="border border-ink/25 bg-white px-4 py-2 text-sm font-semibold hover:border-ink aria-pressed:border-pine aria-pressed:bg-teal aria-pressed:text-paper">
             {label}
           </button>
         ))}
-      </div>
+      </div>}
 
       {source === "youtube" ? (
         <Field id="link" label="YouTube linki" error={errors.link} hint="Videonun YouTube ünvanını yapışdırın. Məsələn: https://youtu.be/…">

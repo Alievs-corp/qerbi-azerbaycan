@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageAds } from "@/components/PageAds";
 import { PageHero } from "@/components/PageHero";
 import { Prose } from "@/components/Prose";
 import { getContact } from "@/lib/content";
@@ -24,8 +25,9 @@ const BLOCKS: Block[] = [
   h2("Harada saxlanılır"),
   p("Məlumatlar və fayllar Hetzner şirkətinin serverlərində saxlanılır. Bazanın ehtiyat nüsxələri təxminən 14 gün qalır."),
   h2("Sayta baxanda"),
-  p("Saytda reklam və kənar statistika xidməti yoxdur. Gündəlik ziyarətçiləri saymaq üçün brauzerinizdə bir günlük kuki saxlanılır. Orada yalnız son ziyarətin tarixi olur, bizdə isə yalnız ümumi say qalır."),
-  p("Saytdakı YouTube və ya WhatsApp linkini açanda həmin xidmətin öz qaydaları tətbiq olunur."),
+  p("Saytda tərəfdaşların reklamı ola bilər. Bəzi reklamlar YouTube, TikTok, Instagram və ya Facebook videosudur. Belə reklam ekrana çıxanda video həmin xidmətdən yüklənir: o, IP ünvanınızı görür və öz qaydalarına uyğun kuki saxlaya bilər. Qalan reklamlar bizim öz serverimizdən gəlir və haqqınızda məlumat toplamır. Saytda kənar statistika xidməti yoxdur."),
+  p("Gündəlik ziyarətçiləri saymaq üçün brauzerinizdə bir günlük kuki saxlanılır. Orada yalnız son ziyarətin tarixi olur, bizdə isə yalnız ümumi say qalır."),
+  p("Saytdakı YouTube, WhatsApp və ya reklam linkini açanda həmin saytın öz qaydaları tətbiq olunur."),
 ];
 
 export default async function Page() {
@@ -33,6 +35,7 @@ export default async function Page() {
   return (
     <>
       <PageHero title="Məxfilik" image="/media/landscapes/hero-3.jpg" lead="Bizə yazanda və sayta baxanda hansı məlumatların saxlanıldığı haqqında." />
+      <PageAds page="/mexfilik/">
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-24">
         <Prose className="max-w-[68ch] text-[1.1rem] leading-[1.8]" blocks={[
           ...BLOCKS,
@@ -40,6 +43,7 @@ export default async function Page() {
           p(`Göndərdiyiniz məlumatı düzəltmək və ya silmək istəyirsinizsə, bizə müraciət edin: ${[contact.phone.replaceAll(" ", "\u00a0"), contact.email].filter(Boolean).join(", ")}.`),
         ]} />
       </section>
+      </PageAds>
     </>
   );
 }

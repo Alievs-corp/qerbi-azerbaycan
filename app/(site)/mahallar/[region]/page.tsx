@@ -8,6 +8,7 @@ import { shareImage } from "@/lib/site";
 import { indexing, pageMeta, regionDescription } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { ItemVideos } from "@/components/ItemVideos";
+import { PageAds } from "@/components/PageAds";
 import { Letters } from "@/components/Letters";
 
 
@@ -27,6 +28,7 @@ export default async function Page({ params }: Params) {
       <PageHero title={region.name} image={region.image ?? "/media/landscapes/hero-1.jpg"} lead={region.summary}>
         <p className="caps mt-6 text-bone/60"><Link href="/mahallar/" className="transition-colors duration-300 hover:text-amber">Mahallar</Link> / {region.name}</p>
       </PageHero>
+      <PageAds page="mahal">
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-24">
         {region.source && <p data-reveal="rise" className="max-w-2xl lead-caps border-l border-amber pl-4 text-bone/75">{region.source}</p>}
         {region.settlements.length ? (
@@ -52,6 +54,7 @@ export default async function Page({ params }: Params) {
         )}
         <ItemVideos videos={region.videos} />
       </section>
+      </PageAds>
     </>
   );
 }

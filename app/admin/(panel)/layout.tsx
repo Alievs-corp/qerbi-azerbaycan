@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/admin/sexsiyyetler/", label: "Şəxsiyyətlər" },
   { href: "/admin/mahallar/", label: "Mahallar və kəndlər" },
   { href: "/admin/videolar/", label: "Foto və video" },
+  { href: "/admin/reklamlar/", label: "Reklamlar" },
   { href: "/admin/muracietler/", label: "Müraciətlər" },
   { href: "/admin/elaqe/", label: "Əlaqə məlumatları" },
 ];

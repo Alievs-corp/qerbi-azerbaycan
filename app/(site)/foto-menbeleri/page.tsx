@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageAds } from "@/components/PageAds";
 import { PageHero } from "@/components/PageHero";
 import { photo } from "@/lib/photo";
 import { getCredits } from "@/lib/content";
@@ -11,6 +12,7 @@ export default function Page() {
     <>
       <PageHero title="Foto mənbələri" image="/media/landscapes/goyce.jpg"
         lead="Saytdakı mənzərə fotoşəkilləri Wikimedia Commons-dan açıq lisenziya ilə götürülüb. Tarixi şəkillər qerbiazerbaycan.az arxivindəndir." />
+      <PageAds page="/foto-menbeleri/">
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10">
         <ul className="grid grid-cols-1 gap-10 md:grid-cols-2">
           {getCredits().map((c) => (
@@ -25,6 +27,7 @@ export default function Page() {
           ))}
         </ul>
       </section>
+      </PageAds>
     </>
   );
 }

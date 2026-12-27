@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdBanner } from "@/components/AdBanner";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CardSlider } from "@/components/CardSlider";
 import { DisplayTitle } from "@/components/DisplayTitle";
@@ -70,6 +71,9 @@ export default async function Home() {
           {SECTIONS.map((s, i) => <SectionCard key={s.href} {...s} index={i + 1} />)}
         </CardSlider>
       </section>
+
+      {/* Drawn up into the empty bottom of the white part above, so the two gaps do not add up */}
+      <AdBanner place="ana-1" className="relative -mt-14 pb-10 md:-mt-20 md:pb-12" />
 
       {/* Mission, timeline and regions: one screen whose photo and text change as the page scrolls */}
       <ScrollScenes scenes={[
@@ -144,9 +148,11 @@ export default async function Home() {
         </section>
       )}
 
+      <AdBanner place="ana-2" />
+
       {/* Latest, on white */}
       <section className="light">
-        <div className="mx-auto max-w-[95rem] px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[95rem] px-5 py-24 in-[.enli-yer+section]:pt-6 md:px-10 md:py-32 md:in-[.enli-yer+section]:pt-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <DisplayTitle text="Son yeniliklər" />
             <PillButton href="/tariximiz/" onLight>Bütün məqalələr →</PillButton>

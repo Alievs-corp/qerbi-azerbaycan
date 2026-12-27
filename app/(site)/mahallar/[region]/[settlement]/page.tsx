@@ -11,6 +11,7 @@ import { shareImage } from "@/lib/site";
 import { indexing, pageMeta, settlementDescription } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import { ItemVideos } from "@/components/ItemVideos";
+import { PageAds } from "@/components/PageAds";
 import { Letters } from "@/components/Letters";
 
 type Params = { params: Promise<{ region: string; settlement: string }> };
@@ -43,7 +44,8 @@ export default async function Page({ params }: Params) {
           {s.status && <p data-reveal="rise" data-shown="" className="chip mt-6 [--delay:300ms] border-amber/60 text-amber">Məlumatın statusu: {s.status}</p>}
         </div>
       </header>
-      <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${s.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
+      <PageAds page="kend">
+      <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${s.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] xl:max-2xl:in-[.yan-yer]:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
         {s.image && (
           <StickyPhoto title={s.name} note={region.name}>
             <img {...photo(s.image, "(min-width: 1024px) 26rem, (min-width: 768px) 18rem, 100vw")} alt={s.name} className="h-auto max-h-[70vh] w-full rounded object-contain md:max-h-[calc(100dvh-14rem)]" />
@@ -59,6 +61,7 @@ export default async function Page({ params }: Params) {
           </div>
         </div>
       </div>
+      </PageAds>
     </article>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageAds } from "@/components/PageAds";
 import { PageHero } from "@/components/PageHero";
 import { getPage } from "@/lib/content";
 import { Letters } from "@/components/Letters";
@@ -16,6 +17,7 @@ export default function Page() {
   return (
     <>
       <PageHero title="Məqsəd və missiya" image="/media/landscapes/hero-4.jpg" />
+      <PageAds page="/meqsed/">
       {mission.length > 0 && (
         <section className="mx-auto max-w-[95rem] px-5 pt-16 md:px-10 md:pt-24">
           <p data-reveal="rise" className="max-w-5xl text-[clamp(1.25rem,2.2vw,1.9rem)] font-medium uppercase leading-[1.18]">{mission.map((m) => m.text).join(" ")}</p>
@@ -32,6 +34,7 @@ export default function Page() {
           ))}
         </ol>
       </section>
+      </PageAds>
       <PageVideos page="/meqsed/" />
     </>
   );
