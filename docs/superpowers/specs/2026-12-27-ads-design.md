@@ -8,7 +8,7 @@
 - The form states the recommended shape of each place.
 - Video plays muted, by itself and in a loop, with a pause button.
 - Several ads in one place: each page load shows one of them, at random. No ad: the page looks as it did before.
-- Every ad is marked "Reklam".
+- No visible "Reklam" word over an ad (removed at the user's request); screen readers still hear the part named so.
 
 - Added the same day at the user's request: every page of the site is a choice, with a wide place under its cover and a tall one in a column on the right. The home page keeps its two wide places and has no column. The privacy page says there may be ads.
 - Added the same day at the user's request: the video can also be a link from YouTube, TikTok, Instagram or Facebook, short share links included. It plays in the network's own player, loaded only once the ad is on screen. YouTube and TikTok start by themselves, silently; Instagram and Facebook wait for a press. The ad's link is then under the player. The privacy page names these services.

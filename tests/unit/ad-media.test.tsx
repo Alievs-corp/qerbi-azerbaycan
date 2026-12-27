@@ -25,9 +25,9 @@ const video = { id: 1, name: "Çay evi", src: "/videos/x/", poster: "/uploads/p.
 const button = (name: RegExp) => screen.queryByRole("button", { name });
 
 describe("AdMedia", () => {
-  it("marks the ad and opens its link in a new tab", () => {
+  it("opens its link in a new tab", () => {
     render(<AdMedia shape="wide" ad={{ id: 1, name: "Çay evi", image: "/uploads/a.jpg", link: "https://example.com/" }} />);
-    expect(screen.getByText("Reklam")).toBeTruthy();
+    expect(screen.queryByText("Reklam")).toBeNull();
     expect(screen.getByAltText("Çay evi").getAttribute("src")).toBe("/uploads/a.jpg");
     const link = screen.getByRole("link", { name: /Çay evi/ });
     expect([link.getAttribute("href"), link.getAttribute("target"), link.getAttribute("rel")]).toEqual(["https://example.com/", "_blank", "noopener noreferrer sponsored"]);

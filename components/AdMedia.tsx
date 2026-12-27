@@ -49,13 +49,12 @@ function AdVideo({ src, poster, name }: { src: string; poster?: string; name: st
   );
 }
 
-/** One ad in a frame of its place's shape, marked "Reklam". It fills the frame; of an ad in another shape the middle shows. */
+/** One ad in a frame of its place's shape. It fills the frame; of an ad in another shape the middle shows. */
 export function AdMedia({ ad, shape }: { ad: AdView; shape: "wide" | "tall" }) {
   const embed = useMemo(() => (ad.embed ? parseEmbed(ad.embed) : null), [ad.embed]);
   const link = ad.link && { href: ad.link, target: "_blank", rel: "noopener noreferrer sponsored" };
   return (
     <div>
-      <p className="caps mb-2 text-[0.7rem] opacity-70">Reklam</p>
       <div className={`relative overflow-hidden rounded-md bg-smoke ${shape === "wide" ? "aspect-[4/1]" : "aspect-[1/2]"}`}>
         {ad.src ? <AdVideo src={ad.src} poster={ad.poster} name={ad.name} />
           : ad.image ? <img src={withBase(ad.image)} alt={ad.name} loading="lazy" className="h-full w-full object-cover" />
