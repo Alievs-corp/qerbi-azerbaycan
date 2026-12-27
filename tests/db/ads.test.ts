@@ -71,11 +71,11 @@ beforeEach(async () => {
 
 describe("ads", () => {
   it("show in the places chosen for them, and only there", async () => {
-    await add({ link: "example.com/a?b=1" }, ["ana-1", "mahal", "ana-1"]);
+    await add({ link: "example.com/a?b=1" }, ["ana-1", "dik:mahal", "ana-1"]);
     expect(await getAd("ana-1")).toEqual({ id: 1, name: "Çay evi", link: "https://example.com/a?b=1", image: "/uploads/a.jpg", src: undefined, poster: undefined });
-    expect((await getAd("mahal"))?.id).toBe(1);
-    expect([await getAd("ana-2"), await getAd("kend"), await getAd("mahallar")]).toEqual([undefined, undefined, undefined]);
-    expect((await prisma.ad.findFirstOrThrow()).places).toEqual(["ana-1", "mahal"]);
+    expect((await getAd("dik:mahal"))?.id).toBe(1);
+    expect([await getAd("ana-2"), await getAd("enli:mahal"), await getAd("dik:kend")]).toEqual([undefined, undefined, undefined]);
+    expect((await prisma.ad.findFirstOrThrow()).places).toEqual(["ana-1", "dik:mahal"]);
   });
 
   it("take turns when a place has several", async () => {

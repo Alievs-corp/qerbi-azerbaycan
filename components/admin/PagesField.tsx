@@ -18,7 +18,7 @@ export function PagesField({ initial, error, name = "pages", groups = VIDEO_PAGE
     <fieldset ref={field} aria-describedby={error ? `${name}-error` : undefined} className="grid gap-4">
       <legend className="mb-2 text-sm font-medium text-ink/80">Harada görünsün?</legend>
       {groups.map((g) => (
-        <div key={g.group ?? ""}>
+        <div key={g.group ?? ""} role={g.group ? "group" : undefined} aria-label={g.group}>
           {g.group && <p className="mb-2 text-xs font-semibold text-ink/60">{g.group}</p>}
           <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
             {g.pages.map((p) => (

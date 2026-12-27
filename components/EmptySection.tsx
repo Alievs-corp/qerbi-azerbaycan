@@ -1,4 +1,5 @@
 import type { StaticPage } from "@/lib/types";
+import { PageAds } from "./PageAds";
 import { PageHero } from "./PageHero";
 import { PageVideos } from "./PageVideos";
 import { Prose } from "./Prose";
@@ -9,6 +10,7 @@ export function EmptySection({ page, ctaLabel = "Material göndər", ctaHref = "
   return (
     <>
       <PageHero title={page.title} eyebrow="Arxiv" />
+      <PageAds page={`/${page.slug}/`}>
       <section className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10 md:py-24">
         <Prose blocks={page.blocks} />
         <aside className="self-start border-t border-bone/25 pt-6">
@@ -17,6 +19,7 @@ export function EmptySection({ page, ctaLabel = "Material göndər", ctaHref = "
           <PillButton href={ctaHref} className="mt-6">{ctaLabel} →</PillButton>
         </aside>
       </section>
+      </PageAds>
       <PageVideos page={`/${page.slug}/`} />
     </>
   );

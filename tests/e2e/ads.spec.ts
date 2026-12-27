@@ -1,10 +1,18 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { CTA, isGroup, NAV } from "../../lib/nav";
 import { E2E_ADMIN } from "../../playwright.config";
 
 test("an ad added in the panel plays in its places and disappears when switched off", async ({ page }) => {
-  const mahal = JSON.parse(readFileSync("content/regions.json", "utf8")).find((r: { settlements: unknown[] }) => r.settlements.length);
-  const places = ["/", "/mahallar/", `/mahallar/${mahal.slug}/`, `/mahallar/${mahal.slug}/${mahal.settlements[0].slug}/`];
+  test.setTimeout(180_000);
+  const content = (name: string) => JSON.parse(readFileSync(`content/${name}.json`, "utf8"));
+  const mahal = content("regions").find((r: { settlements: unknown[] }) => r.settlements.length);
+  const others = [
+    ...NAV.flatMap((i) => (isGroup(i) ? i.children : i)).map((l) => l.href), CTA.href, "/foto-menbeleri/", "/mexfilik/",
+    `/meqaleler/${content("articles")[0].slug}/`, `/sexsiyyetler/${content("people")[0].slug}/`,
+    `/mahallar/${mahal.slug}/`, `/mahallar/${mahal.slug}/${mahal.settlements[0].slug}/`,
+  ];
+  const places = ["/", ...others];
   const ad = page.getByRole("complementary", { name: "Reklam" });
   for (const path of places) {
     await page.goto(path);
@@ -32,7 +40,7 @@ test("an ad added in the panel plays in its places and disappears when switched 
 
   for (const path of places) {
     await page.goto(path);
-    await expect(ad, path).toHaveCount(path === "/" ? 2 : 1);
+    await expect(ad, path).toHaveCount(2);
     await ad.first().scrollIntoViewIfNeeded();
     await expect.poll(() => ad.first().locator("video").evaluate((v: HTMLVideoElement) => v.currentTime), { message: path }).toBeGreaterThan(0);
     await expect(ad.first().getByRole("link", { name: /Çay evi/ })).toHaveAttribute("href", "https://example.com/cay");
@@ -42,11 +50,11 @@ test("an ad added in the panel plays in its places and disappears when switched 
   }
 
   // The column is beside the text on a wide screen and below it on a phone, and nothing sticks out.
-  for (const path of places.slice(1)) {
+  for (const path of others) {
+    await page.goto(path);
     for (const [width, beside] of [[1440, true], [1024, false], [360, false]] as const) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(path);
-      const [content, column] = [await page.locator("div:has(+ aside[aria-label=Reklam])").boundingBox(), await ad.boundingBox()];
+      const [content, column] = [await page.locator("div:has(+ aside[aria-label=Reklam])").boundingBox(), await ad.last().boundingBox()];
       expect(column!.x >= content!.x + content!.width - 1, `${path} ${width}`).toBe(beside);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `${path} ${width}`).toBe(true);
     }

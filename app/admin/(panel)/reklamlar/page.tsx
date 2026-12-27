@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AD_PLACES, AD_STATUS, adStatus } from "@/lib/ads";
+import { AD_STATUS, adStatus, placesText } from "@/lib/ads";
 import { withBase } from "@/lib/base";
 import { prisma } from "@/lib/db";
 import { bakuDay } from "@/lib/visits";
@@ -31,7 +31,7 @@ export default async function Page() {
                     : <span aria-hidden="true" className="aspect-video w-24 shrink-0 bg-teal/20" />}
                   <span className="min-w-0 flex-1">
                     <span className="block break-words font-display text-lg">{ad.name}</span>
-                    <span className="block text-sm text-ink/70">{AD_PLACES.filter((p) => ad.places.includes(p.key)).map((p) => p.label).join(" · ")}</span>
+                    <span className="block text-sm text-ink/70">{placesText(ad.places)}</span>
                   </span>
                   <span className={`shrink-0 text-sm ${status === "live" ? "font-semibold text-teal" : "text-ink/70"}`}>{AD_STATUS[status]}</span>
                 </Link>

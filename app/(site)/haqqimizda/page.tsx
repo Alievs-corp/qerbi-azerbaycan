@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageAds } from "@/components/PageAds";
 import { PageHero } from "@/components/PageHero";
 import { Prose } from "@/components/Prose";
 import { getPage } from "@/lib/content";
@@ -18,6 +19,7 @@ export default function Page() {
   return (
     <>
       <PageHero title="Haqqımızda" image="/media/landscapes/dilican.jpg" />
+      <PageAds page="/haqqimizda/">
       <section className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[1fr_22rem] md:px-10 md:py-24">
         <div>
           <h2 data-reveal="letters" aria-label={page.title} className="display-title text-[clamp(1.8rem,3.5vw,3rem)]"><Letters text={page.title} /></h2>
@@ -44,6 +46,7 @@ export default function Page() {
           </aside>
         )}
       </section>
+      </PageAds>
       <PageVideos page="/haqqimizda/" />
     </>
   );

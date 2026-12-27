@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleCard, formatDate } from "@/components/ArticleCard";
 import { ArticleGallery } from "@/components/ArticleGallery";
+import { PageAds } from "@/components/PageAds";
 import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
@@ -46,7 +47,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
       </header>
       {/* The photo stays halfway down the window on the left while the text scrolls past it; on phones it simply comes first. */}
-      <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${article.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
+      <PageAds page="meqale">
+      <div className={`mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-20 ${article.image ? "grid gap-10 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[26rem_minmax(0,1fr)] xl:max-2xl:in-[.with-side-ad]:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16" : ""}`}>
         {article.image && (
           <StickyPhoto title={article.title} note={formatDate(article.date)}>
             <img {...photo(article.image, "(min-width: 1024px) 26rem, (min-width: 768px) 18rem, 100vw")} alt="" className="h-auto max-h-[70vh] w-full rounded object-contain md:max-h-[calc(100dvh-14rem)]" />
@@ -59,6 +61,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {article.author && <p data-reveal="rise" className="caps mt-10 border-t border-bone/20 pt-6 text-bone/70">{article.author}</p>}
         </div>
       </div>
+      </PageAds>
       {more.length > 0 && (
         <section className="border-t border-bone/15">
           <div className="mx-auto max-w-[95rem] px-5 py-16 md:px-10">

@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 vi.mock("@/app/actions/upload", () => ({ uploadImage: vi.fn() }));
 const { AdminForm } = await import("@/components/admin/AdminForm");
 const { AD_FIELDS } = await import("@/components/admin/forms");
-const { AD_PLACES } = await import("@/lib/ads");
+const { AD_PLACE_GROUPS, placesText } = await import("@/lib/ads");
+const { NAV, isGroup } = await import("@/lib/nav");
 
 afterEach(cleanup);
 
@@ -16,12 +17,13 @@ const show = (initial: Record<string, string>) => {
 
 describe("the ad form", () => {
   it("offers every place, wide and tall apart, and sends the ticked ones", () => {
-    const data = show({ source: "fayl", active: "on", places: "ana-2 kend" });
-    expect(screen.getAllByRole<HTMLInputElement>("checkbox").map((b) => b.value)).toEqual([...AD_PLACES.map((p) => p.key), "on"]);
-    fireEvent.click(screen.getByRole("checkbox", { name: "Bütün mahal səhifələri" }));
-    expect(data().getAll("places")).toEqual(["ana-2", "mahal", "kend"]);
-    expect(screen.getByText(/Enli reklam/)).toBeTruthy();
-    expect(screen.getByText(/Dik reklam/)).toBeTruthy();
+    const data = show({ source: "fayl", active: "on", places: "ana-2 dik:kend" });
+    const [wide, tall] = [screen.getByRole("group", { name: /Enli reklam/ }), screen.getByRole("group", { name: /Dik reklam/ })];
+    for (const { label } of NAV.flatMap((i) => (isGroup(i) ? i.children : i))) {
+      expect([within(wide).getAllByLabelText(label).length, within(tall).getAllByLabelText(label).length], label).toEqual([1, 1]);
+    }
+    fireEvent.click(within(wide).getByLabelText("Tariximiz"));
+    expect(data().getAll("places")).toEqual(["ana-2", "enli:/tariximiz/", "dik:kend"]);
   });
 
   it("sends a video or a picture, and keeps the other when switching", () => {
@@ -39,5 +41,13 @@ describe("the ad form", () => {
     expect(data().get("active")).toBeNull();
     const start = screen.getByLabelText<HTMLInputElement>(/Başlama tarixi/);
     expect([start.type, start.value]).toEqual(["date", "2026-12-27"]);
+  });
+});
+
+describe("placesText", () => {
+  it("names a few places and counts many", () => {
+    expect(placesText(["ana-1", "enli:/elaqe/", "dik:mahal"])).toBe("Enli: Ana səhifə: bölmələrdən sonra, Əlaqə · Dik: Bütün mahalların öz səhifələri");
+    const [wide, tall] = AD_PLACE_GROUPS.map((g) => g.pages.map((p) => p.href));
+    expect(placesText([...wide, ...tall.slice(0, 5)])).toBe("Enli: bütün səhifələr · Dik: 5 yer");
   });
 });

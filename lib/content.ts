@@ -14,7 +14,6 @@ import { cache } from "react";
 import { type ContactInfo, contactInfo, DEFAULT_CONTACT } from "./contact";
 import { prisma } from "./db";
 import type { Article as ArticleRow, Person as PersonRow, Region as RegionRow, Settlement as SettlementRow } from "./generated/prisma/client";
-import type { AdPlace } from "./ads";
 import { bakuDay } from "./visits";
 import type { AdView, Article, Block, Category, Credit, Person, Photo, Region, Settlement, StaticPage, Video } from "./types";
 
@@ -100,7 +99,7 @@ export async function getPhotos(): Promise<Photo[]> {
 
 // ---- ads ----
 /** One of the ads showing in a place today, picked at random. */
-export async function getAd(place: AdPlace): Promise<AdView | undefined> {
+export async function getAd(place: string): Promise<AdView | undefined> {
   const today = new Date(bakuDay());
   const rows = await prisma.ad.findMany({
     where: {

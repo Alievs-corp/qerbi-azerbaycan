@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EmptySection } from "@/components/EmptySection";
+import { PageAds } from "@/components/PageAds";
 import { PageHero } from "@/components/PageHero";
 import { PhotoCard } from "@/components/PhotoCard";
 import { PillButton } from "@/components/PillButton";
@@ -17,6 +18,7 @@ export default async function Page() {
   return (
     <>
       <PageHero title={page.title} eyebrow="Arxiv" />
+      <PageAds page="/foto-video/">
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10 md:py-24">
         <Prose blocks={page.blocks} />
         {photos.length > 0 && (
@@ -38,6 +40,7 @@ export default async function Page() {
           <PillButton href="/material-gonder/" className="mt-6">Material göndər →</PillButton>
         </div>
       </section>
+      </PageAds>
     </>
   );
 }

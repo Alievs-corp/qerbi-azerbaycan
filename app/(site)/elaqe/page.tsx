@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { submitMaterial } from "@/app/actions/submissions";
+import { PageAds } from "@/components/PageAds";
 import { PageHero } from "@/components/PageHero";
 import { SocialLinks } from "@/components/SocialLinks";
 import { SubmitForm } from "@/components/SubmitForm";
@@ -17,6 +18,7 @@ export default async function Page() {
   return (
     <>
       <PageHero title={page.title} image="/media/landscapes/hero-4.jpg" lead={intro} />
+      <PageAds page="/elaqe/">
       <section className="mx-auto grid max-w-[95rem] gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[22rem_1fr]">
         <div className="grid content-start gap-4">
           <a data-reveal="rise" href={`tel:${contact.tel}`} className="rounded-md bg-smoke p-7 text-bone transition-colors hover:bg-smoke/70">
@@ -51,6 +53,7 @@ export default async function Page() {
           <div className="mt-6"><SubmitForm action={submitMaterial} kind="Digər" contact={contact} /></div>
         </div>
       </section>
+      </PageAds>
       <PageVideos page="/elaqe/" />
     </>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { submitMaterial } from "@/app/actions/submissions";
+import { PageAds } from "@/components/PageAds";
 import { PageHero } from "@/components/PageHero";
 import { SubmitForm } from "@/components/SubmitForm";
 import { getContact, getPage } from "@/lib/content";
@@ -22,6 +23,7 @@ export default async function Page() {
   return (
     <>
       <PageHero title={page.title} image="/media/landscapes/hero-3.jpg" lead={page.blocks[0]?.text} />
+      <PageAds page="/material-gonder/">
       <section className="mx-auto grid max-w-[95rem] gap-10 px-5 py-16 md:px-10 md:py-24 lg:grid-cols-[1fr_22rem]">
         <SubmitForm action={submitMaterial} contact={contact} />
         <aside className="grid content-start gap-6">
@@ -39,6 +41,7 @@ export default async function Page() {
           </p>
         </aside>
       </section>
+      </PageAds>
     </>
   );
 }

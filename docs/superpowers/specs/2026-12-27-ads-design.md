@@ -10,6 +10,8 @@
 - Several ads in one place: each page load shows one of them, at random. No ad: the page looks as it did before.
 - Every ad is marked "Reklam".
 
+- Added the same day at the user's request: every page of the site is a choice, with a wide place under its cover and a tall one in a column on the right. The home page keeps its two wide places and has no column. The privacy page says there may be ads.
+
 **Not included.** View and click statistics. YouTube videos as ads: the site only links to YouTube.
 
 **Approaches.** (1) A table of its own with a list of places, reusing the upload of video files: picked. (2) A flag on `Video`: mixes ads into the video lists. (3) An outside ad network: loses control over what is shown and needs outside scripts, which the site blocks.

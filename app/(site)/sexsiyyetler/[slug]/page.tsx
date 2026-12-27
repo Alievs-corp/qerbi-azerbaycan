@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { initials } from "@/components/PersonCard";
+import { PageAds } from "@/components/PageAds";
 import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { Prose } from "@/components/Prose";
 import { StickyPhoto } from "@/components/StickyPhoto";
@@ -34,7 +35,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {person.years && <p data-reveal="rise" data-shown="" className="chip mt-6 [--delay:300ms]">{person.years}</p>}
         </div>
       </header>
-      <div className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)] lg:gap-16 md:px-10 md:py-20">
+      <PageAds page="sexsiyyet">
+      <div className="mx-auto grid max-w-[95rem] gap-12 px-5 py-16 md:grid-cols-[18rem_minmax(0,1fr)] lg:grid-cols-[22rem_minmax(0,1fr)] xl:max-2xl:in-[.with-side-ad]:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16 md:px-10 md:py-20">
         <StickyPhoto title={person.name} note={person.years}>
           {person.image ? (
             <img {...photo(person.image, "(min-width: 1024px) 22rem, (min-width: 768px) 18rem, 100vw")} alt={person.name} className="h-auto max-h-[70vh] w-full rounded object-contain grayscale md:max-h-[calc(100dvh-14rem)]" />
@@ -49,6 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <ItemVideos videos={person.videos} />
         </div>
       </div>
+      </PageAds>
     </article>
   );
 }
