@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isAdPlace } from "./ads";
 import { textToBlocks } from "./blocks";
 import { type Network, SOCIAL_KEYS, NETWORKS, socialUrl } from "./social";
 import { KINDS } from "./submission-rules";
@@ -118,6 +119,27 @@ const fileVideoSchema = z.object({ file: z.uuid("Video seçin"), poster: imageFi
   .transform(({ file, poster, ...text }) => ({ ...text, youtubeId: null as string | null, fileId: file as string | null, poster: poster || null }));
 export type VideoInput = z.infer<typeof youtubeVideoSchema>;
 
+const dayField = z.string().trim().refine((s) => s === "" || isIsoDate(s), "Tarix düzgün deyil").transform((s) => (s ? new Date(s) : null));
+const adFields = {
+  name: z.string().trim().min(1, "Ad tələb olunur").max(200, "Ad çox uzundur"),
+  link: z.string().trim().max(1000, "Link çox uzundur").transform((s, ctx) => {
+    const url = s && socialUrl(s);
+    if (url !== null) return url || null;
+    ctx.addIssue({ code: "custom", message: "Link düzgün deyil" });
+    return z.NEVER;
+  }),
+  places: z.array(z.string().refine(isAdPlace, "Yer düzgün deyil")).min(1, "Ən azı bir yer seçin").transform((xs) => [...new Set(xs)]),
+  startsOn: dayField,
+  endsOn: dayField,
+  active: z.boolean(),
+};
+const inOrder = (d: { startsOn: Date | null; endsOn: Date | null }) => !d.startsOn || !d.endsOn || d.startsOn <= d.endsOn;
+const ORDER = { path: ["endsOn"], message: "Bitmə tarixi başlama tarixindən əvvəl ola bilməz" };
+const videoAdSchema = z.object({ file: z.uuid("Video seçin"), poster: imageField, ...adFields }).refine(inOrder, ORDER)
+  .transform(({ file, poster, ...rest }) => ({ ...rest, fileId: file as string | null, poster: poster || null, image: null as string | null }));
+const imageAdSchema = z.object({ image: imageField.refine((s) => s !== "", "Şəkil seçin"), ...adFields }).refine(inOrder, ORDER)
+  .transform((d) => ({ ...d, fileId: null as string | null, poster: null as string | null }));
+
 const photoSchema = z.object({ image: imageField.refine((s) => s !== "", "Şəkil seçin"), ...mediaText });
 
 const pick = (fd: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, str(fd, k)]));
@@ -126,6 +148,8 @@ export const parsePersonForm = (fd: FormData) => personSchema.safeParse(pick(fd,
 export const parseRegionForm = (fd: FormData) => regionSchema.safeParse(pick(fd, ["name", "slug", "summary", "source", "image", "videos"]));
 export const parseVideoForm = (fd: FormData) => (str(fd, "source") === "fayl" ? fileVideoSchema : youtubeVideoSchema)
   .safeParse({ ...pick(fd, ["link", "file", "poster", "title", "description", "place"]), pages: fd.getAll("pages").map(String) });
+export const parseAdForm = (fd: FormData) => (str(fd, "source") === "sekil" ? imageAdSchema : videoAdSchema)
+  .safeParse({ ...pick(fd, ["name", "link", "file", "poster", "image", "startsOn", "endsOn"]), places: fd.getAll("places").map(String), active: fd.get("active") === "on" });
 export const parsePhotoForm = (fd: FormData) => photoSchema.safeParse(pick(fd, ["image", "title", "description", "place"]));
 export const parseSettlementForm = (fd: FormData) => settlementSchema.safeParse(pick(fd, ["name", "slug", "summary", "body", "status", "image", "videos"]));
 

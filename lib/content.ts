@@ -14,7 +14,9 @@ import { cache } from "react";
 import { type ContactInfo, contactInfo, DEFAULT_CONTACT } from "./contact";
 import { prisma } from "./db";
 import type { Article as ArticleRow, Person as PersonRow, Region as RegionRow, Settlement as SettlementRow } from "./generated/prisma/client";
-import type { Article, Block, Category, Credit, Person, Photo, Region, Settlement, StaticPage, Video } from "./types";
+import type { AdPlace } from "./ads";
+import { bakuDay } from "./visits";
+import type { AdView, Article, Block, Category, Credit, Person, Photo, Region, Settlement, StaticPage, Video } from "./types";
 
 export type TimelinePoint = { year: string; label: string; /** missing when the article is hidden or deleted */ articleSlug?: string };
 
@@ -94,6 +96,21 @@ export async function getVideos(page?: string, n?: number): Promise<Video[]> {
 export async function getPhotos(): Promise<Photo[]> {
   const rows = await prisma.photo.findMany({ orderBy: { id: "desc" } });
   return rows.map((r) => ({ id: r.id, image: r.image, title: r.title, description: opt(r.description), place: opt(r.place) }));
+}
+
+// ---- ads ----
+/** One of the ads showing in a place today, picked at random. */
+export async function getAd(place: AdPlace): Promise<AdView | undefined> {
+  const today = new Date(bakuDay());
+  const rows = await prisma.ad.findMany({
+    where: {
+      active: true, places: { has: place },
+      AND: [{ OR: [{ startsOn: null }, { startsOn: { lte: today } }] }, { OR: [{ endsOn: null }, { endsOn: { gte: today } }] }],
+    },
+  });
+  if (!rows.length) return undefined;
+  const r = rows[Math.floor(Math.random() * rows.length)];
+  return { id: r.id, name: r.name, link: opt(r.link), src: r.fileId ? `/videos/${r.fileId}/` : undefined, poster: opt(r.poster), image: opt(r.image) };
 }
 
 // ---- contact details ----

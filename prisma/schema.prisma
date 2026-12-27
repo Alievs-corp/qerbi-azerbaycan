@@ -95,9 +95,10 @@ model Submission {
 }
 
 /// A file sent with a submission. Unattached until the form is sent; its bytes are kept by lib/file-store.ts under `id`.
-/// A file sent in parts: attached to a submission, or to a video the admin publishes.
+/// A file sent in parts: attached to a submission, or to a video or an ad the admin publishes.
 model SubmissionFile {
   video        Video?
+  ad           Ad?
   id           String      @id @default(uuid())
   submission   Submission? @relation(fields: [submissionId], references: [id], onDelete: Cascade)
   submissionId Int?
@@ -163,4 +164,25 @@ model Video {
   place       String?
   createdAt   DateTime        @default(now())
   updatedAt   DateTime        @updatedAt
+}
+
+/// An ad. The places it shows in are listed in lib/ads.ts.
+model Ad {
+  id        Int             @id @default(autoincrement())
+  name      String
+  /// Opened by a click
+  link      String?
+  /// An uploaded video, or a picture. Exactly one of the two is set (checked by the database).
+  file      SubmissionFile? @relation(fields: [fileId], references: [id], onDelete: Restrict)
+  fileId    String?         @unique
+  image     String?
+  /// Still of the video
+  poster    String?
+  places    String[]
+  /// First and last day it shows (Baku time), both included
+  startsOn  DateTime?       @db.Date
+  endsOn    DateTime?       @db.Date
+  active    Boolean         @default(true)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
 }
