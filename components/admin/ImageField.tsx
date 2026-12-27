@@ -5,10 +5,10 @@ import { uploadImage } from "@/app/actions/upload";
 import { withBase } from "@/lib/base";
 import { ACCEPT_IMAGES, MAX_IMAGE_BYTES, UPLOAD_MESSAGES } from "@/lib/upload-rules";
 
-type Props = { name: string; defaultValue?: string; label?: string; onPending?: (pending: boolean) => void };
+type Props = { name: string; defaultValue?: string; label?: string; onPending?: (pending: boolean) => void; /** preview the whole picture in its own shape */ whole?: boolean };
 
 /** Image picker for admin forms: uploads on choose, previews, and keeps the URL in a hidden input named `name`. `onPending` lets the form hold back saving until the photo is in. */
-export function ImageField({ name, defaultValue = "", label = "Şəkil", onPending }: Props) {
+export function ImageField({ name, defaultValue = "", label = "Şəkil", onPending, whole = false }: Props) {
   const [url, setUrl] = useState(defaultValue);
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -36,7 +36,7 @@ export function ImageField({ name, defaultValue = "", label = "Şəkil", onPendi
       <legend className="text-sm font-medium text-ink/80">{label}</legend>
       <input type="hidden" name={name} value={url} />
       {url ? (
-        <img src={withBase(url)} alt="" className="aspect-[4/3] w-full max-w-xs border border-ink/15 object-cover" />
+        <img src={withBase(url)} alt="" className={whole ? "max-h-80 max-w-full border border-ink/15 object-contain" : "aspect-[4/3] w-full max-w-xs border border-ink/15 object-cover"} />
       ) : (
         <p className="text-sm text-ink/60">Şəkil yoxdur.</p>
       )}

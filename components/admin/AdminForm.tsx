@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
+import { AdMediaField } from "@/components/admin/AdMediaField";
+import { CheckField } from "@/components/admin/CheckField";
 import { ImageField } from "@/components/admin/ImageField";
 import { PagesField } from "@/components/admin/PagesField";
 import { VideoField } from "@/components/admin/VideoField";
@@ -12,6 +14,9 @@ import { typedValues, useEarlyInput } from "@/lib/early-input";
 import { azSlug } from "@/lib/slug";
 import { SOCIAL_KEYS } from "@/lib/social";
 import type { FormState } from "@/lib/validation";
+
+/** Kinds that keep their own state. */
+const OWN_STATE = new Set<FieldDef["kind"]>(["image", "video", "pages", "ad", "check"]);
 
 type Props = {
   fields: FieldDef[];
@@ -27,7 +32,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
   const [uploading, setUploading] = useState(false);
   const [v, setV] = useState(initial);
   const form = useEarlyInput<HTMLFormElement>((el) =>
-    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => f.kind !== "image" && f.kind !== "video" && f.kind !== "pages").flatMap((f) => (f.kind === "socials" ? SOCIAL_KEYS : f.name))) })));
+    setV((x) => ({ ...x, ...typedValues(el, fields.filter((f) => !OWN_STATE.has(f.kind)).flatMap((f) => (f.kind === "socials" ? SOCIAL_KEYS : f.name))) })));
   const e = state.errors ?? {};
   const set = (k: string, val: string) => setV((x) => ({ ...x, [k]: val }));
 
@@ -37,7 +42,9 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
       {fields.map((f) => {
         const err = e[f.name];
         if (f.kind === "video") return <VideoField key={f.name} initial={initial} errors={e} onPending={setUploading} />;
-        if (f.kind === "pages") return <PagesField key={f.name} initial={initial[f.name] ?? ""} error={err} />;
+        if (f.kind === "pages") return <PagesField key={f.name} name={f.name} initial={initial[f.name] ?? ""} error={err} {...(f.groups && { groups: f.groups, hint: String(f.hint ?? "") })} />;
+        if (f.kind === "ad") return <AdMediaField key={f.name} initial={initial} errors={e} onPending={setUploading} />;
+        if (f.kind === "check") return <CheckField key={f.name} name={f.name} label={f.label} initial={initial[f.name] === "on"} />;
         if (f.kind === "image") {
           return (
             <div key={f.name}>
@@ -58,7 +65,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
             {f.kind === "textarea" ? (
               <textarea {...common} rows={f.rows ?? 12} onChange={(x) => set(f.name, x.target.value)} className={`${inputClass} leading-relaxed`} />
             ) : (
-              <input {...common} placeholder={auto || undefined} onChange={(x) => set(f.name, x.target.value)}
+              <input {...common} type={f.kind === "date" ? "date" : undefined} placeholder={auto || undefined} onChange={(x) => set(f.name, x.target.value)}
                 className={`${inputClass} ${f.large ? "font-display text-xl" : ""}`} />
             )}
           </Field>
@@ -66,7 +73,7 @@ export function AdminForm({ fields, initial, action, submitLabel, cancelHref }: 
       })}
       <div className="flex flex-wrap items-center gap-4 border-t border-ink/15 pt-6">
         <button disabled={pending || uploading} className="bg-pine px-6 py-3 font-semibold text-paper hover:bg-teal disabled:opacity-60">
-          {uploading ? (fields.some((f) => f.kind === "video") ? "Video yüklənir…" : "Şəkil yüklənir…") : pending ? "Saxlanılır…" : submitLabel}
+          {uploading ? (fields.some((f) => f.kind === "ad") ? "Fayl yüklənir…" : fields.some((f) => f.kind === "video") ? "Video yüklənir…" : "Şəkil yüklənir…") : pending ? "Saxlanılır…" : submitLabel}
         </button>
         <Link href={cancelHref} className="underline hover:text-teal">Ləğv et</Link>
       </div>

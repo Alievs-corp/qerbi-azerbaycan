@@ -5,6 +5,7 @@ import { RegionSearch, type SearchItem } from "@/components/RegionSearch";
 import { getRegions } from "@/lib/content";
 import { Letters } from "@/components/Letters";
 import { PageVideos } from "@/components/PageVideos";
+import { WithSideAd } from "@/components/WithSideAd";
 import { staticMeta } from "@/lib/seo";
 
 export const metadata: Metadata = staticMeta("/mahallar/", "Mahallar və kəndlər");
@@ -19,6 +20,7 @@ export default async function Page() {
     <>
       <PageHero title="Mahallar və kəndlər" image="/media/landscapes/hero-1.jpg"
         lead="Qərbi Azərbaycanın tarixi mahallarını, kəndlərini, yaşayış məntəqələrini və onların yaddaşını araşdırın." />
+      <WithSideAd place="mahallar">
       <section className="mx-auto max-w-[95rem] px-5 py-16 md:px-10">
         <RegionSearch items={items} />
       </section>
@@ -35,6 +37,7 @@ export default async function Page() {
           ))}
         </ul>
       </section>
+      </WithSideAd>
       <PageVideos page="/mahallar/" />
     </>
   );

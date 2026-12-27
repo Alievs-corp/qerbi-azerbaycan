@@ -1,16 +1,20 @@
 import type { ReactNode } from "react";
+import { AD_PLACE_GROUPS } from "@/lib/ads";
+import type { VIDEO_PAGES } from "@/lib/video-pages";
 
 export type FieldDef = {
   name: string;
   label: string;
   /** "socials" stands for all the social network links together (SOCIAL_KEYS) */
-  kind?: "text" | "textarea" | "image" | "slug" | "socials" | "video" | "pages";
+  kind?: "text" | "textarea" | "image" | "slug" | "socials" | "video" | "pages" | "ad" | "date" | "check";
   hint?: ReactNode;
   rows?: number;
   /** for kind "slug": the field it is derived from, and the public path shown in the hint */
   from?: string;
   path?: string;
   large?: boolean;
+  /** for kind "pages": the choices, when they are not the pages of a video; `hint` is then plain text */
+  groups?: typeof VIDEO_PAGES;
 };
 
 export const BODY_HINT = (
@@ -57,6 +61,16 @@ export const VIDEO_FIELDS: FieldDef[] = [
   { name: "title", label: "Başlıq", large: true },
   { name: "place", label: "Yer (istəyə görə)", hint: "Məsələn: Göyçə mahalı" },
   { name: "description", label: "Qısa təsvir (istəyə görə)", kind: "textarea", rows: 3 },
+];
+
+export const AD_FIELDS: FieldDef[] = [
+  { name: "name", label: "Reklamın adı", large: true, hint: "Siyahıda tanımaq üçündür. Saytda yazılmır, yalnız görmə məhdudiyyətli ziyarətçilərə oxunur." },
+  { name: "ad", label: "Reklam", kind: "ad" },
+  { name: "places", label: "Harada görünsün?", kind: "pages", groups: AD_PLACE_GROUPS, hint: "Reklam bütöv görünür: ölçüsü yerə uyğun deyilsə, kənarları boş qalır. Enli və dik yerlər üçün ayrı reklam əlavə edin. Bir yerdə bir neçə reklam varsa, səhifə hər açılanda onlardan biri göstərilir." },
+  { name: "link", label: "Basanda açılan sayt (istəyə görə)", hint: "Məsələn: https://example.com" },
+  { name: "startsOn", label: "Başlama tarixi (istəyə görə)", kind: "date", hint: "Boş qalsa dərhal görünür." },
+  { name: "endsOn", label: "Bitmə tarixi (istəyə görə)", kind: "date", hint: "Son gün də göstərilir. Boş qalsa müddətsizdir." },
+  { name: "active", label: "Aktivdir (saytda göstər)", kind: "check" },
 ];
 
 export const PHOTO_FIELDS: FieldDef[] = [

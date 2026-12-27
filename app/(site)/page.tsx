@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdBanner } from "@/components/AdBanner";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CardSlider } from "@/components/CardSlider";
 import { DisplayTitle } from "@/components/DisplayTitle";
@@ -70,6 +71,8 @@ export default async function Home() {
           {SECTIONS.map((s, i) => <SectionCard key={s.href} {...s} index={i + 1} />)}
         </CardSlider>
       </section>
+
+      <AdBanner place="ana-1" />
 
       {/* Mission, timeline and regions: one screen whose photo and text change as the page scrolls */}
       <ScrollScenes scenes={[
@@ -143,6 +146,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <AdBanner place="ana-2" />
 
       {/* Latest, on white */}
       <section className="light">
