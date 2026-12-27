@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { parseEmbed } from "@/lib/embed";
 import { withBase } from "@/lib/base";
 import type { AdView } from "@/lib/types";
+import { AdEmbed } from "./AdEmbed";
+import { PlayButton } from "./PlayButton";
 
 /** A silent, repeating video. It loads and plays only while it is on screen, and waits for the button if the visitor asks for less motion. */
 function AdVideo({ src, poster, name }: { src: string; poster?: string; name: string }) {
@@ -41,30 +44,28 @@ function AdVideo({ src, poster, name }: { src: string; poster?: string; name: st
     <>
       <video ref={video} src={withBase(src)} poster={poster && withBase(poster)} aria-label={name} muted loop playsInline preload={poster ? "none" : "metadata"}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} className="h-full w-full object-cover" />
-      {!failed && (
-        <button type="button" onClick={toggle} aria-label={playing ? "Reklam videosunu dayandır" : "Reklam videosunu oynat"}
-          className="absolute bottom-2 right-2 z-20 flex size-9 cursor-pointer items-center justify-center rounded-full bg-coal/75 text-bone transition-colors duration-300 hover:bg-amber hover:text-coal focus-visible:bg-amber focus-visible:text-coal">
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current"><path d={playing ? "M6 5h4v14H6zM14 5h4v14h-4z" : "M8 5v14l11-7z"} /></svg>
-        </button>
-      )}
+      {!failed && <PlayButton playing={playing} onClick={toggle} />}
     </>
   );
 }
 
 /** One ad in a frame of its place's shape, marked "Reklam". It fills the frame; of an ad in another shape the middle shows. */
 export function AdMedia({ ad, shape }: { ad: AdView; shape: "wide" | "tall" }) {
+  const embed = useMemo(() => (ad.embed ? parseEmbed(ad.embed) : null), [ad.embed]);
+  const link = ad.link && { href: ad.link, target: "_blank", rel: "noopener noreferrer sponsored" };
   return (
     <div>
       <p className="caps mb-2 text-[0.7rem] opacity-70">Reklam</p>
       <div className={`relative overflow-hidden rounded-md bg-smoke ${shape === "wide" ? "aspect-[4/1]" : "aspect-[1/2]"}`}>
         {ad.src ? <AdVideo src={ad.src} poster={ad.poster} name={ad.name} />
-          : ad.image && <img src={withBase(ad.image)} alt={ad.name} loading="lazy" className="h-full w-full object-cover" />}
-        {ad.link && (
-          <a href={ad.link} target="_blank" rel="noopener noreferrer sponsored" className="absolute inset-0 z-10">
-            <span className="sr-only">{ad.name} (yeni pəncərədə açılır)</span>
-          </a>
-        )}
+          : ad.image ? <img src={withBase(ad.image)} alt={ad.name} loading="lazy" className="h-full w-full object-cover" />
+          : embed && <AdEmbed embed={embed} name={ad.name} frame={shape === "wide" ? 4 : 0.5} />}
+        {link && !embed && <a {...link} className="absolute inset-0 z-10"><span className="sr-only">{ad.name} (yeni pəncərədə açılır)</span></a>}
       </div>
+      {/* A network's player takes the clicks itself, so the link goes under it. */}
+      {link && embed && (
+        <a {...link} className="mt-2 inline-block text-sm font-semibold underline underline-offset-4">Ətraflı<span className="sr-only">: {ad.name} (yeni pəncərədə açılır)</span> ↗</a>
+      )}
     </div>
   );
 }

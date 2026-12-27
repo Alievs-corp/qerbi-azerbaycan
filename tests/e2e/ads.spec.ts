@@ -76,3 +76,37 @@ test("an ad added in the panel plays in its places and disappears when switched 
   await expect(page).toHaveURL(/\/admin\/reklamlar\/\?silindi/);
   await expect(page.getByText("Hələ reklam yoxdur.")).toBeVisible();
 });
+
+test("an ad from a YouTube link plays in YouTube's player, which the site's policy lets in", async ({ page }) => {
+  // YouTube itself is not part of the test.
+  await page.route(/youtube-nocookie\.com|ytimg\.com/, (r) => r.fulfill({ contentType: "text/html", body: "<p>Pleyer</p>" }));
+  await page.goto("/admin/giris/");
+  await page.locator("input[name=username]").fill(E2E_ADMIN.username);
+  await page.locator("input[name=password]").fill(E2E_ADMIN.password);
+  await page.getByRole("button", { name: "Daxil ol" }).click();
+  await expect(page).toHaveURL(/\/admin\/$/);
+  await page.goto("/admin/reklamlar/yeni/");
+  await page.locator("#name").fill("Klip");
+  await page.getByRole("button", { name: "Sosial şəbəkə linki" }).click();
+  await page.locator("#embed").fill("https://vimeo.com/1");
+  await page.locator("input[name=places][value='dik:/tariximiz/']").check();
+  await page.getByRole("button", { name: "Reklamı əlavə et" }).click();
+  await expect(page.locator("#embed-error")).toContainText("Bu linkdən video tapılmadı");
+  await page.locator("#embed").fill("https://youtu.be/dQw4w9WgXcQ?si=abc");
+  await page.getByRole("button", { name: "Reklamı əlavə et" }).click();
+  await expect(page).toHaveURL(/\/admin\/reklamlar\/\?saxlandi/);
+
+  await page.goto("/tariximiz/");
+  const ad = page.getByRole("complementary", { name: "Reklam" });
+  await ad.scrollIntoViewIfNeeded();
+  await expect(ad.frameLocator("iframe").getByText("Pleyer")).toBeVisible();
+  await ad.getByRole("button", { name: "Reklam videosunu dayandır" }).click();
+  await expect(ad.locator("iframe")).toHaveCount(0);
+
+  await page.goto("/admin/reklamlar/");
+  await page.getByRole("link", { name: /Klip/ }).click();
+  await expect(page.locator("#embed")).toHaveValue("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Reklamı sil" }).click();
+  await expect(page).toHaveURL(/\/admin\/reklamlar\/\?silindi/);
+});

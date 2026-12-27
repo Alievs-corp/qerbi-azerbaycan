@@ -29,8 +29,11 @@ describe("the ad form", () => {
   it("sends a video or a picture, and keeps the other when switching", () => {
     const data = show({ source: "sekil", image: "/uploads/a.jpg", active: "on" });
     expect([data().getAll("source"), data().get("image")]).toEqual([["sekil"], "/uploads/a.jpg"]);
-    fireEvent.click(screen.getByRole("button", { name: "Video" }));
+    fireEvent.click(screen.getByRole("button", { name: "Video faylı" }));
     expect(data().getAll("source")).toEqual(["fayl"]);
+    fireEvent.click(screen.getByRole("button", { name: "Sosial şəbəkə linki" }));
+    fireEvent.change(screen.getByLabelText("Videonun linki"), { target: { value: "https://youtu.be/dQw4w9WgXcQ" } });
+    expect([data().get("source"), data().get("embed")]).toEqual(["link", "https://youtu.be/dQw4w9WgXcQ"]);
     fireEvent.click(screen.getByRole("button", { name: "Şəkil" }));
     expect([data().get("source"), data().get("image")]).toEqual(["sekil", "/uploads/a.jpg"]);
   });

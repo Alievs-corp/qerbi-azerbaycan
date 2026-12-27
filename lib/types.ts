@@ -58,8 +58,8 @@ export type Region = {
 /** Either `youtubeId`, or `src` (an uploaded file) with perhaps a `poster`. */
 export type Video = { id: number; youtubeId?: string; src?: string; poster?: string; title: string; description?: string; place?: string };
 
-/** Either `src` (an uploaded video) with perhaps a `poster`, or `image`. */
-export type AdView = { id: number; name: string; link?: string; src?: string; poster?: string; image?: string };
+/** Either `src` (an uploaded video) with perhaps a `poster`, or `image`, or `embed` (address of a video on a social network). */
+export type AdView = { id: number; name: string; link?: string; src?: string; poster?: string; image?: string; embed?: string };
 
 export type Photo = { id: number; image: string; title: string; description?: string; place?: string };
 

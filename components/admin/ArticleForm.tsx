@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useLayoutEffect, useRef, useState } from "react";
 import { BodyImageButton } from "@/components/admin/BodyImageButton";
+import { Checkbox } from "@/components/admin/Checkbox";
 import { GalleryField } from "@/components/admin/GalleryField";
 import { ImageField } from "@/components/admin/ImageField";
 import { describedBy, Field, inputClass } from "@/components/admin/fields";
@@ -90,7 +91,7 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
         <div className="flex flex-wrap gap-5">
           {[["tarix", "Tariximiz"], ["medeni-irs", "Mədəni irsimiz"]].map(([value, label]) => (
             <label key={value} className="flex items-center gap-2">
-              <input type="checkbox" name="categories" value={value} checked={v.categories.includes(value)} onChange={() => toggleCategory(value)} className="size-4 accent-teal" />
+              <Checkbox name="categories" value={value} checked={v.categories.includes(value)} onChange={() => toggleCategory(value)} />
               {label}
             </label>
           ))}
@@ -121,7 +122,7 @@ export function ArticleForm({ action, initial = EMPTY, submitLabel }: Props) {
       </Field>
 
       <label className="flex items-center gap-2">
-        <input type="checkbox" name="published" checked={v.published} onChange={(x) => set("published", x.target.checked)} className="size-4 accent-teal" />
+        <Checkbox name="published" checked={v.published} onChange={(x) => set("published", x.target.checked)} />
         Saytda göstər (dərc olunub)
       </label>
 

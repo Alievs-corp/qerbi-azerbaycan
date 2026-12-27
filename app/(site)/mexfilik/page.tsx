@@ -25,7 +25,7 @@ const BLOCKS: Block[] = [
   h2("Harada saxlanılır"),
   p("Məlumatlar və fayllar Hetzner şirkətinin serverlərində saxlanılır. Bazanın ehtiyat nüsxələri təxminən 14 gün qalır."),
   h2("Sayta baxanda"),
-  p("Saytda tərəfdaşların reklamı ola bilər. Reklamlar bizim öz serverimizdən gəlir və haqqınızda məlumat toplamır. Kənar reklam şəbəkəsi və kənar statistika xidməti yoxdur."),
+  p("Saytda tərəfdaşların reklamı ola bilər. Bəzi reklamlar YouTube, TikTok, Instagram və ya Facebook videosudur. Belə reklam ekrana çıxanda video həmin xidmətdən yüklənir: o, IP ünvanınızı görür və öz qaydalarına uyğun kuki saxlaya bilər. Qalan reklamlar bizim öz serverimizdən gəlir və haqqınızda məlumat toplamır. Saytda kənar statistika xidməti yoxdur."),
   p("Gündəlik ziyarətçiləri saymaq üçün brauzerinizdə bir günlük kuki saxlanılır. Orada yalnız son ziyarətin tarixi olur, bizdə isə yalnız ümumi say qalır."),
   p("Saytdakı YouTube, WhatsApp və ya reklam linkini açanda həmin saytın öz qaydaları tətbiq olunur."),
 ];

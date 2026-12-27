@@ -172,10 +172,12 @@ model Ad {
   name      String
   /// Opened by a click
   link      String?
-  /// An uploaded video, or a picture. Exactly one of the two is set (checked by the database).
+  /// An uploaded video, a picture, or a video on a social network. Exactly one of the three is set (checked by the database).
   file      SubmissionFile? @relation(fields: [fileId], references: [id], onDelete: Restrict)
   fileId    String?         @unique
   image     String?
+  /// Address of the video on its network (lib/embed.ts)
+  embed     String?
   /// Still of the video
   poster    String?
   places    String[]

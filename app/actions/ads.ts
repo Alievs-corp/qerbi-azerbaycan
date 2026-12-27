@@ -5,6 +5,7 @@ import { isUniqueViolation } from "@/lib/admin-actions";
 import { deletedFrom, savedAt } from "@/lib/admin-notice";
 import { requireAdmin } from "@/lib/auth/guard";
 import { prisma } from "@/lib/db";
+import { fullLink } from "@/lib/embed";
 import { FILE_MESSAGES } from "@/lib/file-rules";
 import { revalidateSite } from "@/lib/revalidate";
 import { dropFile, videoProblem } from "@/lib/submission-files";
@@ -13,9 +14,15 @@ import { type FormState, fieldErrors, parseAdForm } from "@/lib/validation";
 const LIST = "/admin/reklamlar/";
 const taken: FormState = { errors: { file: FILE_MESSAGES.missing } };
 
+/** Reads the form; a short link shared from a phone is first turned into the video's full address. */
+async function parse(fd: FormData) {
+  if (fd.get("source") === "link") fd.set("embed", await fullLink(String(fd.get("embed") ?? "")));
+  return parseAdForm(fd);
+}
+
 export async function createAd(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const parsed = parseAdForm(fd);
+  const parsed = await parse(fd);
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
   const d = parsed.data;
   const problem = d.fileId && (await videoProblem(d.fileId));
@@ -32,7 +39,7 @@ export async function createAd(_prev: FormState, fd: FormData): Promise<FormStat
 
 export async function updateAd(id: number, _prev: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
-  const parsed = parseAdForm(fd);
+  const parsed = await parse(fd);
   if (!parsed.success) return { errors: fieldErrors(parsed.error) };
   const d = parsed.data;
   const gone = { errors: { form: "Reklam tapılmadı. Ola bilər ki, artıq silinib." } };

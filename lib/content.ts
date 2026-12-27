@@ -109,7 +109,7 @@ export async function getAd(place: string): Promise<AdView | undefined> {
   });
   if (!rows.length) return undefined;
   const r = rows[Math.floor(Math.random() * rows.length)];
-  return { id: r.id, name: r.name, link: opt(r.link), src: r.fileId ? `/videos/${r.fileId}/` : undefined, poster: opt(r.poster), image: opt(r.image) };
+  return { id: r.id, name: r.name, link: opt(r.link), src: r.fileId ? `/videos/${r.fileId}/` : undefined, poster: opt(r.poster), image: opt(r.image), embed: opt(r.embed) };
 }
 
 // ---- contact details ----

@@ -127,6 +127,19 @@ describe("ads", () => {
     expect((await createVideo({}, again)).errors?.file).toContain("Fayl tapılmadı");
   });
 
+  it("can be a video on a social network, also from a short link", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 301, headers: { location: "https://www.tiktok.com/@a/video/6718335390845095173?x=1" } })));
+    const id = await add({ source: "link", image: "", embed: "https://vm.tiktok.com/ZMabc/" });
+    vi.unstubAllGlobals();
+    expect(await getAd("ana-1")).toMatchObject({ embed: "https://www.tiktok.com/@a/video/6718335390845095173", src: undefined, image: undefined });
+    expect((await createAd({}, form({ source: "link", embed: "https://vimeo.com/1" }))).errors?.embed).toContain("Bu linkdən video tapılmadı");
+    expect(await createAd({}, form({ source: "link", embed: "" }))).toEqual({ errors: { embed: "Videonun linkini yapışdırın" } });
+    const file = await send("a.mp4", mp4(50));
+    await expect(updateAd(id, {}, form({ source: "fayl", file }))).rejects.toEqual(saved);
+    await expect(updateAd(id, {}, form({ source: "link", embed: "https://youtu.be/dQw4w9WgXcQ" }))).rejects.toEqual(saved);
+    expect([(await getAd("ana-1"))?.embed, onDisk(file)]).toEqual(["https://www.youtube.com/watch?v=dQw4w9WgXcQ", false]);
+  });
+
   it("drop the old file when it is replaced, turned into a picture, or deleted", async () => {
     const [a, b, c] = [await send("a.mp4", mp4(50)), await send("b.mp4", mp4(50)), await send("c.mp4", mp4(50))];
     const id = await add({ source: "fayl", file: a });

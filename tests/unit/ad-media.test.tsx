@@ -68,6 +68,26 @@ describe("AdMedia", () => {
     expect(button(/oynat/)).toBeTruthy();
   });
 
+  it("loads a social network's player only on screen, with the ad's link under it", () => {
+    const { container } = render(<AdMedia shape="tall" ad={{ id: 1, name: "Çay evi", embed: "https://www.tiktok.com/@a/video/6718335390845095173", link: "https://example.com/" }} />);
+    const frame = () => container.querySelector("iframe");
+    expect(frame()).toBeNull();
+    onScreen(true);
+    expect(frame()?.src).toContain("https://www.tiktok.com/player/v1/6718335390845095173?autoplay=1");
+    expect(screen.getByRole("link", { name: /Ətraflı: Çay evi/ }).getAttribute("href")).toBe("https://example.com/");
+    fireEvent.click(button(/dayandır/)!);
+    expect(frame()).toBeNull();
+    fireEvent.click(button(/oynat/)!);
+    expect(frame()).toBeTruthy();
+  });
+
+  it("leaves starting to the visitor when less motion is asked for", () => {
+    calm = true;
+    const { container } = render(<AdMedia shape="wide" ad={{ id: 1, name: "Çay evi", embed: "https://youtu.be/dQw4w9WgXcQ" }} />);
+    onScreen(true);
+    expect(container.querySelector("iframe")?.src).toMatch(/autoplay=0&.*controls=1/);
+  });
+
   it("drops the button when the video cannot be played", () => {
     render(<AdMedia shape="wide" ad={video} />);
     fireEvent.error(screen.getByLabelText("Çay evi"));

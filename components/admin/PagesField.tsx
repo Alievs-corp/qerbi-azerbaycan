@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Checkbox } from "@/components/admin/Checkbox";
 import { useEarlyInput } from "@/lib/early-input";
 import { VIDEO_PAGES } from "@/lib/video-pages";
 
@@ -23,7 +24,7 @@ export function PagesField({ initial, error, name = "pages", groups = VIDEO_PAGE
           <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
             {g.pages.map((p) => (
               <label key={p.href} className="flex items-center gap-2">
-                <input type="checkbox" name={name} value={p.href} checked={pages.includes(p.href)} onChange={() => toggle(p.href)} className="size-4 accent-teal" />
+                <Checkbox name={name} value={p.href} checked={pages.includes(p.href)} onChange={() => toggle(p.href)} />
                 {p.label}
               </label>
             ))}

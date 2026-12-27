@@ -11,8 +11,9 @@
 - Every ad is marked "Reklam".
 
 - Added the same day at the user's request: every page of the site is a choice, with a wide place under its cover and a tall one in a column on the right. The home page keeps its two wide places and has no column. The privacy page says there may be ads.
+- Added the same day at the user's request: the video can also be a link from YouTube, TikTok, Instagram or Facebook, short share links included. It plays in the network's own player, loaded only once the ad is on screen. YouTube and TikTok start by themselves, silently; Instagram and Facebook wait for a press. The ad's link is then under the player. The privacy page names these services.
 
-**Not included.** View and click statistics. YouTube videos as ads: the site only links to YouTube.
+**Not included.** View and click statistics.
 
 **Approaches.** (1) A table of its own with a list of places, reusing the upload of video files: picked. (2) A flag on `Video`: mixes ads into the video lists. (3) An outside ad network: loses control over what is shown and needs outside scripts, which the site blocks.
 

@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </div>
       <AdminForm fields={AD_FIELDS} action={updateAd.bind(null, ad.id)} submitLabel="Dəyişiklikləri saxla" cancelHref="/admin/reklamlar/"
         initial={{
-          source: ad.fileId ? "fayl" : "sekil", file: ad.fileId ?? "", poster: ad.poster ?? "", image: ad.image ?? "", name: ad.name, link: ad.link ?? "",
+          source: ad.fileId ? "fayl" : ad.embed ? "link" : "sekil", embed: ad.embed ?? "", file: ad.fileId ?? "", poster: ad.poster ?? "", image: ad.image ?? "", name: ad.name, link: ad.link ?? "",
           places: ad.places.join(" "), startsOn: day(ad.startsOn), endsOn: day(ad.endsOn), active: ad.active ? "on" : "",
         }} />
     </>
